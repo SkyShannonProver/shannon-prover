@@ -1132,7 +1132,7 @@ proof.
   byphoare (_ : true ==> res.`2 \in res.`3) => //.
   proc.
   seq 4 : (size ll <= qb) 1%r (qb%r * TT.PKE.eps_msg) 0%r 0%r => //.
-  + rnd (mem ll); skip; progress.
+  + rnd (mem ll); last by move=> &hr; smt(). skip; progress.
     have hh := mlkem_plaintext_list_mass ll{hr}.
     have hb : (size ll{hr})%r <= qb%r by rewrite Real.le_fromint.
     have hm := StdOrder.RealOrder.ler_wpmul2r _ heps _ _ hb.

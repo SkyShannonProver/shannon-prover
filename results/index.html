@@ -94,7 +94,20 @@
   .bcard .l1{display:flex;align-items:center;gap:6px;justify-content:space-between}
   .bcard .nm{font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .bcard .l2{display:flex;gap:5px;align-items:center;margin-top:6px;flex-wrap:wrap}
-  .main{flex:1;min-width:0;overflow:auto;height:100%;padding:16px 20px}
+  .main{flex:1;min-width:0;height:100%;display:flex;overflow:hidden}
+  .main .tl{flex:1 1 0;min-width:0;overflow:auto;height:100%;padding:16px 20px}
+  .main .side{display:none}
+  .main > .empty{flex:1}
+  .main.split .side{display:flex;flex-direction:column;flex:0 0 min(48%,820px);min-width:0;height:100%;border-left:.5px solid var(--line);padding:12px 14px}
+  .side #panelhost{flex:1;min-height:0;display:flex;flex-direction:column}
+  .side .panel{margin-top:0;flex:1;min-height:0;display:flex;flex-direction:column}
+  .side .pbody{max-height:none;flex:1;min-height:0}
+  .steps #panelhost .panel{margin:2px 0 8px}
+  .wrap.reading .list{display:none}
+  .side .ptabs{position:relative}
+  .side .pttl{flex:1 0 100%;min-width:0;padding:8px 40px 0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .side .ptab{white-space:nowrap;padding:8px 9px}
+  .side .px{position:absolute;right:0;top:3px}
   .empty{color:var(--hint);padding:40px;text-align:center}
   .hd{border:.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px}
   .hd .ttl{font-weight:500;font-size:16px}
@@ -363,9 +376,15 @@ We'll keep updating as new experiments land.</div>
   function renderRuns(){
     var V=document.getElementById('view');
     V.innerHTML='<div class="wrap"><div class="list" id="list"></div><div class="main" id="main"><div class="empty">select a run on the left</div></div></div>';
+    fitRuns();
     renderList();
     if(sel){selectBundle(sel);}
   }
+  function fitRuns(){
+    var w=document.querySelector('.wrap');if(!w)return;
+    w.style.height=Math.max(320,window.innerHeight-w.getBoundingClientRect().top-window.scrollY)+'px';
+  }
+  window.addEventListener('resize',fitRuns);
 
   function pass(b){
     if(filt.outcome&&b.outcome!==filt.outcome)return false;
@@ -410,16 +429,18 @@ We'll keep updating as new experiments land.</div>
   function selectBundle(b){
     sel=b;selStep=null;selRows=null;renderList();
     var M=document.getElementById('main');if(!M)return;
-    M.innerHTML=renderHeader(b,null)+
+    M.className='main';
+    M.innerHTML='<div class="tl" id="tl">'+renderHeader(b,null)+
       '<div class="legend" id="legend"></div>'+
-      '<div class="steps" id="steps"><div class="note" style="padding:10px">loading timeline…</div></div><div id="panelhost"></div>';
+      '<div class="steps" id="steps"><div class="note" style="padding:10px">loading timeline…</div></div></div>'+
+      '<div class="side" id="side"><div id="panelhost"></div></div>';
     getTimeline(b).then(function(tl){
       var runs=tl.runs||[]; var rows=[];
       runs.forEach(function(run){(run.rows||[]).forEach(function(x){rows.push(x);});});
       selRows=rows;
       var M2=document.getElementById('main');
       if(M2&&sel===b){
-        M2.firstElementChild.outerHTML=renderHeader(b,rows);
+        M2.querySelector('.hd').outerHTML=renderHeader(b,rows);
         renderLegend(); renderSteps();
       }
     }).catch(function(e){var s=document.getElementById('steps');if(s)s.innerHTML='<div class="note" style="padding:10px">no timeline for this bundle ('+esc(e)+')</div>';});
@@ -442,7 +463,7 @@ We'll keep updating as new experiments land.</div>
     return '<div class="hd"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ttl">'+esc(b.lemma)+'</span>'+
       (b.tier==='private'?pill('🔒 private','p-bad'):pill('public · tier-A','p-ok'))+'</div>'+
       '<div class="row">'+outcomePill(b.outcome)+pill(b.profile+' surface','p-info')+pill(esc(shortModel(b.model)),'p-mut')+pill(b.turns+' turns','p-mut')+pill(b.trees+' tree'+(b.trees>1?'s':''),'p-mut')+(b.eval_mode?pill('sealed','p-purp'):'')+counts+'<span class="meta">'+esc(b.source)+' · '+esc(b.commit)+' · '+esc(b.date)+'</span></div>'+
-      '<div class="row">'+pbtn+'<span class="meta">click a turn to inspect what the agent saw / thought</span></div></div>';
+      '<div class="row">'+pbtn+'<span class="meta">click a turn to inspect what the agent saw / thought · ↑ ↓ step through turns · esc closes</span></div></div>';
   }
 
   /* --- turn classification: icon + label from the recorded intent --- */
@@ -501,7 +522,10 @@ We'll keep updating as new experiments land.</div>
   }
 
   function renderSteps(){
-    var host=document.getElementById('steps');if(!host)return;host.innerHTML='';
+    var host=document.getElementById('steps');if(!host)return;
+    var ph=document.getElementById('panelhost'),side=document.getElementById('side');
+    if(ph&&side&&host.contains(ph))side.appendChild(ph);
+    host.innerHTML='';
     if(!selRows||!selRows.length){host.innerHTML='<div class="note" style="padding:10px">no per-turn rows</div>';return;}
     var multi=(sel.trees>1), lastNode=null;
     selRows.forEach(function(row,i){
@@ -518,7 +542,7 @@ We'll keep updating as new experiments land.</div>
       d.innerHTML='<span class="t">'+esc(row.turn||(i+1))+'</span>'+
         '<span class="ic '+k.cls+'" title="'+esc(k.tip)+'">'+k.icon+'</span>'+
         '<code'+(k.mono?'':' style="font-family:var(--sans);color:var(--muted)"')+'>'+esc(k.label)+'</code>'+why+tm;
-      d.onclick=function(){selStep=row;selKind='result';renderSteps();renderPanel();};
+      d.onclick=function(){selectStep(row);};
       host.appendChild(d);
     });
   }
@@ -577,15 +601,64 @@ We'll keep updating as new experiments land.</div>
     return JSON.stringify(value,null,2);
   }
 
+  // Wide screens show the open panel in a column beside the timeline, so the
+  // timeline keeps its place; below 1400px the run list steps aside while it is
+  // open. Narrow screens open the panel under the selected turn.
+  var WIDE=window.matchMedia?window.matchMedia('(min-width:900px)'):{matches:true};
+  var ROOMY=window.matchMedia?window.matchMedia('(min-width:1400px)'):{matches:true};
+  function placePanel(){
+    var M=document.getElementById('main'),host=document.getElementById('panelhost'),side=document.getElementById('side');
+    if(!M||!host||!side)return;
+    var open=!!host.firstChild, wrap=M.parentNode;
+    wrap.classList.toggle('reading',open&&WIDE.matches&&!ROOMY.matches);
+    if(WIDE.matches||!open){
+      if(host.parentNode!==side)side.appendChild(host);
+      M.classList.toggle('split',open&&WIDE.matches);
+      return;
+    }
+    M.classList.remove('split');
+    var anchor=selStep?document.querySelector('#steps .step.on'):M.querySelector('.hd');
+    if(anchor)anchor.parentNode.insertBefore(host,anchor.nextSibling);
+  }
+  [WIDE,ROOMY].forEach(function(q){
+    if(q.addEventListener)q.addEventListener('change',placePanel);
+    else if(q.addListener)q.addListener(placePanel);
+  });
+
+  function closePanel(){
+    selStep=null;
+    var host=document.getElementById('panelhost');if(host)host.innerHTML='';
+    renderSteps();placePanel();
+  }
+  // Keeps the open tab, so a reader can follow one view (e.g. thinking) turn by turn.
+  function selectStep(row){
+    selStep=row;renderSteps();renderPanel();
+    var on=document.querySelector('#steps .step.on');
+    if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'});
+  }
+  document.addEventListener('keydown',function(e){
+    if(view!=='runs'||e.metaKey||e.ctrlKey||e.altKey)return;
+    var t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    var host=document.getElementById('panelhost');
+    if(e.key==='Escape'&&host&&host.firstChild){e.preventDefault();closePanel();return;}
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&selStep&&selRows){
+      var j=selRows.indexOf(selStep)+(e.key==='ArrowDown'?1:-1);
+      if(j<0||j>=selRows.length)return;
+      e.preventDefault();selectStep(selRows[j]);
+    }
+  });
+
   function renderPanel(){
     var host=document.getElementById('panelhost');if(!host)return;
-    if(!selStep){host.innerHTML='';return;}
+    if(!selStep){host.innerHTML='';placePanel();return;}
     var tabs=[['result','📄','result (after)'],['saw','👁','context (before)'],['think','🧠','thinking'],['manager','⚙','manager'],['audit','{}','audit']];
     var th=tabs.map(function(t){return '<button class="ptab'+(t[0]===selKind?' on':'')+'" data-k="'+t[0]+'">'+t[1]+' '+t[2]+'</button>';}).join('');
     var k=classify(selStep);
     host.innerHTML='<div class="panel"><div class="ptabs"><span class="pttl">turn '+esc(selStep.turn)+(sel.trees>1?(' · '+esc((selStep.node||'').replace('Tree-',''))):'')+' · '+k.icon+' '+esc(k.label).slice(0,60)+'</span>'+th+'<button class="px" id="px" aria-label="close">×</button></div><pre class="pbody" id="pbody">loading…</pre></div>';
     host.querySelectorAll('.ptab').forEach(function(b){b.onclick=function(){selKind=b.getAttribute('data-k');renderPanel();};});
-    document.getElementById('px').onclick=function(){selStep=null;renderSteps();renderPanel();};
+    document.getElementById('px').onclick=closePanel;
+    placePanel();
     var body=document.getElementById('pbody');
     var urls=artURLs(selStep,selKind);
     if(!urls.length){body.innerHTML='<span class="note">not captured for this run.</span>';return;}
@@ -608,9 +681,11 @@ We'll keep updating as new experiments land.</div>
     var ts=sel.per_tree.filter(function(t){return (t.tactics||[]).length;});
     var txt=ts.map(function(t){return '# '+t.tree+(t.proved?' (proved ✓)':' (open)')+'\n'+t.tactics.join('\n');}).join('\n\n');
     selStep=null;
+    renderSteps();
     var host=document.getElementById('panelhost');
-    host.innerHTML='<div class="panel"><div class="ptabs"><span class="pttl">committed proof</span><button class="px" id="px2">×</button></div><pre class="pbody">'+esc(txt)+'</pre></div>';
-    document.getElementById('px2').onclick=function(){host.innerHTML='';};
+    host.innerHTML='<div class="panel"><div class="ptabs"><span class="pttl">committed proof</span><button class="px" id="px2" aria-label="close">×</button></div><pre class="pbody">'+esc(txt)+'</pre></div>';
+    document.getElementById('px2').onclick=closePanel;
+    placePanel();
   }});
 })();
 </script>

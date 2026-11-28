@@ -1304,7 +1304,7 @@ op n : int.
 axiom gt0_n : 0 < n.
 
 clone import PolyReduceZp as PolyReduceZq with
-  type Zp <= zmod,
+  (* Zp is zmod in PolyReduceZp: no override. *)
   op p <= q,
   op n <= n,
   theory Zp <= ZModQ

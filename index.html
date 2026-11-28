@@ -408,23 +408,33 @@ post = DoubleQuery.bad{1} = Compute.bad{2}</code></div>
     </div>
     <p class="seclead">You need macOS or Linux, Git,
     <a href="https://opam.ocaml.org" rel="noopener">opam</a>, Python ≥ 3.12,
-    <a href="https://docs.astral.sh/uv/" rel="noopener">uv</a>, and the agent CLIs you select.
-    For project-level proving, the defaults use Claude Code for the overall argument and Codex for auxiliary
-    lemmas, with their stored Claude and ChatGPT OAuth logins.
+    <a href="https://docs.astral.sh/uv/" rel="noopener">uv</a>, the Z3 and CVC5 solvers, and the
+    agent CLIs you select. Shannon defaults to Codex for both the overall argument and auxiliary
+    lemmas, with your stored ChatGPT login.
     Steps 1–2 install the shared tools; steps 3–4 launch a Phase II + III proof.</p>
 
     <div class="steps">
       <div class="stepblk">
         <h3>Set up the repository</h3>
+        <p>First install the system build tools, native libraries and the Z3 and CVC5 solvers
+        listed in the
+        <a href="https://github.com/SkyShannonProver/shannon-prover#install"
+        rel="noopener">installation guide</a>. Then:</p>
 <pre><code>git clone https://github.com/SkyShannonProver/shannon-prover.git
 cd shannon-prover
-uv sync</code></pre>
+uv sync --frozen</code></pre>
       </div>
       <div class="stepblk">
         <h3>Install the locked EasyCrypt toolchain</h3>
-        <p>Shannon Prover is locked to EasyCrypt <code>r2026.06</code>. The bootstrap command
-        creates and verifies the repository-managed opam root and switch:</p>
+        <p>Shannon Prover is locked to one EasyCrypt release. The bootstrap command creates
+        the repository-managed opam root and switch; Alt-Ergo is then installed into that
+        switch, and a second bootstrap records the result. The
+        <a href="https://github.com/SkyShannonProver/shannon-prover#3-repository-managed-easycrypt"
+        rel="noopener">installation guide</a> has the full commands and a check to run
+        afterwards.</p>
 <pre><code>uv run python tools/bootstrap_easycrypt.py
+# install Alt-Ergo 2.4.3 into the managed switch (see the guide)
+uv run python tools/bootstrap_easycrypt.py
 uv run python tools/bootstrap_easycrypt.py --verify-only</code></pre>
         <p>Python entry points select this environment automatically; no ambient opam switch is
         required.</p>
@@ -453,8 +463,8 @@ uv run python tools/bootstrap_easycrypt.py --verify-only</code></pre>
 <pre><code>uv run python -m workflow.interleaved \
   --project projects/my-proof/interleaved_project.json</code></pre>
         <p>This run works toward the final theorem named in your configuration and constructs
-        the auxiliary lemmas it needs. To use Codex in both roles, add
-        <code>--outer-provider codex --inner-provider codex</code> to both commands.</p>
+        the auxiliary lemmas it needs. To use Claude Code for the overall argument, add
+        <code>--outer-provider claude</code> to both commands.</p>
       </div>
     </div>
 
