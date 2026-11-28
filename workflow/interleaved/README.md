@@ -76,13 +76,9 @@ The launcher passes these model names explicitly; it does not inherit the
 model selected in your Codex app or user configuration. You need access to
 the selected models through the installed CLIs.
 
-The default pair requires Codex with a stored ChatGPT OAuth login: run
-`codex` once and choose **Sign in with ChatGPT**. If you select Claude for
-either role, also install Claude Code and sign in with your Claude account.
-API keys are not used: the runner removes `OPENAI_API_KEY`,
-`CODEX_ACCESS_TOKEN` and `ANTHROPIC_API_KEY` when launching the agents, and
-preflight refuses any other login method. Preflight also checks the installed
-CLIs and the capabilities they need before proof generation begins.
+Complete [Agent login](../../README.md#agent-login) for each selected provider.
+Preflight checks the installed CLIs, their required capabilities, and stored
+account login before proof generation begins.
 
 The overall agent runs without an operating-system sandbox and without
 approval prompts, with your user account's access to files, credentials,

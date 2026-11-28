@@ -11,7 +11,6 @@ import argparse
 import os
 import re
 import sys
-from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable
 
@@ -19,25 +18,8 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
+from core.easycrypt.session.session_events import session_action_lock
 from core.easycrypt.session.session_runtime import Session
-
-
-@contextmanager
-def _session_action_lock(session_dir: Path):
-    """Serialize processes sharing one append-only session event stream."""
-
-    import fcntl
-
-    resolved = session_dir.expanduser().resolve()
-    lock_path = resolved.with_name(f"{resolved.name}.cli.lock")
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    descriptor = os.open(str(lock_path), os.O_WRONLY | os.O_CREAT, 0o600)
-    try:
-        fcntl.flock(descriptor, fcntl.LOCK_EX)
-        yield
-    finally:
-        fcntl.flock(descriptor, fcntl.LOCK_UN)
-        os.close(descriptor)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -110,7 +92,7 @@ def _run_action(
     *,
     mutates: bool,
 ) -> int:
-    with _session_action_lock(session.dir):
+    with session_action_lock(session.dir):
         payload = _tool_payload(session, args, name, mutates)
         if name != "start":
             session.emit_event("tool.called", payload)

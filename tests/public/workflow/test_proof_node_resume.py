@@ -224,6 +224,10 @@ def test_create_resume_capsule_uses_typed_verdict_not_timeline_prose(
         "changed": True,
     })
 
+    assert create_resume_capsules(
+        project_root=tmp_path, run_dir=run_dir, session_dirs=[],
+        target_file="target.ec", lemma="L",
+    ) == []
     paths = create_resume_capsules(
         project_root=tmp_path,
         run_dir=run_dir,

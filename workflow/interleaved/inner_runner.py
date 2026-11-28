@@ -56,6 +56,7 @@ from workflow.schemas.prover_result import (
     PROVER_RUN_INFRASTRUCTURE_INVALID,
     PROVER_RUN_VERIFIED,
     ProverResult,
+    summary_consistency_errors,
 )
 
 
@@ -180,12 +181,9 @@ def _canonical_prover_result(output_root: Path) -> tuple[ProverResult, Path]:
         raise ValueError(f"canonical Shannon summary is unreadable: {exc}") from exc
     if not isinstance(summary, dict):
         raise ValueError("canonical Shannon summary must be a JSON object")
-    if summary.get("final_prover_result_id") != result.result_id:
-        raise ValueError("canonical Shannon summary result identity mismatch")
-    if summary.get("final_prover_result_status") != result.status:
-        raise ValueError("canonical Shannon summary status mismatch")
-    if summary.get("final_proved") is not result.is_verified:
-        raise ValueError("canonical Shannon summary verified flag mismatch")
+    errors = summary_consistency_errors(result, summary)
+    if errors:
+        raise ValueError("; ".join(errors))
     return result, result_path
 
 
@@ -980,6 +978,7 @@ def main(
         timeout_minutes=args.timeout_minutes,
         output=output,
     )
+    command.extend(["--source-manifest", str(source_manifest.relative_to(root))])
     if resume_manifest is not None:
         try:
             rebind_resume_capsule(
@@ -1071,9 +1070,7 @@ def main(
             # legacy agent_view_runs bundle so a trusted Shannon invocation
             # cannot dirty the confined outer-agent worktree.
             environment["SHANNON_SUITE_WILL_BUNDLE"] = "1"
-            environment[SOURCE_RESOURCE_MANIFEST_ENV] = str(
-                source_manifest.relative_to(root)
-            )
+            environment.pop(SOURCE_RESOURCE_MANIFEST_ENV, None)
             exit_code, process_error = _run_orchestrator_process(
                 command,
                 cwd=root,

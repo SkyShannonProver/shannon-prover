@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -99,10 +100,27 @@ class ProverResult:
         return result
 
 
+def summary_consistency_errors(
+    result: ProverResult,
+    summary: Mapping[str, object],
+) -> tuple[str, ...]:
+    """Check the summary projection; callers own result-path and call binding."""
+
+    errors: list[str] = []
+    if summary.get("final_prover_result_id") != result.result_id:
+        errors.append("summary prover result identity drifted")
+    if summary.get("final_prover_result_status") != result.status:
+        errors.append("summary prover result status drifted")
+    if summary.get("final_proved") is not result.is_verified:
+        errors.append("summary final_proved contradicts prover result")
+    return tuple(errors)
+
+
 __all__ = [
     "PROVER_RUN_INCOMPLETE",
     "PROVER_RUN_INFRASTRUCTURE_INVALID",
     "PROVER_RUN_STATUSES",
     "PROVER_RUN_VERIFIED",
     "ProverResult",
+    "summary_consistency_errors",
 ]

@@ -182,24 +182,26 @@ def test_source_navigation_binds_the_arm_manifest(
     cmd = [
         "python", "--file", "out/source/task/Target.ec", "--lemma", "target",
         "--include-dir", "easycrypt-src/theories",
+        "--source-manifest", "out/source_manifest.json",
     ]
     env: dict[str, str] = {}
-    ok, reason = suite_run._enable_source_navigation(
-        cmd, env, source_manifest=Path("out/source_manifest.json")
+    ok, reason = suite_run._bind_source_navigation(
+        cmd, env, enabled=True, source_manifest=Path("out/source_manifest.json")
     )
     assert ok, reason
-    assert env[SOURCE_RESOURCE_MANIFEST_ENV] == "out/source_manifest.json"
+    assert SOURCE_RESOURCE_MANIFEST_ENV not in env
+    assert cmd[-2:] == ["--source-manifest", "out/source_manifest.json"]
 
     wrong_lemma = [*cmd[:4], "helper", *cmd[5:]]
     env = {}
-    ok, _reason = suite_run._enable_source_navigation(
-        wrong_lemma, env, source_manifest=Path("out/source_manifest.json")
+    ok, _reason = suite_run._bind_source_navigation(
+        wrong_lemma, env, enabled=True, source_manifest=Path("out/source_manifest.json")
     )
     assert not ok
     assert SOURCE_RESOURCE_MANIFEST_ENV not in env
 
-    ok, _reason = suite_run._enable_source_navigation(
-        cmd, {}, source_manifest=Path("out/missing.json")
+    ok, _reason = suite_run._bind_source_navigation(
+        cmd, {}, enabled=True, source_manifest=Path("out/missing.json")
     )
     assert not ok
 
@@ -222,3 +224,79 @@ def test_inherited_source_manifest_never_reaches_an_arm(tmp_path: Path) -> None:
     )
     assert not ok and "missing" in reason
     assert SOURCE_RESOURCE_MANIFEST_ENV not in env
+
+
+@pytest.mark.parametrize("fail", [False, True])
+@pytest.mark.parametrize("inherited", [False, True])
+def test_orchestrator_source_environment_is_explicit_and_restored(
+    tmp_path, monkeypatch, fail, inherited,
+):
+    import os
+    from workflow import orchestrator
+    from workflow.schemas.config import RunConfig
+    from workflow.proof_tool.easycrypt_source_resource import SOURCE_RESOURCE_MANIFEST_ENV
+
+    project = _prepared_project(tmp_path)
+    monkeypatch.setattr(orchestrator, "_PROJECT_ROOT", project)
+    keys = ("EVAL_TARGET_LEMMA", SOURCE_RESOURCE_MANIFEST_ENV)
+    for key in keys:
+        if inherited:
+            monkeypatch.setenv(key, "external")
+        else:
+            monkeypatch.delenv(key, raising=False)
+    prior = {key: os.environ.get(key) for key in keys}
+    seen = []
+
+    @orchestrator._configure_run_environment
+    def launch(config):
+        seen.append({key: os.environ.get(key) for key in keys})
+        if fail:
+            raise RuntimeError("provider failed")
+        return "early return"
+
+    for enabled in (True, False):
+        config = RunConfig(
+            file="out/source/task/Target.ec", lemma="target",
+            eval_mode=enabled,
+            source_manifest="out/source_manifest.json" if enabled else "",
+        )
+        if fail:
+            with pytest.raises(RuntimeError, match="provider failed"):
+                launch(config)
+        else:
+            assert launch(config) == "early return"
+        assert {key: os.environ.get(key) for key in keys} == prior
+    assert seen == [
+        {"EVAL_TARGET_LEMMA": "target",
+         SOURCE_RESOURCE_MANIFEST_ENV: str(project / "out/source_manifest.json")},
+        {key: None for key in keys},
+    ]
+
+
+def test_orchestrator_rejects_invalid_manifest_before_run_body(tmp_path, monkeypatch):
+    import os
+    from workflow import orchestrator
+    from workflow.schemas.config import RunConfig
+    from workflow.proof_tool.easycrypt_source_resource import SOURCE_RESOURCE_MANIFEST_ENV
+
+    monkeypatch.setattr(orchestrator, "_PROJECT_ROOT", tmp_path)
+    monkeypatch.setenv(SOURCE_RESOURCE_MANIFEST_ENV, "external")
+    monkeypatch.setattr(
+        orchestrator, "_duplicate_lemma_error",
+        lambda _config: pytest.fail("run body reached with invalid source manifest"),
+    )
+    with pytest.raises(ValueError, match="manifest escapes or is missing"):
+        orchestrator.run(RunConfig(
+            file="Target.ec", lemma="target", source_manifest="missing.json",
+        ))
+    assert os.environ[SOURCE_RESOURCE_MANIFEST_ENV] == "external"
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_runtime_source_anchor_matches_tool_contract(tmp_path, enabled):
+    anchor = _prover_system_anchor(
+        NodeMemory(tmp_path, "Tree_0_0"),
+        resolve_proof_tool_contract(L1, source_navigation_enabled=enabled),
+    )
+    assert ("Source navigation is unavailable" in anchor) is not enabled
+    assert ("`read_easycrypt_source`" in anchor) is enabled

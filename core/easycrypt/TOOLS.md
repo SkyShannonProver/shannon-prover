@@ -115,7 +115,7 @@ semantic fallback.
 
 ## Environment
 
-The backend runs the repository-managed `r2026.06` toolchain that
+The backend runs the repository-managed `r2026.10` toolchain that
 `ec_env.py` selects and verifies. Install it as described in
 [README.md#install](../../README.md#install) (`tools/bootstrap_easycrypt.py`).
 AGENTS.md states the rules for direct `easycrypt` commands and OS sandboxes.

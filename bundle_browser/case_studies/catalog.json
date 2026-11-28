@@ -8,7 +8,7 @@
           "id": "mlkem",
           "path": "MLWE_PKE_Hash.ec",
           "role": "Completed target file",
-          "sha256": "3d18361553c6b26f786b012cf2ef0abe266ec0aa087addeba8585e8952b65bee",
+          "sha256": "4f0f4307d2e77472c4b073e21876b3be6984613939428b05879f2a9ae4292d8b",
           "source": "mlkem/MLWE_PKE_Hash.ec"
         },
         {
@@ -82,8 +82,12 @@
           "Target declaration, protected declarations and seven sibling files match the baseline."
         ],
         [
-          "Final SHA-256",
-          "3d18361553c6b26f786b012cf2ef0abe266ec0aa087addeba8585e8952b65bee"
+          "Porting",
+          "Ported to EasyCrypt r2026.10 after the run, which used r2026.06: one proof line now proves the non-negativity of a probability bound, which r2026.10 asks for. No statement changed. The file shown is the ported one; eval/case_studies/mlkem/PORTING.md in the repository lists the change."
+        ],
+        [
+          "Final SHA-256 (ported)",
+          "4f0f4307d2e77472c4b073e21876b3be6984613939428b05879f2a9ae4292d8b"
         ]
       ],
       "id": "mlkem",
@@ -114,7 +118,7 @@
           "id": "dilithium",
           "path": "Dilithium.ec",
           "role": "Completed target file",
-          "sha256": "7b2dca294dabdf66b49cf95f7e289342ee39c0fc864edee5c7ae1e9a36b032b0",
+          "sha256": "c8a5173005b2e8027cafe872dcaaa223412f80a99ad0311805dc02b213de0b9b",
           "source": "dilithium/Dilithium.ec"
         },
         {
@@ -226,7 +230,7 @@
           "id": "dilithium-polyreduce",
           "path": "PolyReduce.ec",
           "role": "Provided dependency",
-          "sha256": "be1e08e13ab0171f4de2e0a3cbac79907791c16f7425bd50462ad508185df138",
+          "sha256": "0592566cfbea5bf74a485199a7aff1f17d50154465ba0042448eb17264dbbd17",
           "source": "dilithium/PolyReduce.ec"
         },
         {
@@ -282,7 +286,7 @@
           "id": "dilithium-zqrounding",
           "path": "ZqRounding.eca",
           "role": "Provided dependency",
-          "sha256": "493e77cfe9825a5a36d1192871027c6193a093ff4f25b87fb26fa31914a7677f",
+          "sha256": "ee5e42b5f5ca7dcb68f707eb5d04a79290a8bf9d85ce175808e7a2c6c49824ed",
           "source": "dilithium/ZqRounding.eca"
         }
       ],
@@ -302,15 +306,19 @@
         ],
         [
           "Preservation",
-          "Original claim and protected declarations accepted by the final audit; all 24 sibling files match the launch baseline."
+          "Original claim and protected declarations accepted by the final audit; all 24 sibling files match the launch baseline. Porting later changed PolyReduce.ec and ZqRounding.eca (see Porting)."
         ],
         [
           "Shannon contribution",
           "29 verified jobs, 28 imported helper proofs. One nested-theory import failed and was recovered through a flattened replacement."
         ],
         [
-          "Final SHA-256",
-          "7b2dca294dabdf66b49cf95f7e289342ee39c0fc864edee5c7ae1e9a36b032b0"
+          "Porting",
+          "Ported to EasyCrypt r2026.10 after the run, which used r2026.06: four proof steps now prove the non-negativity of a probability bound, and the supplied PolyReduce.ec and ZqRounding.eca no longer override a subtype with an abstract type in a clone, which r2026.07 rejects as a soundness fix. No statement changed. The files shown are the ported ones; eval/case_studies/dilithium/PORTING.md in the repository lists the changes."
+        ],
+        [
+          "Final SHA-256 (ported)",
+          "c8a5173005b2e8027cafe872dcaaa223412f80a99ad0311805dc02b213de0b9b"
         ]
       ]
     },
@@ -321,7 +329,7 @@
           "id": "chacha",
           "path": "chacha_poly.ec",
           "role": "Completed target file",
-          "sha256": "4d0d9c98dcfa2506e8e887ac33d6a9dd9e283f08dec298cc878532564f0899ca",
+          "sha256": "af8645d528d5056d4750556fe6a8cff3dd0670bd0a4069eb9933dfc15d46a664",
           "source": "chacha/chacha_poly.ec"
         },
         {
@@ -360,8 +368,12 @@
           "Agent helper declarations are in the marked scratchpad. Other parts of the file include the supplied model and pre-existing declarations."
         ],
         [
-          "Final SHA-256",
-          "4d0d9c98dcfa2506e8e887ac33d6a9dd9e283f08dec298cc878532564f0899ca"
+          "Porting",
+          "Ported to EasyCrypt r2026.10 after the run, which used r2026.06: eleven proof lines in the scratchpad, ten proving the non-negativity of a probability bound and one unfolding function composition. No statement changed. The file shown is the ported one; eval/case_studies/chacha/PORTING.md in the repository lists the changes."
+        ],
+        [
+          "Final SHA-256 (ported)",
+          "af8645d528d5056d4750556fe6a8cff3dd0670bd0a4069eb9933dfc15d46a664"
         ]
       ],
       "id": "chacha",

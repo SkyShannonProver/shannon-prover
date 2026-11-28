@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 from core.easycrypt.session.session_commit_response import write_commit_response_artifact  # noqa: E402
 from core.easycrypt.session.session_events import append_event  # noqa: E402
+from core.easycrypt.session.session_projection import read_proof_state_projection  # noqa: E402
 from core.easycrypt.session.session_tactic_execution_result import (  # noqa: E402
     write_tactic_execution_result_artifact,
 )
@@ -319,29 +320,6 @@ def test_resume_replay_gate_allows_closed_state_without_expected_hash() -> None:
     assert reason == ""
 
 
-def test_resume_replay_gate_checks_explicit_closed_identity_contract() -> None:
-    snapshot = WorkflowSessionSnapshot(
-        session_dir="/tmp/session",
-        exists=True,
-        ok=True,
-        status="session_closed_pending_verification",
-        goals_discharged=True,
-        qed_committed=True,
-        history_tactics=["proc.", "qed."],
-        latest_transition={"tactic": "qed."},
-    )
-
-    checked, reason = _resume_replay_gate(
-        snapshot,
-        replay_prefix=["proc.", "qed."],
-        expected_goal_hash="",
-        expected_goal_identity_required=False,
-    )
-
-    assert checked is True
-    assert reason == ""
-
-
 def test_resume_replay_gate_waits_for_active_mutating_tool() -> None:
     snapshot = WorkflowSessionSnapshot(
         session_dir="/tmp/session",
@@ -385,7 +363,14 @@ def test_resume_replay_gate_waits_for_replay_transition() -> None:
     assert reason == ""
 
 
-def test_observer_reads_candidate_closed_projection() -> None:
+@pytest.mark.parametrize(
+    ("qed_committed", "completion_candidate"),
+    [(True, True), (False, False), (True, False)],
+)
+def test_observer_copies_one_projection_without_rederiving_closure(
+    qed_committed: bool,
+    completion_candidate: bool,
+) -> None:
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         (d / "current.out").write_text(
@@ -426,13 +411,36 @@ def test_observer_reads_candidate_closed_projection() -> None:
         })
         _tool_result(d, "next")
 
-        snapshot = observe_session(d)
+        projection = read_proof_state_projection(d, infer_live_tool_name=True)
+        assert projection.qed_committed is True
+        assert projection.session_completion_candidate is True
+        # Deliberately disagree with the closed status/history: the observer
+        # must copy the projection's verdicts, not rederive them.
+        observed_projection = SimpleNamespace(
+            **vars(projection),
+            qed_committed=qed_committed,
+            session_completion_candidate=completion_candidate,
+        )
+        # Files may advance after the projection was read. Mixing a second
+        # history/event read into the snapshot would cross that boundary.
+        (d / "history.ec").write_text("different_history.\n", encoding="utf-8")
+        (d / "events.jsonl").write_text("", encoding="utf-8")
+        with patch(
+            "workflow.tree.session_observer.read_proof_state_projection",
+            return_value=observed_projection,
+        ) as read_projection:
+            snapshot = observe_session(d)
+        read_projection.assert_called_once_with(d, infer_live_tool_name=True)
+
         assert snapshot.ok is True
         assert snapshot.status == "session_closed_pending_verification"
-        assert snapshot.qed_committed is True
+        assert snapshot.qed_committed is qed_committed
         assert snapshot.goals_discharged is True
-        assert snapshot.session_completion_candidate is True
+        assert snapshot.session_completion_candidate is completion_candidate
         assert snapshot.tactic_count == 1
+        assert snapshot.history_tactics == ["qed."]
+        assert snapshot.event_count == len(projection.source_events)
+        assert snapshot.latest_tool_name == "next"
 
 
 def test_observer_flags_bad_commit_response_hash() -> None:

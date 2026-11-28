@@ -208,6 +208,27 @@ let is_abbrev op =
   | OB_nott _ -> true
   | _ -> false
 
+(* The delta-reduction policy: the (uninstantiated) body of a plain
+   operator or predicate, provided the reduction mode allows unfolding
+   it. The single point of truth for both EcEnv.Op.reduce and the cbv
+   evaluator. *)
+let operator_body
+  ~(mode : [`Force | `IfTransparent | `IfApplied]) ~(nargs : int)
+  (op : operator) : form option
+=
+  match op.op_kind with
+  | OB_oper (Some (OP_Plain f))
+  | OB_pred (Some (PR_Plain f)) ->
+    let ok =
+      match mode with
+      | `Force         -> true
+      | `IfTransparent -> not op.op_opaque.reduction
+      | `IfApplied     -> nargs >= odfl max_int op.op_unfold
+    in
+    if ok then Some f else None
+
+  | _ -> None
+
 let is_prind op =
   match op.op_kind with
   | OB_pred (Some (PR_Ind _)) -> true
@@ -336,6 +357,7 @@ type rkind = [
 ]
 
 type ring = {
+  r_name  : EcSymbols.symbol option;
   r_type  : EcTypes.ty;
   r_zero  : EcPath.path;
   r_one   : EcPath.path;
@@ -386,3 +408,89 @@ let field_equal f1 f2 =
      ring_equal f1.f_ring f2.f_ring
   && EcPath.p_equal f1.f_inv f2.f_inv
   && EcUtils.oall2 EcPath.p_equal f1.f_div f2.f_div
+
+(* -------------------------------------------------------------------- *)
+type binding_size = form * (int option)
+
+type crb_theory1_kind =
+  | CRBT_Type   of EcPath.path
+  | CRBT_Op     of ty_params * expr
+  | CRBT_Lemma  of EcPath.path
+
+type crb_theory1 = 
+  { name: EcSymbols.symbol
+  ; kind: crb_theory1_kind }
+
+type crb_theory =
+  crb_theory1 list
+
+type crb_bitstring =
+  { type_  : EcPath.path
+  ; from_  : EcPath.path
+  ; to_    : EcPath.path
+  ; ofint  : EcPath.path
+  ; touint : EcPath.path
+  ; tosint : EcPath.path
+  ; size   : binding_size
+  ; theory : crb_theory }
+  
+type crb_array =
+  { type_  : EcPath.path
+  ; get    : EcPath.path
+  ; set    : EcPath.path
+  ; tolist : EcPath.path
+  ; oflist : EcPath.path
+  ; size   : binding_size
+  ; theory : crb_theory }
+  
+type bv_opkind = [
+  | `Add      of binding_size (* size *)
+  | `Sub      of binding_size (* size *)
+  | `Mul      of binding_size (* size *)
+  | `Div      of binding_size * bool (* size + sign *)
+  | `Rem      of binding_size * bool (* size + sign *)
+  | `Shl      of binding_size (* size *)
+  | `Shr      of binding_size * bool (* size + sign *)
+  | `Shls     of binding_size * binding_size (* size *)
+  | `Shrs     of binding_size * binding_size * bool (* size + sign *)
+  | `Rol      of binding_size (* size *)
+  | `Rol      of binding_size (* size *)
+  | `Ror      of binding_size (* size *)
+  | `And      of binding_size (* size *)
+  | `Or       of binding_size (* size *)
+  | `Xor      of binding_size (* size *)
+  | `Not      of binding_size (* size *)
+  | `Opp      of binding_size (* size *)
+  | `Lt       of binding_size * bool (* size + sign *) 
+  | `Le       of binding_size * bool (* size + sign *)
+  | `Extend   of binding_size * binding_size * bool (* size in + size out + sign *)
+  | `Truncate of binding_size * binding_size (* size in + size out *)
+  | `Extract  of binding_size * binding_size * bool (* size in + size out * aligned *)
+  | `Insert   of binding_size * binding_size (* size in + size out *)
+  | `Concat   of binding_size * binding_size * binding_size (* size in1 + size in2 *)
+  | `Init     of binding_size (* size_out *)
+  | `Get      of binding_size (* size_in *)
+  | `AInit    of binding_size * binding_size (* arr_len + size_out *)
+  | `PAInit   of binding_size (* arr_len; element size resolved at use (polymorphic) *)
+  | `Map      of binding_size * binding_size * binding_size (* size_in + size_out + arr_size *)
+  | `A2B      of (binding_size * binding_size) * binding_size (* (arr_len, elem_sz), out_size *)
+  | `B2A      of binding_size * (binding_size * binding_size) (* size in, (arr_len, elem_sz)  *)
+  | `ASliceGet of (binding_size * binding_size) * binding_size (* arr_len + el_sz + sz_out *)
+  | `ASliceSet of (binding_size * binding_size) * binding_size (* arr_len + el_sz + sz_in *)
+]
+  
+type crb_bvoperator =
+  { kind     : bv_opkind
+  ; types    : EcPath.path list
+  ; operator : EcPath.path }
+  
+type crb_circuit =
+{ name     : string
+; circuit  : Lospecs.Ast.adef
+; operator : EcPath.path }
+
+type crbinding =
+| CRB_Bitstring  of crb_bitstring
+| CRB_Array      of crb_array
+| CRB_BvOperator of crb_bvoperator
+| CRB_Circuit    of crb_circuit

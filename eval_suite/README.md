@@ -24,9 +24,11 @@ evidence, not runnable suite templates, and the runner rejects archive paths.
 
 ## Commands
 
-```bash
-uv run python tools/bootstrap_easycrypt.py --verify-only
+Complete [installation and its native/SMT check](../README.md#install), then
+run these commands from the repository root. `--dry-run` displays the plan;
+it does not verify the native toolchain or contact a model.
 
+```bash
 # inspect the public demo without launching an agent
 uv run python -m eval_suite.run \
   --suite eval_suite/suites/demo_pir.json \
@@ -36,8 +38,8 @@ uv run python -m eval_suite.run \
 uv run python -m eval_suite.run \
   --suite eval_suite/suites/demo_pir.json
 
-# refresh metrics for an existing run output directory
-uv run python -m eval_suite.metrics artifacts/eval_suite/<run_dir>
+# refresh metrics (replace this path with the run's output directory)
+uv run python -m eval_suite.metrics artifacts/eval_suite/my-run
 ```
 
 Strict live evaluation currently requires Linux and `bubblewrap` so the model

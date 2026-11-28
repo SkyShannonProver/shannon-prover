@@ -110,7 +110,7 @@ def _prover_system_anchor(
         f"`{DECLARATION_RESOLVE_TOOL_IDENTITY.tool}`; never use provider-native "
         "filesystem, shell, or source-reading tools."
         if manifest.source_navigation_enabled
-        else ""
+        else " Source navigation is unavailable in this runtime contract."
     )
     source_map = (
         source_resource.render_source_map()

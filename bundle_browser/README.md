@@ -52,8 +52,11 @@ prefix returned to the outer agent, or what established final success. See
 
 ## Preview the complete public website
 
-From a public checkout or an exported public tree, build the same directory
-layout used by GitHub Pages:
+The build needs the recorded run bundles under `agent_view_runs/`. They are
+published on the website but are not part of the public repository, so in a
+public checkout `build_site.py` stops with "No public benchmark bundles
+found". With the bundles present, build the same directory layout used by
+GitHub Pages:
 
 ```bash
 python3 bundle_browser/build_site.py --out artifacts/site

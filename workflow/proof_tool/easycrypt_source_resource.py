@@ -79,13 +79,34 @@ class EasyCryptSourceResource:
         environ: Mapping[str, str] | None = None,
         emit: Callable[[dict[str, Any]], None] | None = None,
     ) -> "EasyCryptSourceResource | None":
+        """Adapt the manager's worker transport to the explicit manifest API."""
         env = environ if environ is not None else os.environ
         raw_manifest = str(env.get(SOURCE_RESOURCE_MANIFEST_ENV) or "").strip()
         if not raw_manifest:
             return None
+        return cls.from_manifest(
+            raw_manifest,
+            project_root=project_root,
+            source_file=source_file,
+            target_lemma=target_lemma,
+            include_dir=include_dir,
+            emit=emit,
+        )
 
+    @classmethod
+    def from_manifest(
+        cls,
+        manifest: str | Path,
+        *,
+        project_root: Path,
+        source_file: str | Path,
+        target_lemma: str,
+        include_dir: str | Path = "",
+        emit: Callable[[dict[str, Any]], None] | None = None,
+    ) -> "EasyCryptSourceResource":
+        """Validate an explicit source boundary before any provider launch."""
         root = Path(project_root).resolve()
-        manifest_path = _resolve_project_path(root, raw_manifest)
+        manifest_path = _resolve_project_path(root, str(manifest))
         if not manifest_path.is_file() or not manifest_path.is_relative_to(root):
             raise EasyCryptSourceResourceError(
                 "source resource manifest escapes or is missing from the project"
@@ -199,6 +220,32 @@ class EasyCryptSourceResource:
             target_lemma=str(target_lemma),
         )
 
+    def _validate_prepared_sources(self) -> None:
+        """Check every native import input, including added shadowing files."""
+        try:
+            if self.isolated_root.resolve() != self.isolated_root:
+                raise EasyCryptSourceResourceError(
+                    "prepared source root drifted against its manifest"
+                )
+            paths = set()
+            for path in self.isolated_root.rglob("*"):
+                if path.is_symlink():
+                    raise EasyCryptSourceResourceError(
+                        "prepared source tree contains a symlink"
+                    )
+                if path.is_file() and path.suffix.lower() in SOURCE_SUFFIXES:
+                    paths.add(path.relative_to(self.isolated_root).as_posix())
+            if paths != set(self.stripped_sha256):
+                raise EasyCryptSourceResourceError(
+                    "prepared source file set drifted against its manifest"
+                )
+            for path in self.task_paths:
+                self._load_source_file(path)
+        except OSError as exc:
+            raise EasyCryptSourceResourceError(
+                f"cannot validate prepared source: {exc}"
+            ) from exc
+
     @contextmanager
     def _target_environment(self) -> Iterator[Path]:
         """The target file cut at its open proof, as the manager's context is.
@@ -214,11 +261,12 @@ class EasyCryptSourceResource:
             )
         from core.easycrypt.lemma_extract import extract_lemma
 
+        self._validate_prepared_sources()
         try:
             text = extract_lemma(
                 self.isolated_file, self.target_lemma, open_proof=True,
             )
-        except ValueError as exc:
+        except (OSError, ValueError) as exc:
             raise EasyCryptSourceResourceError(
                 f"cannot prepare the target environment: {exc}"
             ) from exc
@@ -230,6 +278,7 @@ class EasyCryptSourceResource:
             with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
                 stream.write(text)
             yield path
+            self._validate_prepared_sources()
         finally:
             try:
                 path.unlink()

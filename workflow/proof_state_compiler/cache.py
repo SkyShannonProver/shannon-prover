@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Generic, TypeVar
 
 from core.digests import sha256_json
 from core.easycrypt.proof_state_compiler.compiler import ProofStateCompiler
 from core.easycrypt.proof_state_compiler.contracts import (
     CandidateSurface,
     CertificationResult,
-    CompilerInvocationContext,
     LoadedDeclaration,
     ProvenanceRef,
     ResourceLoadPlan,
@@ -26,46 +24,9 @@ from workflow.proof_state_compiler.input_gateway import LiveCompilerInput
 from workflow.proof_state_compiler.activation import ActivationPlan
 
 
-_ResultT = TypeVar("_ResultT")
-
-
-# Stable telemetry vocabulary for the three implemented reuse mechanisms.
-# These are deliberately service-instance scopes: none authorizes cross-node,
-# cross-evaluation, or global reuse of proof-state semantic results.
-EXACT_OBSERVATION_CACHE_SCOPE = "service_instance_exact_observation"
+# Service-instance scopes never authorize cross-node or global semantic reuse.
 MATERIAL_CERTIFICATION_CACHE_SCOPE = "service_instance_material_proof_state"
 RESOURCE_ENVIRONMENT_CACHE_SCOPE = "service_instance_resource_environment"
-
-
-@dataclass(frozen=True)
-class ExactObservationCacheEntry(Generic[_ResultT]):
-    key: str
-    value: _ResultT
-    origin_environment_id: str
-
-
-@dataclass
-class ExactObservationCompilerCache(Generic[_ResultT]):
-    """Reuse a whole result only for the same manager observation identity."""
-
-    _entry: ExactObservationCacheEntry[_ResultT] | None = None
-
-    def get(self, key: str) -> ExactObservationCacheEntry[_ResultT] | None:
-        entry = self._entry
-        return entry if entry is not None and entry.key == key else None
-
-    def store(
-        self,
-        *,
-        key: str,
-        value: _ResultT,
-        origin_environment_id: str,
-    ) -> None:
-        self._entry = ExactObservationCacheEntry(
-            key=key,
-            value=value,
-            origin_environment_id=origin_environment_id,
-        )
 
 
 @dataclass(frozen=True)
@@ -196,82 +157,6 @@ class ResourceEnvironmentCache:
             del self._entries[oldest]
 
 
-def exact_observation_cache_key(
-    live: LiveCompilerInput,
-    *,
-    history: tuple[str, ...],
-    compiler: ProofStateCompiler,
-    activation_plan: ActivationPlan,
-    invocation_context: CompilerInvocationContext,
-) -> str:
-    """Hash a complete observation while excluding only read occurrence IDs.
-
-    A cached result retains its original authoritative provenance and verifier
-    witness. The caller must first obtain a fresh event-bound input and may
-    reuse only when this complete observation identity is unchanged.
-    """
-
-    snapshot = live.snapshot
-    state = snapshot.state_ref
-    payload = {
-        "state": state.identity_payload(),
-        "target": {
-            "source_file": snapshot.target.source_file,
-            "lemma": snapshot.target.lemma,
-        },
-        "snapshot": {
-            "goal_lines": list(snapshot.goal_lines),
-            "goal_count": snapshot.goal_count,
-            "goal_count_known": snapshot.goal_count_known,
-            "closed": snapshot.closed,
-            "native_state": _native_state_payload(live),
-        },
-        "committed_history": list(history),
-        "invocation_context_sha256": invocation_context.identity_sha256,
-        "source_units": [
-            {
-                "source_ref": unit.source_ref,
-                "source_sha256": unit.source_sha256,
-            }
-            for unit in live.environment.source_units
-        ],
-        "easycrypt_runtime_identity_sha256": (
-            live.environment.easycrypt_runtime.semantic_identity_sha256
-            if live.environment.easycrypt_runtime is not None
-            else ""
-        ),
-        "initial_loaded_declarations": [
-            {
-                "symbol": item.symbol,
-                "source_ref": item.source_ref,
-                "declaration_sha256": item.declaration_sha256,
-            }
-            for item in live.environment.loaded_declarations
-        ],
-        "native_semantic_observations": _native_semantic_payloads(
-            live,
-            include_request_identity=True,
-        ),
-        "compiler_features": [
-            {
-                **_feature_gate_payload(item),
-                "certification_policy": item.spec.certification_policy,
-            }
-            for item in compiler.features
-        ],
-        # This cache stores P1-P4 plus certifications, never admission or
-        # presentation. Audit and treatment may therefore share this identity
-        # when their active pass/certification sets are identical.
-        "activation": {
-            "pass_feature_ids": list(activation_plan.pass_feature_ids),
-            "certification_feature_ids": list(
-                activation_plan.certification_feature_ids
-            ),
-        },
-    }
-    return sha256_json(payload)
-
-
 def material_proof_state_fingerprint(
     live: LiveCompilerInput,
     *,
@@ -326,10 +211,7 @@ def material_proof_state_fingerprint(
             }
             for item in live.environment.loaded_declarations
         ],
-        "native_semantic_observations": _native_semantic_payloads(
-            live,
-            include_request_identity=False,
-        ),
+        "native_semantic_observations": _native_semantic_payloads(live),
     }
     return MaterialProofStateFingerprint(sha256_json(payload))
 
@@ -435,12 +317,10 @@ def _feature_gate_payload(feature: FeatureDefinition) -> dict[str, object]:
 
 def _native_semantic_payloads(
     live: LiveCompilerInput,
-    *,
-    include_request_identity: bool,
 ) -> list[dict[str, object]]:
-    """Return native facts at exact-observation or material-state identity."""
+    """Return native facts without event-occurrence identity."""
 
-    payloads = [{
+    return [{
         "feature_id": item.feature_id,
         "producer_id": item.producer_id,
         "query_kind": item.query_kind,
@@ -455,16 +335,6 @@ def _native_semantic_payloads(
         "runtime_identity_sha256": item.runtime_identity_sha256,
         "companion_identity_sha256": item.companion_identity_sha256,
     } for item in live.environment.native_semantic_observations]
-    if include_request_identity:
-        for payload, item in zip(
-            payloads,
-            live.environment.native_semantic_observations,
-        ):
-            payload["request_id"] = item.request_id
-            payload["request_identity_sha256"] = (
-                item.request_identity_sha256
-            )
-    return payloads
 
 
 def _native_state_payload(live: LiveCompilerInput) -> dict[str, object] | None:

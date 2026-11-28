@@ -3,6 +3,10 @@
 # hashes those exact bytes.
 easycrypt-src/** whitespace=-trailing-space,-blank-at-eof
 
+# The case studies keep the recorded proof files' bytes (case.json records
+# their hashes), and PORTING.md quotes unified diffs of them verbatim.
+eval/case_studies/** whitespace=-trailing-space,-blank-at-eof
+
 # Parallel branches each add changelog entries; a union merge keeps both sides
 # instead of conflicting. tests/public/repo/test_changelog.py checks the result.
 CHANGELOG.md merge=union

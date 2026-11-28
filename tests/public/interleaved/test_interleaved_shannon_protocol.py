@@ -2313,7 +2313,7 @@ def test_candidate_snapshot_accepts_only_disclosed_continuation(
         )
 
 
-def test_shannon_wrapper_projects_only_canonical_prover_result(tmp_path: Path) -> None:
+def _write_canonical_summary(tmp_path: Path) -> tuple[ProverResult, Path]:
     iteration = tmp_path / "one_run" / "iteration_1"
     iteration.mkdir(parents=True)
     result = ProverResult(
@@ -2330,9 +2330,24 @@ def test_shannon_wrapper_projects_only_canonical_prover_result(tmp_path: Path) -
         encoding="utf-8",
     )
 
+    return result, iteration / "prover_run_result.json"
+
+
+def test_shannon_wrapper_projects_only_canonical_prover_result(tmp_path: Path) -> None:
+    result, expected_path = _write_canonical_summary(tmp_path)
     loaded, path = _canonical_prover_result(tmp_path)
     assert loaded.result_id == result.result_id
-    assert path == iteration / "prover_run_result.json"
+    assert path == expected_path
+
+
+def test_shannon_wrapper_rejects_non_boolean_summary(tmp_path: Path) -> None:
+    _write_canonical_summary(tmp_path)
+    path = tmp_path / "one_run" / "summary.json"
+    summary = json.loads(path.read_text())
+    summary["final_proved"] = 1
+    path.write_text(json.dumps(summary))
+    with pytest.raises(ValueError, match="summary final_proved contradicts"):
+        _canonical_prover_result(tmp_path)
 
 
 def test_shannon_wrapper_rejects_process_success_without_result(tmp_path: Path) -> None:

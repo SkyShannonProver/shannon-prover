@@ -33,7 +33,9 @@ _ANCHOR = "__shannon_compiler_namespace_anchor_zXyQ__"
 _IDENTIFIER = re.compile(
     r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$"
 )
-# EasyCrypt r2026.06's ``print`` section names (ecPrinting.ml, od_name).
+# EasyCrypt r2026.10's ``print`` section names (ecPrinting.ml, od_name). It
+# also has a ``procedures`` section, for ``print M.f``; this module does not
+# resolve procedures, so such a block stays unclassified.
 _SECTION_KINDS = {
     "type declarations": "type",
     "operators, predicates or exceptions": "operator",
@@ -43,9 +45,15 @@ _SECTION_KINDS = {
     "module types": "module_type",
 }
 _SECTION_HEADER = re.compile(r"^\* In \[([^\]\n]+)\]:\s*$", re.MULTILINE)
+# ``print`` of a name in no category (ecPrinting.ml, pr_any). The name is
+# quoted `like this'; an EasyCrypt identifier may itself end in a quote.
 _NO_SUCH_OBJECT = re.compile(
-    r"^\s*\|?\s*no such object in any category\s*$", re.MULTILINE
+    r"^\s*\|?\s*no object `.*' in any category\s*$", re.MULTILINE
 )
+# Since r2026.09 ``print`` puts the name ``locate`` reports before a type,
+# operator or lemma that lives in a namespace: ``(* T.h *)`` or
+# ``(* Int.mulzC (shorten name: mulzC) *)``, on its own line.
+_LOCATED_NAME = re.compile(r"\A\(\*[^\n]*\*\)[ \t]*\n")
 _THEORY_DECLARATION = re.compile(
     r"^(?:\s*\(\*\s*import\s*\*\)\s*)?\s*(?:local\s+)?"
     r"(module(?:\s+type)?|theory|op|pred|abbrev|lemma|axiom|type)\s+"
@@ -283,23 +291,27 @@ def _split_exact_print_blocks(output: str, count: int) -> list[str]:
 
 def _parse_declaration_block(block: str, symbol: str) -> dict | None:
     base = symbol.split(".")[-1]
+    # A name may end in a quote, after which ``\b`` does not match.
+    end = r"(?![A-Za-z0-9_'])"
     patterns = (
         rf"\bmodule\s+(?:type\s+)?{re.escape(base)}\s*[\(={{ ]",
         rf"\b(?:local\s+)?theory\s+{re.escape(base)}\.",
-        rf"\b(?:local\s+)?(?:op|pred|abbrev)\s+{re.escape(base)}\b",
+        rf"\b(?:local\s+)?(?:op|pred|abbrev)\s+{re.escape(base)}{end}",
         rf"\b(?:local\s+)?(?:lemma|equiv|axiom)\s+(?:\[[^\]]*\]\s*)?"
         rf"{re.escape(base)}[:\s\[]",
-        rf"\btype\s+{re.escape(base)}\b",
+        rf"\btype\s+{re.escape(base)}{end}",
     )
     if not block or not any(re.search(pattern, block) for pattern in patterns):
         return None
     header = _SECTION_HEADER.search(block)
     section = header.group(1) if header else ""
     kind = _SECTION_KINDS.get(section, "declaration")
-    # The ``* In [...]`` line is EasyCrypt display metadata, not declaration
-    # syntax. Keep it for kind classification above, but never hand it to a
-    # compiler feature or agent as copyable source.
+    # The ``* In [...]`` line and the located-name comment are EasyCrypt
+    # display metadata, not declaration syntax. Keep the first for kind
+    # classification above, but never hand either to a compiler feature or
+    # agent as copyable source.
     body = block[header.end():].strip() if header else block.strip()
+    body = _LOCATED_NAME.sub("", body, count=1).strip()
     return {
         "requested": symbol,
         "status": "resolved",

@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parents[3]
 def test_easycrypt_release_and_vendored_snapshot_are_exactly_locked() -> None:
     lock = verify_locked_easycrypt_source()
 
-    assert lock.release_tag == "r2026.06"
-    assert lock.source_commit == "1c7e6d78eb1cfb44a4c98e00e1b5ef8b5bfd30c9"
-    assert lock.expected_build_id == "r2026.06"
+    assert lock.release_tag == "r2026.10"
+    assert lock.source_commit == "859766e50e936fb9e420fb6fb1ad8824ffb8d83e"
+    assert lock.expected_build_id == "r2026.10"
     assert lock.ocaml_package == "ocaml-base-compiler.4.14.2"
     assert lock.native_adapter_abi == NATIVE_ADAPTER_ABI == 3
 

@@ -60,8 +60,16 @@ verified.
   object without requiring or enumerating fields so malformed submissions can
   reach manager-owned protocol repair.  The manager is the only semantic
   intent decoder and admission authority.
-- Nodes with source navigation enabled (eval nodes and interleaved inner
-  nodes) additionally advertise `search_easycrypt_source`,
+- Source navigation is enabled explicitly through `RunConfig.source_manifest`
+  or `--source-manifest`. The orchestrator validates the proof-stripped manifest
+  against the target before launching a provider and saves the input in the run
+  configuration. An empty value disables source tools, including when the caller
+  inherited a source-manifest environment variable. Eval and interleaved runners
+  pass their prepared manifests through this same entry point. The environment
+  variable is only manager-to-worker transport and is restored on every exit.
+  Root and child task prompts defer capability claims to the resolved runtime
+  tool contract.
+- Nodes with source navigation enabled additionally advertise `search_easycrypt_source`,
   `read_easycrypt_source`, and `resolve_easycrypt_declaration`. Search performs
   bounded literal matching over the attested task files and configured theory
   roots and returns copy-ready paths and line numbers. Read takes one exact

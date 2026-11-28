@@ -676,6 +676,14 @@ def test_legal_node_memory_anchor_lives_in_system_prompt_not_per_turn(tmp_path: 
     assert "1. proc." in proof
     assert "2. wp." in proof
 
+    memory.write_latest_followup(
+        turn_index=2, result_payload={}, followup_text="",
+        workspace_view={"proof_so_far": "stale proof"}, committed_tactics=(),
+    )
+    proof = memory.latest_proof.read_text(encoding="utf-8")
+    assert "0 committed" in proof
+    assert "stale proof" not in proof
+
 
 def test_durable_system_anchor_includes_copy_ready_source_map(tmp_path: Path) -> None:
     from workflow.node.proof_node_runtime import _prover_system_anchor

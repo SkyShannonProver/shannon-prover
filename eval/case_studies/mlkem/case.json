@@ -1,0 +1,60 @@
+{
+  "title": "ML-KEM",
+  "scope": "CCA security reduction for the supplied ML-KEM formalization.",
+  "protocol": "Interleaved",
+  "recorded": "Interleaved · 6 Sep 2026 · GPT-6 Astra / GPT-6 Astra",
+  "time": "9h 50m 57s (through final certification)",
+  "check": [
+    "MLWE_PKE_Hash.ec"
+  ],
+  "files": [
+    {
+      "path": "MLWE_PKE_Hash.ec",
+      "role": "Completed target file",
+      "recorded_sha256": "3d18361553c6b26f786b012cf2ef0abe266ec0aa087addeba8585e8952b65bee",
+      "ported": true
+    },
+    {
+      "path": "FLPRG.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "9d9d429160662e953eaab2fa99b94d81dbbfa22aba5fbec5ce4f535124265ff8",
+      "ported": false
+    },
+    {
+      "path": "FO_MLKEM.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "1db5bcd28cf4585d1b5fac146506473cfd96a3600090702c25bb556df522dfdf",
+      "ported": false
+    },
+    {
+      "path": "FO_TT.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "b0be497a247a1b815ca8a00ebd836e4f6d979afbf4caf74b1fe2d54f2899289c",
+      "ported": false
+    },
+    {
+      "path": "FO_UU.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "0e103bb3c67e4942e2065da1e7ace400df6a6873b6e72bed269c683aa6c5c726",
+      "ported": false
+    },
+    {
+      "path": "KEM_ROM.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "5c703e3813ccc99a24d91d60f25ed037b4f8c874fc2ea9cde6b4e01f5e765b5b",
+      "ported": false
+    },
+    {
+      "path": "MLWE.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "e516b6ff1444c856f7a5fe87a3ca7cb07798afbcbe88db739f622a9340d135a2",
+      "ported": false
+    },
+    {
+      "path": "PKE_ROM.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "aca6f4fe1d455377a5d72c624787ec6627a2108d54e46b82b60a7fa36a28292d",
+      "ported": false
+    }
+  ]
+}

@@ -11,10 +11,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from workflow.proof_tool.easycrypt_source_resource import (
-    SOURCE_RESOURCE_MANIFEST_ENV,
-)
-
 from workflow.proof_state_compiler.current_turn_presentation import (
     canonical_current_workspace_view,
     compose_current_surface_turn,
@@ -159,26 +155,13 @@ def _scrub_session_cli_from_agent_prompt(prompt: str) -> str:
     return prompt
 
 
-def _source_access_prompt(*, eval_mode: bool) -> str:
-    if not eval_mode:
-        return (
-            "Read the target file on demand for definitions, modules, axioms, "
-            "and sibling lemmas."
-        )
-    import os as _os
-
-    if _os.environ.get(SOURCE_RESOURCE_MANIFEST_ENV, "").strip():
-        return (
-            "Use only the manager-owned source-navigation tools described in "
-            "the runtime contract; provider-native filesystem, shell, and "
-            "generic resource access are disabled. Proof-state interaction "
-            "remains exclusively through `submit_proof_intent`."
-        )
+def _source_access_prompt() -> str:
     return (
-        "The proof-stripped source is backend input, not an agent-facing "
-        "filesystem resource. Do not call shell, filesystem, MCP resource, or "
-        "source-reading tools. Use only the manager-owned proof tool and the "
-        "exact declarations/resource anchors it advertises."
+        "Source access is available only when the runtime contract advertises "
+        "manager-owned source-navigation tools. The target path alone grants "
+        "no filesystem access; provider-native filesystem, shell, and generic "
+        "resource access are disabled. Proof-state interaction remains "
+        "exclusively through `submit_proof_intent`."
     )
 
 
@@ -193,7 +176,7 @@ def _build_prover_prompt(
 
     import os as _os
     eval_mode = _os.environ.get("EVAL_TARGET_LEMMA", "").strip() == lemma_name
-    source_access = _source_access_prompt(eval_mode=eval_mode)
+    source_access = _source_access_prompt()
     context_section = f"""
 ## Target Source
 Target file: `{file_path}`
@@ -216,12 +199,6 @@ cross-file summaries, research context, or structural diffs.
     context_preamble = (
         "The target file path is below. Use the current manager view for proof "
         "state."
-        if eval_mode
-        else (
-            "The target file path is below. Use the current manager view for "
-            "proof state, and read source text only when a step needs exact "
-            "declarations."
-        )
     )
 
     managed_session_section = _render_managed_session_handoff(
@@ -253,9 +230,7 @@ def _build_child_prover_prompt(
     facts, actions, failures, and replay affordances come from the manager's
     current-turn handoff below.
     """
-    import os as _os
-    eval_mode = _os.environ.get("EVAL_TARGET_LEMMA", "").strip() == lemma_name
-    source_access = _source_access_prompt(eval_mode=eval_mode)
+    source_access = _source_access_prompt()
     context_section = f"""
 ## Target Source
 Target file: `{file_path}`

@@ -1114,6 +1114,8 @@ def _orchestrator_cmd(
     ]
     if defaults.get("eval_mode", True):
         cmd.append("--eval-mode")
+    if defaults.get("source_navigation", False):
+        cmd.extend(["--source-manifest", str(output_dir / "source_manifest.json")])
     agent_backend = defaults.get("agent_backend")
     if agent_backend:
         cmd.extend(["--agent-backend", str(agent_backend)])
@@ -1180,51 +1182,23 @@ def _bind_source_navigation(
     enabled: bool,
     source_manifest: Path,
 ) -> tuple[bool, str] | None:
-    """Clear any inherited source manifest, then bind this arm's if enabled.
-
-    An arm never sees another run's source: the variable is removed first,
-    and set again only for a verified proof-stripped manifest of this target.
-    Returns None when the suite does not enable source navigation.
-    """
+    """Clear inherited transport and validate this arm's planned source input."""
 
     run_env.pop(SOURCE_RESOURCE_MANIFEST_ENV, None)
     if not enabled:
         return None
-    return _enable_source_navigation(
-        cmd, run_env, source_manifest=source_manifest
-    )
-
-
-def _enable_source_navigation(
-    cmd: list[str],
-    run_env: dict[str, str],
-    *,
-    source_manifest: Path,
-) -> tuple[bool, str]:
-    """Bind the manager-owned source tools to this arm's stripped copy.
-
-    The proof node enables `search/read/resolve` source tools only when this
-    variable names the run's proof-stripped source manifest. Check here, before
-    any model launch, that the manifest binds exactly this target.
-    """
-
     if not source_manifest.is_file():
         return False, f"source manifest is missing: {source_manifest}"
-    candidate = dict(run_env)
-    candidate[SOURCE_RESOURCE_MANIFEST_ENV] = str(source_manifest)
     try:
-        resource = EasyCryptSourceResource.from_environment(
+        EasyCryptSourceResource.from_manifest(
+            source_manifest,
             project_root=Path.cwd(),
             source_file=_cmd_flag(cmd, "--file") or "",
             target_lemma=_cmd_flag(cmd, "--lemma") or "",
             include_dir=_cmd_flag(cmd, "--include-dir") or "",
-            environ=candidate,
         )
     except (EasyCryptSourceResourceError, OSError, ValueError) as exc:
         return False, f"{type(exc).__name__}: {exc}"
-    if resource is None:
-        return False, "source resource resolved to OFF"
-    run_env[SOURCE_RESOURCE_MANIFEST_ENV] = str(source_manifest)
     return True, "proof-stripped source navigation bound to the target"
 
 

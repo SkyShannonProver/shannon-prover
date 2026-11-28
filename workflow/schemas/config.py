@@ -76,6 +76,18 @@ class ProverConfig:
             self.model = default_model_for_backend(self.agent_backend)
 
 
+# Fields written by earlier releases; see RunConfig.load.
+_RETIRED_PROVER_TUNING = (
+    "max_rounds",
+    "max_stale_rounds",
+    "parallelism",
+    "kill_gap_tactics",
+    "kill_gap_idle_seconds",
+    "warmup_seconds",
+)
+_RETIRED_SWITCHES = ("human_proof_dir", "record_proof_bank", "use_planner")
+
+
 @dataclass
 class RunConfig:
     """Configuration for one orchestrator run."""
@@ -84,6 +96,8 @@ class RunConfig:
     file: str  # e.g. "eval/examples/cramer-shoup/cramer_shoup.ec"
     lemma: str  # e.g. "CCA_DDH0"
     include_dir: str = ""
+    # Explicit, attested source-navigation input. Empty means no source tools.
+    source_manifest: str = ""
 
     # Agent configs
     prover: ProverConfig = field(default_factory=ProverConfig)
@@ -114,6 +128,8 @@ class RunConfig:
     outer_proof_handoff: str = ""
 
     def __post_init__(self) -> None:
+        if not isinstance(self.source_manifest, str):
+            raise ValueError("source_manifest must be a string")
         self.surface_profile = normalize_public_surface_profile_id(
             self.surface_profile
         )
@@ -128,15 +144,36 @@ class RunConfig:
     @classmethod
     def load(cls, path: Path) -> RunConfig:
         data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("run config must be a JSON object")
         prover_data = data.pop("prover", {})
-        # Drop keys not on the current schema so configs saved by older versions
-        # (e.g. the removed `regression`/`analyst_mode`/`max_iterations` and
-        # `prover.mode` fields) still load instead of raising TypeError on an
-        # unexpected keyword argument.
+        if not isinstance(prover_data, dict):
+            raise ValueError("run config.prover must be a JSON object")
+        # Normalize only these known historical fields on read. They never
+        # select retired behavior and are never written into current configs.
+        for key in ("regression", "analyst_mode", "max_iterations"):
+            data.pop(key, None)
+        if "mode" in prover_data and prover_data.pop("mode") != "tree":
+            raise ValueError("run config.prover.mode only accepts historical 'tree'")
+        # Run directories saved up to 2026-10 carry more retired fields. The
+        # tuning knobs of the removed round supervisor are dropped. A switch
+        # is dropped only when it was off: a config that asked for the
+        # removed planner, proof bank or human proofs is refused.
+        for key in _RETIRED_PROVER_TUNING:
+            prover_data.pop(key, None)
+        for key in _RETIRED_SWITCHES:
+            if data.pop(key, None) not in (None, False, ""):
+                raise ValueError(
+                    f"run config.{key} selects behavior that was removed"
+                )
         known = {f.name for f in fields(cls)}
-        data = {k: v for k, v in data.items() if k in known}
         prover_known = {f.name for f in fields(ProverConfig)}
-        prover_data = {k: v for k, v in prover_data.items() if k in prover_known}
+        unknown = [f"config.{key}" for key in sorted(data.keys() - known)]
+        unknown.extend(
+            f"config.prover.{key}" for key in sorted(prover_data.keys() - prover_known)
+        )
+        if unknown:
+            raise ValueError("unknown run config fields: " + ", ".join(unknown))
         return cls(
             **data,
             prover=ProverConfig(**prover_data),

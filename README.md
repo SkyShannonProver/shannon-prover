@@ -14,6 +14,32 @@ and revise the argument as EasyCrypt exposes what remains to be shown.
 - **Website:** [project overview and proof browser](https://skyshannonprover.github.io/shannon-prover/)
 - **Contact:** shannonprover@gmail.com · [GitHub](https://github.com/SkyShannonProver/shannon-prover)
 
+## Results
+
+In four recorded runs, Shannon Prover completed the security proof of a
+supplied formalization. Each proof has no `admit` and checks in EasyCrypt.
+
+| Case | What was proved | Run |
+|---|---|---|
+| ML-KEM | CCA security reduction | Interleaved, GPT-6 Astra, 9h 50m 57s |
+| Dilithium | Security reduction for a simplified Dilithium | Interleaved, GPT-6 Astra, 7h 17m 08s |
+| ChaChaPoly | Authenticated-encryption security bound | Interleaved, Claude Opus 5 and GPT-5.6 Sol, 5h 07m 05s |
+| MEE-CBC | Confidentiality, plaintext integrity, functional correctness | Historical staged campaign, Claude Opus 5, 23–41 min per theorem |
+
+Each case is one run. The [proof browser](https://skyshannonprover.github.io/shannon-prover/)
+shows these proofs and how each run proceeded. After the
+[installation](#install), check the proofs yourself without a model or login
+(a few minutes):
+
+```bash
+uv run python eval/case_studies/check.py
+```
+
+The runs used EasyCrypt r2026.06; the checked files are ported to the
+pinned r2026.10, with every change listed. See
+[eval/case_studies](eval/case_studies/README.md) for scope, agents, timings
+and the porting notes.
+
 ## What does Shannon automate?
 
 Think of formalizing a cryptographic security proof in three phases:
@@ -44,63 +70,78 @@ flowchart LR
 
 ## Install
 
-Use macOS or Linux with Git, [opam](https://opam.ocaml.org), Python ≥ 3.12,
-and [uv](https://docs.astral.sh/uv/).
+Use macOS or Linux. Complete the steps below in order; after cloning, run all
+commands from the repository root. Installation needs network access and may
+take several minutes to build OCaml and EasyCrypt.
 
-Install the system build tools and native libraries before bootstrapping
-EasyCrypt. On Ubuntu/Debian:
+### 1. System dependencies and solvers
+
+On Ubuntu/Debian, install the build tools and native libraries:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git curl opam build-essential autoconf automake m4 pkg-config \
-  libgmp-dev libpcre2-dev zlib1g-dev unzip
+  libgmp-dev libmpfr-dev libpcre2-dev zlib1g-dev unzip
+```
+
+Install Z3 and CVC5 from their upstream releases rather than from apt, and put
+both on `PATH`: [Z3](https://github.com/Z3Prover/z3/releases) and
+[CVC5](https://cvc5.github.io/downloads.html). Ubuntu 22.04 and 24.04 package
+Z3 4.8.12, and 22.04 has no `cvc5` package, so the single `apt-get install`
+line would fail there. `.github/actions/easycrypt-toolchain/action.yml` shows
+the downloads CI uses.
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) with its
+standalone installer, then reopen your terminal so `uv` is on `PATH`:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 On macOS, install Xcode Command Line Tools (`xcode-select --install` if needed).
-If you use Homebrew, install the native dependencies with:
+With [Homebrew](https://brew.sh), install:
 
 ```bash
-brew install opam autoconf automake pkgconf gmp pcre2 zlib
+brew install uv opam autoconf automake pkgconf gmp mpfr pcre2 zlib z3
+brew install --cask cvc5/cvc5/cvc5
 ```
 
-For other package managers, see the vendored
-[EasyCrypt installation guide](easycrypt-src/INSTALL.md). Shannon's bootstrap
-builds the OCaml dependencies but expects these system dependencies to be
-installed already.
+The CVC5 command uses its [official Homebrew tap](https://github.com/cvc5/homebrew-cvc5).
 
-### 1. Python environment
-
-Install `uv` outside this project's `.venv`, then synchronize the locked Python
-environment:
+CI uses Z3 4.15.4 and CVC5 1.2.1. `smt` results depend on the solver
+versions, so a proof that passes in CI can fail with much older solvers.
+Check the commands before continuing:
 
 ```bash
-git clone https://github.com/SkyShannonProver/shannon-prover.git
-cd shannon-prover
-uv sync
-```
-
-### 2. SMT solvers
-
-EasyCrypt's `smt` tactic calls external solvers. Install
-[Z3](https://github.com/Z3Prover/z3) and [CVC5](https://cvc5.github.io) and put
-their executables on your `PATH` before bootstrapping. CI uses Z3 4.15.4 and
-CVC5 1.2.1. Check that both commands work:
-
-```bash
+uv --version
+opam --version
 z3 --version
 cvc5 --version
 ```
 
-The next step installs Alt-Ergo 2.4.3 in Shannon's managed opam switch.
+For other package managers, see the vendored
+[EasyCrypt installation guide](easycrypt-src/INSTALL.md). Bootstrap installs
+OCaml dependencies; it does not install these system libraries or solvers.
+
+### 2. Clone and synchronize Python
+
+Use a Git clone, not an unpacked archive. `uv` creates `.venv`, downloads the
+Python version in `.python-version` if needed, and installs the locked packages:
+
+```bash
+git clone https://github.com/SkyShannonProver/shannon-prover.git
+cd shannon-prover
+uv sync --frozen
+```
+
+Keep `uv` outside this project's `.venv`: synchronizing that environment can
+remove a launcher installed inside it. You do not need to activate `.venv`.
 
 ### 3. Repository-managed EasyCrypt
 
-Shannon Prover is locked to EasyCrypt `r2026.06`. The bootstrap command creates
-and verifies the repository-managed opam root and switch. It downloads
-EasyCrypt from GitHub at the pinned commit, so it needs network access and a
-Git clone of this repository (not an unpacked archive). Building OCaml and
-EasyCrypt the first time usually takes between a few minutes and a quarter
-of an hour:
+Shannon Prover is locked to EasyCrypt `r2026.10`. Bootstrap creates the managed
+opam root and switch and installs EasyCrypt at the pinned commit. Then install
+Alt-Ergo 2.4.3 in that same switch and refresh the installation record:
 
 ```bash
 uv run python tools/bootstrap_easycrypt.py
@@ -113,45 +154,56 @@ opam install --yes --root "$SHANNON_OPAM_ROOT" \
   --switch "$SHANNON_OPAM_SWITCH" alt-ergo.2.4.3
 
 uv run python tools/bootstrap_easycrypt.py
-uv run python tools/bootstrap_easycrypt.py --verify-only
 ```
 
-The solver configuration lives in `.toolchains/opam-r2026.06/why3.conf`.
+The solver configuration lives in `.toolchains/opam-r2026.10/why3.conf`.
 Installing Alt-Ergo can cause opam to rebuild EasyCrypt dependencies. The second
-bootstrap command records and verifies the resulting installation as well as
-refreshing its solver configuration.
+bootstrap records the resulting installation and refreshes solver detection.
+Python entry points select this environment automatically; your global opam
+switch and Why3 configuration are left alone.
 
-Worktrees of one repository share this configuration; independent clones have
-their own. Bootstrap and runtime checks preserve your global Why3 configuration.
-After changing solvers on `PATH`, rerun `--configure-solvers`. After package
-changes in the managed opam switch, rerun the full bootstrap instead. Existing
-Shannon installations need `--configure-solvers` once to create the local config
-if their recorded toolchain is otherwise unchanged.
+### 4. Check the installation
 
-Python entry points select this environment and configuration automatically.
-For a developer command that invokes `easycrypt` directly, export the verified
-environment and pass the configuration explicitly:
+Run this check before launching an agent. It uses no model or account login:
 
 ```bash
-eval "$(uv run python tools/bootstrap_easycrypt.py --print-env)"
-easycrypt -why3 "$SHANNON_WHY3_CONFIG" config
+uv run python tools/bootstrap_easycrypt.py --verify-only
+uv run python -m pytest -q \
+  tests/public/core/test_easycrypt_native_state_projection.py::test_native_state_projects_pure_goal_without_changing_inputs \
+  tests/public/core/test_easycrypt_native_semantics.py::test_native_smt_runs_the_scope_provers
 ```
 
-`--verify-only` and runtime availability checks read the configuration without
-regenerating it.
+Expect **2 passed**, with no skipped tests. These checks build and run both
+native adapters and exercise an actual `smt` tactic. The first run compiles
+the adapters; later runs reuse their build cache. `--verify-only` alone checks
+the recorded toolchain identity and configuration, not native linking or SMT
+execution. If a check fails, follow
+[environment troubleshooting](CONTRIBUTING.md#troubleshooting).
 
-### 4. Agent login
+For later toolchain or solver updates, see
+[environment maintenance](CONTRIBUTING.md#environment-maintenance).
 
-Project-level proving defaults to **OpenAI Codex with `gpt-6-astra` (high
-reasoning effort) for both the overall argument (outer) and auxiliary lemmas
-(inner)**. Install the Codex CLI, run `codex` once and choose **Sign in with
-ChatGPT**. Project-level runs accept only this stored account login (or a
-Claude account login for Claude Code); they remove API-key variables from the
-agents' environment. The commands below use the Codex pair without
-additional provider flags. Claude Code remains available when explicitly
-selected for either role.
-See the [project-level proving guide](workflow/interleaved/README.md#choose-the-agents-and-limits)
-for model settings, login requirements, and time limits.
+<a id="agent-login"></a>
+
+### 5. Agent login
+
+Shannon defaults to Codex. Install the CLI using the
+[official instructions](https://learn.chatgpt.com/docs/codex/cli), then check
+and sign in from the same terminal you will use to launch Shannon:
+
+```bash
+command -v codex
+codex --version
+codex login
+codex login status
+```
+
+Use your ChatGPT account. Project-level runs require a stored account login
+and remove API-key variables from the agents' environment. If you explicitly
+select Claude, install Claude Code and sign in with your Claude account too.
+The [project-level guide](workflow/interleaved/README.md#choose-the-agents-and-limits)
+lists model settings and limits. Its preflight checks the selected CLI's
+capabilities and login; access to the configured model is also required.
 
 Shannon starts these agents with its own settings, ignores your Codex
 configuration, and never asks you to approve an action. The project-level
@@ -167,40 +219,15 @@ This workflow covers Phases II and III: Shannon constructs the proof
 decomposition and the proofs needed to reach your project's final theorem.
 
 Put your EasyCrypt target and its local dependencies in one directory under
-`projects/`. The file should contain the security model and final theorem,
-with an unfinished proof. You do not need to supply a decomposition into
-auxiliary lemmas.
+`projects/`, for example `projects/my-proof/Target.ec`. The file should contain
+the security model and final theorem,
+with an unfinished proof. You do not need to supply auxiliary lemmas.
+Follow [Prepare your project](workflow/interleaved/README.md#prepare-your-project)
+to create `projects/my-proof/interleaved_project.json` and set the
+[agents and time limits](workflow/interleaved/README.md#choose-the-agents-and-limits).
 
-```text
-projects/my-proof/
-  Target.ec
-  Dependency.ec
-  interleaved_project.json
-```
-
-Create `interleaved_project.json` with the following contents, replacing the
-file and theorem names with yours:
-
-```json
-{
-  "schema_version": 1,
-  "target_file": "projects/my-proof/Target.ec",
-  "final_lemma": "TargetSecurity",
-  "include_dirs": ["easycrypt-src/theories", "projects/my-proof"],
-  "artifact_root": "artifacts/my-proof-interleaved",
-  "max_parallel": 2,
-  "max_inner_minutes": 120,
-  "outer_timeout_seconds": 43200
-}
-```
-
-This allows at most two auxiliary-lemma attempts at once, up to two hours
-per attempt, and a twelve-hour overall task. These are time limits, not a
-total spending cap. Adjust them before running.
-
-Commit your project files and configuration: the runner requires a clean
-Git working tree, including for the preliminary check. Then, from the
-repository root, check the setup without starting a proof-generating model:
+Commit your project files and configuration: preflight and live runs both
+require a clean Git working tree. Then check the setup:
 
 ```bash
 uv run python -m workflow.interleaved \
@@ -249,14 +276,9 @@ fixed task.
 
 This workflow covers Phase III for a lemma you have already stated.
 
-The standalone Codex prover defaults to `gpt-6-astra` with high reasoning
-effort, the same model that project-level proving uses for both outer and
-inner agents, as described above; the Claude command uses
-`claude-opus-4-8`. Both workflows default to Codex; their model settings are
-separate. The commands below take only a lemma name. To use another model,
-run the orchestrator command in the [Prove instructions](.agents/skills/prove/SKILL.md)
-yourself with a different `--prover-model`; for project-level runs, edit
-`workflow/interleaved/agent_profiles.json` and commit it.
+Standalone runs default to Codex. Their model settings are separate from
+project-level runs; the [Prove instructions](.agents/skills/prove/SKILL.md)
+list the defaults and the explicit command for selecting another model.
 
 To watch a proof without preparing a file, run the bundled demo. It copies
 the supplied PIR example, removes the proof of `PIR_correct`, and asks Codex
@@ -302,9 +324,10 @@ for the explicit-file command and other details.
 ## Examples and research evaluation
 
 The [proof browser](https://skyshannonprover.github.io/shannon-prover/)
-shows recorded **single-lemma** attempts and their checked steps. It does
-not yet show the complete sequence of game choices, auxiliary-lemma attempts,
-and revisions in an interleaved run.
+shows four case studies with their final proof files: three interleaved runs
+(ML-KEM, Dilithium and ChaChaPoly) and a historical staged campaign
+(MEE-CBC). It also shows recorded single-lemma attempts with their checked
+steps.
 
 ### Research evaluation is a different workflow
 

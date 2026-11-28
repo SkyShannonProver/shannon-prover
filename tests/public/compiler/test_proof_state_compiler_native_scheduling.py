@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ from core.easycrypt.ec_runtime_identity import EasyCryptRuntimeIdentity
 from core.easycrypt.native_semantics import NativeCompanionIdentity
 from core.easycrypt.session.session_projection import active_goal_hash_from_raw
 from core.easycrypt.proof_state_compiler.contracts import (
+    DeclarationLoadRequest,
     EvidenceRef,
     INTRINSIC,
     NativeProofTermElaborationQuery,
@@ -468,6 +470,117 @@ def _service(
     ), runtime
 
 
+@pytest.mark.parametrize("first_status", ["ok", "miss", "error", "partial_error"])
+@pytest.mark.parametrize("closed", [False, True])
+def test_resource_cache_retries_failures_and_reuses_complete_results(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    first_status: str, closed: bool,
+) -> None:
+    from core.easycrypt.compiler_resource_loader import (
+        load_requested_declarations,
+        parse_runtime_declaration_requests,
+    )
+    from core.easycrypt.session.session_compiler_resources import build_compiler_resource_load
+
+    def produce(state, environment, base_ir, invocation):
+        return (DeclarationLoadRequest(
+            request_id="resource", producer_id=FEATURE_ID,
+            query_kind="symbol_declarations", scope="",
+            declaration_kinds=("lemma",), member_name_terms=(), max_results=2,
+            symbols=("External.first", "External.second"),
+            evidence_refs=(EvidenceRef(
+                evidence_id="resource-evidence", source_kind="projected_goal",
+                source_ref=base_ir.provenance.artifact_ref,
+                source_sha256=base_ir.provenance.source_sha256,
+            ),),
+        ),)
+
+    class Runtime(_ClosedRuntime if closed else _Runtime):
+        resource_calls = 0
+
+        def read_compiler_input_v2(self, **kwargs):
+            self.last_input = super().read_compiler_input_v2(**kwargs)
+            return self.last_input
+
+        def load_compiler_resources_v2(
+            self, *, request_id, source_snapshot_id, source_event_id,
+            expected_state, load_requests,
+        ):
+            self.resource_calls += 1
+            loaded = load_requested_declarations(
+                parse_runtime_declaration_requests([
+                    request.runtime_payload() for request in load_requests
+                ]),
+                context_file=self.source, include_dirs=(),
+            )
+            result = build_compiler_resource_load(
+                base_compiler_input=self.last_input["snapshot"],
+                request_id=request_id, source_snapshot_id=source_snapshot_id,
+                source_event_id=source_event_id,
+                loaded_declarations=loaded.declarations,
+                resource_load_report=loaded.report,
+            )
+            return {"result": result, "authority": {
+                "event_type": "compiler.resources.loaded",
+                "event_id": f"resources-{self.resource_calls}",
+                "event_sequence": 50 + self.resource_calls,
+                "artifact_ref": f"compiler_resource_loads/{self.resource_calls}.json",
+                "artifact_sha256": "a" * 64,
+            }}
+
+    source = tmp_path / "resources.ec"
+    source.write_text("lemma native_scheduling_sentinel : true.\n")
+    runtime = Runtime(source)
+
+    def resolve(symbols, *_args):
+        result = {}
+        for index, symbol in enumerate(symbols):
+            status = "resolved"
+            if runtime.resource_calls == 1:
+                if first_status in {"error", "miss"}:
+                    status = first_status
+                elif first_status == "partial_error" and index == 1:
+                    status = "error"
+            result[symbol] = {
+                "status": status, "resolved": symbol,
+                "body": f"lemma {symbol.split('.')[-1]} : true.",
+            }
+        return result
+
+    monkeypatch.setattr(
+        "core.easycrypt.compiler_namespace_adapter.load_exact_declarations", resolve,
+    )
+    feature = _feature()
+    feature = replace(
+        feature, spec=replace(feature.spec, native_semantic_dependencies=()),
+        native_semantic_request_producers=(),
+        resource_load_request_producers=(produce,),
+    )
+    service = ProofStateCompilerService.create(
+        runtime=runtime,
+        assembly=assemble_feature_set(
+            profile_id="resource-cache-audit", features=(feature,),
+            modes={FEATURE_ID: AUDIT},
+        ),
+    )
+    first = service.compile_current_state()
+    second = service.compile_current_state()
+    runtime.state_version += 1
+    third = service.compile_current_state()
+
+    failed = first_status in {"error", "partial_error"}
+    assert first.telemetry["resource_loading"]["reports"][0]["status"] == (
+        "error" if failed else first_status
+    )
+    assert runtime.resource_calls == (2 if failed else 1)
+    if failed:
+        assert second.telemetry["resource_cache"]["hit"] is False
+    assert third.telemetry["resource_loading"]["available_declaration_count"] == (
+        0 if first_status == "miss" else 2
+    )
+    assert third.telemetry["resource_cache"]["hit"] is True
+
+
 def test_active_feature_runs_one_native_dependency_cycle(tmp_path: Path) -> None:
     source = tmp_path / "native_scheduling.ec"
     source.write_text("lemma native_scheduling_sentinel : true.\n", encoding="utf-8")
@@ -497,7 +610,6 @@ def test_active_feature_runs_one_native_dependency_cycle(tmp_path: Path) -> None
     assert observation.provenance.authority == "native.semantic.batch.produced"
     assert result.telemetry["native_semantics"]["planned_request_count"] == 1
     assert result.telemetry["native_semantics"]["rejected"] == 1
-    assert result.telemetry["exact_observation_cache"]["stored"] is False
     timings = result.telemetry["timings_ms"]
     assert timings["compiler_input_transport"] >= 0
     assert timings["native_state_projection"] >= 0

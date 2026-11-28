@@ -397,8 +397,8 @@ class CompilerInvocationContext:
         payload = {
             "state": self.state_ref.identity_payload(),
             # The ordinary refresh event is observation provenance, not a
-            # semantic P1--P4 input. Exact-state cache identity already binds
-            # the state; include only commitment/failure material here.
+            # semantic P1--P4 input. The invocation identity binds the state
+            # above; include only commitment/failure material here.
             "event_triggers": [
                 {
                     "trigger_id": trigger.trigger_id,

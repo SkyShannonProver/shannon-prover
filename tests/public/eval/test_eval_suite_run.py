@@ -21,6 +21,26 @@ from eval_suite.run import (
 )
 
 
+def _isolated_orchestrator_cmd(**kwargs):
+    output = suite_run._run_output_dir(
+        target=kwargs["target"],
+        profile=kwargs["profile"],
+        repeat=kwargs["repeat"],
+        defaults=kwargs["defaults"],
+        suite_name=kwargs["suite_name"],
+    )
+    source = output / "source" / "Target.ec"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text("lemma target : true. proof. admit. qed.\n", encoding="utf-8")
+    (output / "source_manifest.json").write_text("{}\n", encoding="utf-8")
+    return [
+        "python", "-m", "workflow.orchestrator",
+        "--file", str(source),
+        "--lemma", "target",
+        "--output-dir", str(output),
+    ]
+
+
 def test_preflight_treats_proof_stripped_strict_shell_as_inconclusive(
     monkeypatch,
     tmp_path,
@@ -279,25 +299,6 @@ def test_suite_main_writes_current_call_hash_bound_execution_manifest(
         lambda: dict(environment),
     )
 
-    def fake_cmd(**kwargs):
-        output = suite_run._run_output_dir(
-            target=kwargs["target"],
-            profile=kwargs["profile"],
-            repeat=kwargs["repeat"],
-            defaults=kwargs["defaults"],
-            suite_name=kwargs["suite_name"],
-        )
-        source = output / "source" / "Target.ec"
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text("lemma target : true. proof. admit. qed.\n", encoding="utf-8")
-        (output / "source_manifest.json").write_text("{}\n", encoding="utf-8")
-        return [
-            "python", "-m", "workflow.orchestrator",
-            "--file", str(source),
-            "--lemma", "target",
-            "--output-dir", str(output),
-        ]
-
     class FakeProcess:
         def __init__(self, command, **_kwargs):
             output = Path(command[command.index("--output-dir") + 1])
@@ -311,7 +312,7 @@ def test_suite_main_writes_current_call_hash_bound_execution_manifest(
         def wait(self):
             return 0
 
-    monkeypatch.setattr(suite_run, "_orchestrator_cmd", fake_cmd)
+    monkeypatch.setattr(suite_run, "_orchestrator_cmd", _isolated_orchestrator_cmd)
     monkeypatch.setattr(
         suite_run,
         "_preflight_target_loads",
@@ -397,28 +398,7 @@ def test_suite_confinement_preflight_failure_launches_no_model(
         lambda: dict(environment),
     )
 
-    def fake_cmd(**kwargs):
-        output = suite_run._run_output_dir(
-            target=kwargs["target"],
-            profile=kwargs["profile"],
-            repeat=kwargs["repeat"],
-            defaults=kwargs["defaults"],
-            suite_name=kwargs["suite_name"],
-        )
-        source = output / "source" / "Target.ec"
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(
-            "lemma target : true. proof. admit. qed.\n",
-            encoding="utf-8",
-        )
-        (output / "source_manifest.json").write_text("{}\n", encoding="utf-8")
-        return [
-            "python", "-m", "workflow.orchestrator",
-            "--file", str(source), "--lemma", "target",
-            "--output-dir", str(output),
-        ]
-
-    monkeypatch.setattr(suite_run, "_orchestrator_cmd", fake_cmd)
+    monkeypatch.setattr(suite_run, "_orchestrator_cmd", _isolated_orchestrator_cmd)
     monkeypatch.setattr(
         suite_run,
         "_preflight_target_loads",
@@ -494,28 +474,7 @@ def test_suite_preflight_only_writes_report_and_never_launches_model(
         lambda: dict(environment),
     )
 
-    def fake_cmd(**kwargs):
-        output = suite_run._run_output_dir(
-            target=kwargs["target"],
-            profile=kwargs["profile"],
-            repeat=kwargs["repeat"],
-            defaults=kwargs["defaults"],
-            suite_name=kwargs["suite_name"],
-        )
-        source = output / "source" / "Target.ec"
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(
-            "lemma target : true. proof. admit. qed.\n",
-            encoding="utf-8",
-        )
-        (output / "source_manifest.json").write_text("{}\n", encoding="utf-8")
-        return [
-            "python", "-m", "workflow.orchestrator",
-            "--file", str(source), "--lemma", "target",
-            "--output-dir", str(output),
-        ]
-
-    monkeypatch.setattr(suite_run, "_orchestrator_cmd", fake_cmd)
+    monkeypatch.setattr(suite_run, "_orchestrator_cmd", _isolated_orchestrator_cmd)
     monkeypatch.setattr(
         suite_run,
         "_preflight_target_loads",
@@ -578,26 +537,7 @@ def _single_arm_suite(monkeypatch, tmp_path, *, output_root, process_cls):
         lambda: dict(environment),
     )
 
-    def fake_cmd(**kwargs):
-        output = suite_run._run_output_dir(
-            target=kwargs["target"],
-            profile=kwargs["profile"],
-            repeat=kwargs["repeat"],
-            defaults=kwargs["defaults"],
-            suite_name=kwargs["suite_name"],
-        )
-        source = output / "source" / "Target.ec"
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text("lemma target : true. proof. admit. qed.\n",
-                          encoding="utf-8")
-        (output / "source_manifest.json").write_text("{}\n", encoding="utf-8")
-        return [
-            "python", "-m", "workflow.orchestrator",
-            "--file", str(source), "--lemma", "target",
-            "--output-dir", str(output),
-        ]
-
-    monkeypatch.setattr(suite_run, "_orchestrator_cmd", fake_cmd)
+    monkeypatch.setattr(suite_run, "_orchestrator_cmd", _isolated_orchestrator_cmd)
     monkeypatch.setattr(
         suite_run,
         "_preflight_target_loads",

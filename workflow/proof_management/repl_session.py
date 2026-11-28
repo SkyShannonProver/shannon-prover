@@ -19,6 +19,10 @@ from core.easycrypt.ec_daemon_client import (
     STEP_TIMEOUT_ENV,
 )
 from core.easycrypt.ec_env import get_ec_env
+from core.easycrypt.session.session_events import (
+    close_interrupted_tool_call,
+    events_path,
+)
 from core.easycrypt.session.session_state import read_target_lemma_metadata
 
 from .backend_actions import (
@@ -956,6 +960,12 @@ class ReplSessionManager:
             resolved_session_dir,
             request,
         )
+        # Where this call's events start, so a timed-out call's open
+        # ``tool.called`` can be found and closed below.
+        try:
+            events_offset = events_path(resolved_session_dir).stat().st_size
+        except OSError:
+            events_offset = 0
         # Mark the call with the timeout it actually enforces, so the stall
         # watchdog can tell a bounded backend wait from a manager hang.
         from .backend_call_boundary import backend_call
@@ -978,6 +988,19 @@ class ReplSessionManager:
             action = timeout_backend_action_record(
                 request, cmd, exc, timeout, duration_ms,
             )
+            if request.read_only:
+                # The stopped session_cli did not write its tool.result, and
+                # one open call invalidates every later session snapshot. A
+                # read-only call changed no proof state, so its record can be
+                # closed. A stopped mutating call stays open: its
+                # transaction's effect is not known.
+                action["open_tool_call_closed"] = close_interrupted_tool_call(
+                    resolved_session_dir,
+                    since_offset=events_offset,
+                    status="timed_out",
+                    exit_code=124,
+                    source="workflow.repl_session",
+                )
             actions.append(action)
             raise ReplBackendTimeout(action) from exc
         duration_ms = int((time.perf_counter() - start_time) * 1000)

@@ -4,7 +4,7 @@ import time
 from multiprocessing import Process
 from pathlib import Path
 
-from core.easycrypt.session_cli import _session_action_lock
+from core.easycrypt.session.session_events import session_action_lock
 
 
 def _append_line(path: Path, line: str) -> None:
@@ -19,7 +19,7 @@ def _lock_worker(
     label: str,
     wait_for_release: bool,
 ) -> None:
-    with _session_action_lock(Path(session_dir)):
+    with session_action_lock(Path(session_dir)):
         _append_line(Path(log_path), f"{label}:enter")
         if wait_for_release:
             release = Path(release_path)

@@ -1,0 +1,30 @@
+{
+  "title": "ChaChaPoly",
+  "scope": "The supplied authenticated-encryption security bound.",
+  "protocol": "Interleaved",
+  "recorded": "Interleaved · 26 Aug 2026 · Opus 5 / GPT-5.6 Sol",
+  "time": "5h 07m 05s (recorded end-to-end wall time)",
+  "check": [
+    "chacha_poly.ec"
+  ],
+  "files": [
+    {
+      "path": "chacha_poly.ec",
+      "role": "Completed target file",
+      "recorded_sha256": "4d0d9c98dcfa2506e8e887ac33d6a9dd9e283f08dec298cc878532564f0899ca",
+      "ported": true
+    },
+    {
+      "path": "ske.ec",
+      "role": "Provided specification",
+      "recorded_sha256": "266334017fb2eebd24faed2d4ec747aae0ec1ec53f6d4c5beff7b375e673471b",
+      "ported": false
+    },
+    {
+      "path": "indistinguishability.eca",
+      "role": "Provided specification",
+      "recorded_sha256": "f6e431ebd76d10f9336326ce4ac0d19d5bb756a3b4c7523909d4fe63ae6337c5",
+      "ported": false
+    }
+  ]
+}

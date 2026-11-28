@@ -24,7 +24,7 @@ runs:
       run: |
         sudo apt-get update -qq
         sudo apt-get install -y git curl opam build-essential autoconf automake m4 pkg-config \
-          libgmp-dev libpcre2-dev zlib1g-dev unzip
+          libgmp-dev libmpfr-dev libpcre2-dev zlib1g-dev unzip
 
     - name: Install Z3 and CVC5
       shell: bash

@@ -4,6 +4,10 @@ Earlier tests mocked ``load_exact_declarations``. Against EasyCrypt r2026.06
 the adapter missed every operator and type (it expected older ``print``
 section names), every labelled axiom, and, in a batch, every symbol after a
 missed operator (an unrecognised hit consumed the next anchor).
+
+EasyCrypt r2026.10 names the missing object in its answer (``no object `x' in
+any category``), prints the located name as a comment before a declaration
+that lives in a namespace, and prints procedures in a section of their own.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ require import AllCore Int.
 type t.
 op f (x : int) : int = x + 1.
 pred P (x : int) = 0 <= x.
+op x' : int = 0.
 axiom [explicit] tointK : forall (x : int), f x = x + 1.
 lemma fE x : f x = x + 1 by done.
 module M = { proc g(x : int) : int = { return x; } }.
@@ -56,7 +61,18 @@ def test_one_batch_resolves_every_declaration_kind_in_order(tmp_path: Path) -> N
         "lE": ("lemma", "local  lemma lE: true."),
         "M": ("module", "module M = {"),
         "T": ("theory", "theory T."),
+        # In a namespace: EasyCrypt prints ``(* T.h *)`` first.
         "T.h": ("operator", "op h : int = 3."),
+        # ``(* Int.mulzC (shorten name: mulzC) *)`` first.
+        "Int.mulzC": ("lemma", "lemma mulzC:"),
+        # A name ending in a quote, found and not found.
+        "x'": ("operator", "op x' : int = 0."),
+        "nosuch'": None,
+        # A procedure is printed, but is not a kind this adapter resolves.
+        "M.g": None,
+        "fE'": None,
+        # A hit after three misses in a row still lands in its own block.
+        "Int.addzC": ("lemma", "lemma addzC:"),
     }
 
     results = load_exact_declarations(list(expected), context, [])

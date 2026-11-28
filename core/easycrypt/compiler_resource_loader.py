@@ -188,20 +188,26 @@ def load_requested_declarations(
         for requested_symbol in qualified:
             item = resolved.get(requested_symbol)
             if not isinstance(item, dict):
+                status = "error"
+                continue
+            if item.get("status") == "miss":
                 continue
             if item.get("status") != "resolved":
+                status = "error"
                 continue
             body = str(item.get("body") or "").strip()
             symbol = str(item.get("resolved") or "").strip()
             if (
                 not body
                 or not symbol
-                or symbol in seen_symbols
                 or (
                     request.query_kind == "symbol_declarations"
                     and symbol not in request.symbols
                 )
             ):
+                status = "error"
+                continue
+            if symbol in seen_symbols:
                 continue
             seen_symbols.add(symbol)
             loaded_count += 1
@@ -215,7 +221,11 @@ def load_requested_declarations(
                 ).hexdigest(),
                 "declaration": body,
             })
-        if request.query_kind == "symbol_declarations" and loaded_count == 0:
+        if (
+            request.query_kind == "symbol_declarations"
+            and loaded_count == 0
+            and status != "error"
+        ):
             status = "miss"
         elapsed_ms = max(0, int((time.perf_counter_ns() - started) / 1_000_000))
         record = {

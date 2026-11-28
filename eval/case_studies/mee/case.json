@@ -1,0 +1,55 @@
+{
+  "title": "MEE-CBC",
+  "scope": "Confidentiality, plaintext integrity and functional correctness.",
+  "protocol": "Historical staged",
+  "recorded": "Historical staged campaign · 20–21 Aug 2026 · Opus 5 / Opus 5",
+  "time": "23–41 min (per target · 3 theorems proved)",
+  "check": [
+    "RCPA_CMA.ec",
+    "FunctionalSpec.ec"
+  ],
+  "files": [
+    {
+      "path": "MAC_then_Pad_then_CBC.eca",
+      "role": "Agent + existing proofs",
+      "recorded_sha256": "dac7dfd40ea49b77004c2d674e412f37d65a47dc89a7e81a5cd6d57de8f75925",
+      "ported": false
+    },
+    {
+      "path": "FunctionalSpec.ec",
+      "role": "Agent + existing proofs",
+      "recorded_sha256": "ab2d9f49512c43e1c255855b0cec853a69be2ac30af9b70cd7a08516842fbd43",
+      "ported": false
+    },
+    {
+      "path": "RCPA_CMA.ec",
+      "role": "Agent + existing proofs",
+      "recorded_sha256": "4b2384bed20f8138a890d3222e2c2c252e6532fabcf0e66c788379a86ba1b852",
+      "ported": false
+    },
+    {
+      "path": "RCPA_pad.eca",
+      "role": "Agent + existing proofs",
+      "recorded_sha256": "80d9b4c196e4a51894adf44fe044d2553875855d07dec42923e334713e804dd6",
+      "ported": false
+    },
+    {
+      "path": "CBC.eca",
+      "role": "Reused library",
+      "recorded_sha256": "720d812d3721759a4a3f297cc07c744fc6c6e28c74cd7e3ed3db760b9477ac0a",
+      "ported": false
+    },
+    {
+      "path": "MACs.eca",
+      "role": "Reused library",
+      "recorded_sha256": "a85a03d209c4ece748831089fabb150d1b3202a62779e0596b576a8c7bf11e08",
+      "ported": false
+    },
+    {
+      "path": "SKE_INDR.eca",
+      "role": "Reused library",
+      "recorded_sha256": "5e3467b4e14bc8a3d7601b58f96ab35d590a8335c228251a676a4df817ddc0df",
+      "ported": false
+    }
+  ]
+}

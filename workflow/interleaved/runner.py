@@ -51,7 +51,6 @@ from workflow.interleaved.runtime import ProjectContext
 from workflow.interleaved.prompt import render_default_prompt
 from workflow.proof_tool.easycrypt_source_resource import (
     EasyCryptSourceResource,
-    SOURCE_RESOURCE_MANIFEST_ENV,
 )
 from workflow.proof_tool.proof_tool_launch import (
     ProviderCapabilityError,
@@ -391,17 +390,13 @@ def source_bundle_preflight(ctx: ProjectContext, *, run_dir: Path) -> dict[str, 
         or ctx.answer_source_visible()
     ):
         raise RuntimeError("platform-neutral Shannon source preflight failed")
-    source_resource = EasyCryptSourceResource.from_environment(
+    source_resource = EasyCryptSourceResource.from_manifest(
+        manifest_path,
         project_root=root,
         source_file=prepared.isolated_file.relative_to(root),
         target_lemma=project.final_lemma,
         include_dir=project.session_include_dir,
-        environ={
-            SOURCE_RESOURCE_MANIFEST_ENV: str(manifest_path.relative_to(root)),
-        },
     )
-    if source_resource is None:
-        raise RuntimeError("manager-owned source resource was not enabled")
     source_read = source_resource.read({
         "path": prepared.isolated_file.relative_to(root).as_posix(),
         "start_line": 1,

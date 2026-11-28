@@ -112,6 +112,7 @@ def test_runtime_loader_resolves_only_exact_bounded_symbols(
     def fake_declarations(names, context_file, include_dirs):
         assert names == ["Wrong.dkey_ll", "dkey_ll"]
         return {
+            "Wrong.dkey_ll": {"status": "miss"},
             "dkey_ll": {
                 "status": "resolved",
                 "resolved": "dkey_ll",
@@ -154,7 +155,7 @@ def test_runtime_loader_marks_exact_symbol_miss_without_fallback(
 ) -> None:
     def fake_declarations(names, context_file, include_dirs):
         assert names == ["Wrong.dkey_ll", "dkey_ll"]
-        return {}
+        return {name: {"status": "miss"} for name in names}
 
     monkeypatch.setattr(
         "core.easycrypt.compiler_namespace_adapter.load_exact_declarations",
@@ -172,6 +173,55 @@ def test_runtime_loader_marks_exact_symbol_miss_without_fallback(
     assert result.declarations == ()
     assert result.report[0]["status"] == "miss"
     assert result.report[0]["loaded_count"] == 0
+
+
+@pytest.mark.parametrize("query_kind", ["symbol_declarations", "scope_member_declarations"])
+@pytest.mark.parametrize("failure", [
+    {"status": "error", "error": "temporary backend failure"},
+    None,
+    {"status": "resolved", "resolved": "External.bad", "body": ""},
+])
+@pytest.mark.parametrize("partial", [False, True])
+def test_runtime_loader_preserves_failed_and_partial_loads(
+    monkeypatch, tmp_path: Path, query_kind: str, failure, partial: bool,
+) -> None:
+    names = ["External.bad", "External.good"] if partial else ["External.bad"]
+    request = {
+        "request_id": "resources", "producer_id": "test.resources",
+        "query_kind": query_kind, "declaration_kinds": ["lemma"],
+        "max_results": 2,
+    }
+    if query_kind == "symbol_declarations":
+        request["symbols"] = names
+    else:
+        request.update(scope="External", member_name_terms=["bad", "good"])
+    monkeypatch.setattr(
+        "core.easycrypt.compiler_namespace_adapter.list_theory_members",
+        lambda *_args: {"status": "ok", "by_kind": {
+            "lemma": [name.split(".")[-1] for name in names],
+        }},
+    )
+    results = {"External.bad": failure} if failure is not None else {}
+    if partial:
+        results["External.good"] = {
+            "status": "resolved", "resolved": "External.good",
+            "body": "lemma good : true.",
+        }
+    monkeypatch.setattr(
+        "core.easycrypt.compiler_namespace_adapter.load_exact_declarations",
+        lambda *_args: results,
+    )
+
+    result = load_requested_declarations(
+        parse_runtime_declaration_requests([request]),
+        context_file=tmp_path / "context.ec", include_dirs=(),
+    )
+
+    assert result.report[0]["status"] == "error"
+    assert result.report[0]["loaded_count"] == int(partial)
+    assert [item["symbol"] for item in result.declarations] == (
+        ["External.good"] if partial else []
+    )
 
 
 def test_runtime_loader_rejects_mixed_scope_and_symbol_request() -> None:

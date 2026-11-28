@@ -704,6 +704,23 @@ def test_subprocess_stdio_mcp_reaches_endpoint_and_manager(
         assert handler.calls == []
         assert session.turn_index == 0
 
+        source_resource.isolated_file.write_text(
+            source_resource.isolated_file.read_text() + "\nop drifted : bool = false.\n"
+        )
+        drifted = exchange({
+            "jsonrpc": "2.0",
+            "id": 33,
+            "method": "tools/call",
+            "params": {
+                "name": "resolve_easycrypt_declaration",
+                "arguments": {"symbol": "target"},
+            },
+        })
+        assert drifted["result"]["isError"] is True
+        assert "drifted" in drifted["result"]["content"][0]["text"]
+        assert handler.calls == []
+        assert session.turn_index == 0
+
         raw_arguments = {
             "intent": "commit_tactic",
             "payload": {"tactic": "seq 1 1 : (x{1} = x{2})."},

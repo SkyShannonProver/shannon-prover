@@ -83,6 +83,26 @@ def _write_terminal_result(
     return result
 
 
+def test_metrics_reject_non_boolean_summary_projection(tmp_path):
+    run = tmp_path / "run"
+    _write_terminal_result(run, verified=True)
+    row = metrics.collect_run_metrics(run)
+    assert row["status"] == "valid"
+    assert row["outcome"]["countable"] is True
+    assert row["outcome"]["proved"] is True
+
+    summary_path = run / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["final_proved"] = 1
+    summary_path.write_text(json.dumps(summary))
+
+    row = metrics.collect_run_metrics(run)
+    assert row["status"] == "invalid"
+    assert row["outcome"]["countable"] is False
+    assert row["outcome"]["proved"] is True
+    assert "summary final_proved contradicts prover result" in row["validity"]["reasons"]
+
+
 def test_metrics_sums_both_session_traces_exactly(monkeypatch, tmp_path):
     projects = tmp_path / "projects" / "-proj-slug"
     # Initial session: two distinct requests plus a streamed duplicate chunk of
@@ -871,7 +891,6 @@ def test_eval_metrics_separates_compiler_cache_reuse_from_work() -> None:
         {
             "kind": "proof_state_compiler.completed",
             "node": "Tree-0.0",
-            "exact_observation_cache": {"hit": False},
             "certification_cache": {"hit": False},
             "resource_cache": {
                 "hit": False,
@@ -891,7 +910,6 @@ def test_eval_metrics_separates_compiler_cache_reuse_from_work() -> None:
         {
             "kind": "proof_state_compiler.completed",
             "node": "Tree-0.0",
-            "exact_observation_cache": {"hit": False},
             "certification_cache": {"hit": True},
             "resource_cache": {
                 "hit": True,
@@ -934,7 +952,7 @@ def test_eval_metrics_separates_compiler_cache_reuse_from_work() -> None:
 
     assert result["service_call_count"] == 3
     assert result["exact_observation_cache_hit_count"] == 1
-    assert result["exact_observation_cache_miss_count"] == 2
+    assert result["exact_observation_cache_miss_count"] == 0
     assert result["material_certification_cache_hit_count"] == 1
     assert result["material_certification_cache_miss_count"] == 1
     assert result["resource_cache_hit_count"] == 1
@@ -945,3 +963,11 @@ def test_eval_metrics_separates_compiler_cache_reuse_from_work() -> None:
     assert result["reused_certification_count"] == 2
     assert result["candidate_action_count"] == 3
     assert result["service_total_ms"] == 23
+
+    current = metrics._collect_proof_state_compiler_economics(records[:2])
+    assert "exact_observation_cache_hit_count" not in current
+    assert "exact_observation_cache_miss_count" not in current
+    markdown = metrics.render_markdown([{"compiler": result}])
+    assert "Observation cache" not in markdown
+    table_lines = [line for line in markdown.splitlines() if line.startswith("|")]
+    assert len({line.count("|") for line in table_lines}) == 1

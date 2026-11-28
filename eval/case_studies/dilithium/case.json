@@ -1,0 +1,162 @@
+{
+  "title": "Dilithium",
+  "scope": "Security reduction for the supplied simplified Dilithium formalization.",
+  "protocol": "Interleaved",
+  "recorded": "Interleaved · 10 Sep 2026 · GPT-6 Astra / GPT-6 Astra",
+  "time": "7h 17m 08s (through terminal harness certification)",
+  "check": [
+    "Dilithium.ec"
+  ],
+  "files": [
+    {
+      "path": "Dilithium.ec",
+      "role": "Completed target file",
+      "recorded_sha256": "7b2dca294dabdf66b49cf95f7e289342ee39c0fc864edee5c7ae1e9a36b032b0",
+      "ported": true
+    },
+    {
+      "path": "ConcreteDRing.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "778e7b9977747b2543bc8fdc0538e3c9b0397d3829772a1caf1bf1e16b544717",
+      "ported": false
+    },
+    {
+      "path": "DParams.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "cbbe53cd2c08cbb7678faf3a2219d5d5c12a485c29ad72169d46616795e6ef08",
+      "ported": false
+    },
+    {
+      "path": "DRing.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "f420e8b1546011c9b4b325a9d42c145a4fbd2456758437982fcadf6026701ef2",
+      "ported": false
+    },
+    {
+      "path": "DVect.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "14a11ab37b39452c3307dcc0e4058fa3f16d1f67a4c039b8a9feee4d979900e6",
+      "ported": false
+    },
+    {
+      "path": "DigitalSignatures.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "5bd938519cf5dc682658b421d99274a8c42f3243edbcdb0cf432320c44e59f6c",
+      "ported": false
+    },
+    {
+      "path": "DigitalSignaturesRO.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "acc4757a167a3885739dfe6235bcc133afd637fc3c38fb5700222b941d7ff020",
+      "ported": false
+    },
+    {
+      "path": "DistrExtras.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "435a80c62c6e8cb583aada8a1423cbf057caf152805ec15d084dbab84d223f4f",
+      "ported": false
+    },
+    {
+      "path": "DistrExtras_port.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "91044324085b44926e443277bb4172369b7a000ae4abdbee2462741311005f92",
+      "ported": false
+    },
+    {
+      "path": "FSa_CMAtoKOA.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "61133277af493ee0716ac823117dbfab435a313a48a82d87e627c3957fc6ffc6",
+      "ported": false
+    },
+    {
+      "path": "FSa_CRtoGen.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "7de1eb8a43ea2644178fe60465f4600aa2465ef9d078820889e95725a10f8dab",
+      "ported": false
+    },
+    {
+      "path": "FSabort.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "9c0a64e4b62e7b121fe559d0e0423750201d0b20a50d468e1ee263d909e69cb3",
+      "ported": false
+    },
+    {
+      "path": "IDSabort.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "dd6a49fab6f598240f23ec8373e9361eb35a7f02116eebb6440b29a47ef0ec5b",
+      "ported": false
+    },
+    {
+      "path": "MLWE.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "811800da89c6cd575fcc28f0600b64eb4c08a187387333ac6aadd2aaafa7fa46",
+      "ported": false
+    },
+    {
+      "path": "MatPlus.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "3a871405899aadb9dc84b9e904d393c8d3dcafb4b6eb3c8c0d79f7980d8b7909",
+      "ported": false
+    },
+    {
+      "path": "Nat.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "bf92a596e2e374397ca99e8ae4e47e006f78caa1ade53bfd8d5987125e6ce27a",
+      "ported": false
+    },
+    {
+      "path": "PolyReduce.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "be1e08e13ab0171f4de2e0a3cbac79907791c16f7425bd50462ad508185df138",
+      "ported": true
+    },
+    {
+      "path": "Poly_EC2023.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "24828c94846e335ffcce78780473d01e62d8e89c6c55acb0da7ed1faabed587e",
+      "ported": false
+    },
+    {
+      "path": "ReprogHybrid.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "3b2e682f1c59677c50f959cafc1147a82ec9672c349fb19f07a057cb77eae9c0",
+      "ported": false
+    },
+    {
+      "path": "SelfTargetMSIS.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "c6ad6d3a5d4bf6577d94268be919b3539d3f7441877aa51a72d6076b247a022d",
+      "ported": false
+    },
+    {
+      "path": "SimplifiedScheme.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "b0d371c71929012833e964a0f186ee14f6b29a346d64619768d4d1ff0619dc16",
+      "ported": false
+    },
+    {
+      "path": "Subtype_EC2023.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "9c1bf2d0bcc0eee09a619570ab63b4cc7022c7191e8aa2b2028a8a1daabb6ca7",
+      "ported": false
+    },
+    {
+      "path": "Supplementary.ec",
+      "role": "Provided dependency",
+      "recorded_sha256": "7878b689ea306fac783bdd501343c25adbcc09ce02326cd206b12914a253cf80",
+      "ported": false
+    },
+    {
+      "path": "ZModFieldExtras.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "a22704ecca56e9ae0646f405d204617d8aa70a916662dcf55b252d1efd64003b",
+      "ported": false
+    },
+    {
+      "path": "ZqRounding.eca",
+      "role": "Provided dependency",
+      "recorded_sha256": "493e77cfe9825a5a36d1192871027c6193a093ff4f25b87fb26fa31914a7677f",
+      "ported": true
+    }
+  ]
+}

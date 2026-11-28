@@ -184,7 +184,7 @@ Type variables: <none>
 
 xs: int list
 n: int
-Hcat: size (++ xs []) = n
+Hcat: size (xs ++ []) = n
 ------------------------------------------------------------------------
 n = size xs
 """
@@ -1383,8 +1383,12 @@ def test_native_tactic_prefix_diagnostic_reports_local_context_errors(
         ),
         (
             "idtac; have h : x = true.",
-            "no matching operator, named `=', for the following parameters'"
-            " type:\n  [1]: int\n  [2]: bool",
+            "operator `Top.Pervasive.=' cannot be applied to arguments of type:\n"
+            "  [1]: int\n  [2]: bool\n"
+            "its type is\n  'a -> 'a -> bool\n"
+            "where the type parameters were inferred as:\n  'a = int\n"
+            "its #2 argument is expected to have type\n  int\n"
+            "but is applied to a value of type\n  bool",
         ),
     ),
 )

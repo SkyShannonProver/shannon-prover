@@ -23,14 +23,11 @@ from core.easycrypt.proof_state_compiler.contracts import (
     STATE_REFRESH,
     TRIGGER_KINDS,
 )
-from core.easycrypt.proof_state_compiler.contracts.delivery_policy import (
-    ResolvedDeliveryPlan,
-)
 from core.easycrypt.proof_state_compiler.features.execution import (
     FeatureExecutionPlan,
 )
 from core.jsonio import canonical_json
-from workflow.proof_state_compiler.activation import ActivationPlan
+from workflow.proof_state_compiler.assembly import CompilerAssembly
 
 
 DELIVERY_TELEMETRY_SCHEMA_VERSION = 1
@@ -242,21 +239,43 @@ def validate_delivery_telemetry(value: object) -> tuple[str, ...]:
     return tuple(errors)
 
 
+def compilation_timings(**measured: int) -> dict[str, int]:
+    """Keep one timing schema, including zero work for skipped compilations."""
+
+    return dict.fromkeys((
+        "execution_planning",
+        "input_initial",
+        "manager_state_snapshot",
+        "compiler_input_transport",
+        "native_state_projection",
+        "native_state_lowering",
+        "dependency_planning",
+        "resource_loading",
+        "native_dependency_planning",
+        "native_semantic_execution",
+        "input_total",
+        "p1_projection",
+        "p2_frontend",
+        "p3_dependency_check",
+        "p3_analysis",
+        "p4_lowering",
+        "compile_p1_p4",
+        "certification",
+        "admission",
+        "total",
+    ), 0) | measured
+
+
 def compilation_telemetry(
     bundle: CompilationBundle,
     certifications: tuple[CertificationResult, ...],
     admission: AdmissionResult,
     *,
     environment_id: str,
-    activation_plan: ActivationPlan,
+    assembly: CompilerAssembly,
     compiler_feature_ids: tuple[str, ...],
     feature_execution_plan: FeatureExecutionPlan,
     feature_execution_lifetime_size: int,
-    manifest_id: str,
-    certification_feature_ids: tuple[str, ...],
-    admitted_feature_ids: tuple[str, ...],
-    admitted_strategy_classes: tuple[str, ...],
-    delivery_plan: ResolvedDeliveryPlan,
     planned_resource_loads: tuple[DeclarationLoadRequest, ...],
     resource_load_report: tuple[dict[str, Any], ...],
     loaded_declarations: tuple[Any, ...],
@@ -264,7 +283,6 @@ def compilation_telemetry(
     native_semantic_plans: tuple[NativeSemanticPlan, ...],
     native_semantic_observations: tuple[NativeSemanticObservation, ...],
     timings_ms: dict[str, int],
-    exact_observation_cache: dict[str, Any],
     certification_cache: dict[str, Any],
     resource_cache: dict[str, Any],
     certification_work_performed: bool,
@@ -272,6 +290,12 @@ def compilation_telemetry(
     invocation_context: CompilerInvocationContext,
     delivery_lifetime_size: int,
 ) -> dict[str, Any]:
+    activation_plan = assembly.activation_plan
+    manifest_id = assembly.manifest.manifest_id
+    certification_feature_ids = assembly.manifest.certification_feature_ids
+    admitted_feature_ids = assembly.manifest.admitted_feature_ids
+    admitted_strategy_classes = assembly.manifest.admitted_strategy_classes
+    delivery_plan = assembly.delivery_plan
     if state_refresh_trigger != invocation_context.state_refresh:
         raise ValueError(
             "telemetry state refresh diverges from compiler invocation context"
@@ -361,7 +385,6 @@ def compilation_telemetry(
     native_batches = _native_batch_summaries(native_semantic_observations)
     return {
         "environment_id": environment_id,
-        "exact_observation_cache": dict(exact_observation_cache),
         "certification_cache": dict(certification_cache),
         "resource_cache": dict(resource_cache),
         "activation_plan": {

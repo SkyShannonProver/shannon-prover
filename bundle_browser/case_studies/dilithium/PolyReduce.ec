@@ -64,11 +64,11 @@ lemma idI : ideal I by apply: ideal_idgen.
 
 hint exact : idI.
 
-type polyXnD1.
+(* polyXnD1 is RingQuotientDflInv's qT, renamed in the clone below. *)
 
 clone include RingQuotientDflInv with
-  type qT <- polyXnD1,
   op p <- I
+  rename "qT" as "polyXnD1" rename "piK" as "piK'"
 
   proof IdealAxioms.*.
 
@@ -540,14 +540,14 @@ end PolyReduce.
 
 abstract theory PolyReduceZp.
 
-type Zp.
+(* Zp is ZModRing's zmod: see the definition after the clone below. *)
 
 op p : { int | 2 <= p } as ge2_p.
 
 clone import ZModRing as Zp with
-    type  zmod  <= Zp,
     op    p     <= p
     proof ge2_p by exact/ge2_p.
+type Zp = zmod.
 
 clone include PolyReduce with
     type BasePoly.coeff        <- Zp,

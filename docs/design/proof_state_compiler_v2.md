@@ -280,7 +280,7 @@ managed session records EasyCrypt's self-reported build ID and exact executable
 SHA-256 in session metadata and the `session.started` event. Every live
 compiler-input occurrence rechecks stored/start-event/current-executable
 agreement and transports the canonical identity into
-`CompilationEnvironment`; whole-result, material-state, and resource cache
+`CompilationEnvironment`; material-state and resource cache
 keys include it. Sessions predating this contract restart rather than silently
 adopting the currently installed binary. An A/B bundle is comparable only when
 all arms report the same runtime identity.
@@ -684,10 +684,6 @@ InputGateway                         workflow authority boundary
   | AuthoritativeSnapshotInput + CompilationEnvironment
   | + event-bound CompilerTrigger
   v
-ExactStateCache                     service optimization, not a compiler pass
-  | miss: continue through P1-P4 and certification
-  | hit: reuse the prior immutable bundle/certification for this exact state
-  v
 FRONTEND
   NativeSemanticGateway            target P1 typed-state enrichment
   | current tcenv1 -> native goal/local-context/program projection
@@ -777,16 +773,16 @@ status inference or display-text fallback. Candidate readiness is a separate
 event-authority claim and requires the latest close occurrence. The complete
 owner matrix follows the fail-closed rules in this section.
 
-Every facade invocation still reads and validates a fresh event-bound compiler
-input. After that authority boundary, the service owns three bounded reuse
-caches with deliberately different identities—exact observation, material proof
-state, and resource environment—plus a bounded ledger of presentation IDs.
+Every executed facade invocation reads and validates a fresh event-bound
+compiler input. After that authority boundary, the service owns two bounded
+reuse caches with deliberately different identities—material proof state and
+resource environment—plus bounded execution and delivery lifetime ledgers.
 They are not MCP/model conversation caches and none is a fifth compiler pass.
 
 The separation is semantic. A manager view refresh changes observation
 identity without necessarily changing EasyCrypt proof state. An accepted
 tactic normally changes proof state without changing the source environment.
-P1-P4 therefore rebuild current-state objects for every new observation;
+P1-P4 therefore rebuild current-state objects for every executed invocation;
 expensive exact-tactic certification may be reused only after a fresh complete
 material-state equivalence check; immutable hash-bound declarations may be
 reused across materially different proof states in the same environment.
@@ -903,7 +899,7 @@ workflow/proof_state_compiler/
   delivery_policies.py             production treatment policy catalog
   assembly.py                      atomic activation+delivery composition
   input_gateway.py                 event-bound live input conversion
-  cache.py                         observation, certification, resource reuse
+  cache.py                         certification and resource reuse
   lifetime.py                      bounded presentation IDs only
   certification_gateway.py         manager-owned read-only EasyCrypt checks
   manifests.py                     generic evidence-gated manifest construction
@@ -982,20 +978,19 @@ Repeated rejected tactics and view refreshes can advance manager
 `state_version` while leaving the EasyCrypt state unchanged. Treating that
 version as both observation identity and proof semantics caused every managed
 compiler call to miss and repeat speculative EasyCrypt checks. The service now
-uses three non-interchangeable identities:
+uses two separate cache identities:
 
 | Cache | Identity | Reuses | Must miss when |
 |---|---|---|---|
-| Exact observation | complete `StateRef`, exact snapshot/environment, selected pass/certification feature sets | immutable P1-P4 bundle plus certifications, never presentation | `state_version` or any material/compilation configuration field changes |
 | Material proof state | session/target, goal identity and exact goal, committed prefix/history, verifier scope, program snapshot, source/declaration hashes, exact eligible candidate payload/policy | exact-tactic verifier witness only | any proof, source, candidate, or certification-policy fact changes |
 | Resource environment | session/target, source hashes, canonical load requests, producer feature set | immutable loaded declarations and their original reports | source, request, target, feature set, or declaration authority changes |
 
 Every lookup starts after a fresh current-call `compiler.input.produced`
-occurrence. `state_version` and per-read event/artifact occurrence IDs are
-excluded only from the material proof-state fingerprint. They remain part of
-the exact-observation identity. Session lineage, goal identity/text/count,
-closedness, committed-prefix identity and history, verifier/program snapshot,
-and all source/declaration hashes remain material and fail closed on drift.
+occurrence. The material proof-state fingerprint excludes `state_version` and
+per-read event/artifact occurrence IDs. Session lineage, goal
+identity/text/count, closedness, committed-prefix identity and history,
+verifier/program snapshot, and all source/declaration hashes remain material
+and fail closed on drift.
 
 On a new observation of an unchanged material state:
 
@@ -1011,25 +1006,24 @@ On a new observation of an unchanged material state:
    verifier event is invented.
 5. Admission runs against the current P4 candidate and current `StateRef`.
 
-The exact-observation cache remains a fast path for repeated service calls at
-the same manager observation. It first validates a fresh input and then may
-return the immutable original bundle/provenance because the complete
-observation key, including `state_version`, is equal. Every path rechecks that
-the compiler call changed neither committed history nor manager state version.
+Whole compilation results are not cached. P1-P4 always retain the fresh input
+and native occurrence provenance, including on repeated calls at the same
+manager state version. Every executed call rechecks that compilation changed
+neither committed history nor manager state version.
 
-Telemetry reports exact-observation, material-certification, and resource
-caches separately. It distinguishes new certification work (`performed`) from
+Telemetry reports material-certification and resource caches separately. It
+distinguishes new certification work (`performed`) from
 reused verifier witnesses (`reused`) and records both origin/current event IDs
 for material-state reuse.
 
 #### Resource-environment reuse contract
 
-The post-cache M07 managed repeat showed that an exact-observation cache is
-necessary but not sufficient: 255 ordinary managed compiler calls produced
-255 misses, while 59 dependency requests repeatedly loaded the same
-hash-bound theorem declaration.  Audit and treatment directly spent 379,296 ms
-of loader wall time.  Resource loading is therefore an incremental-frontend
-concern, not a proof-state result cache and not an MCP/model cache.
+The historical M07 managed repeat showed repeated declaration loading despite
+whole-result caching: 255 ordinary managed compiler calls produced 255 misses,
+while 59 dependency requests repeatedly loaded the same hash-bound theorem
+declaration. Audit and treatment directly spent 379,296 ms of loader wall
+time. This evidence supports caching immutable declaration environments
+independently of proof-state compilation.
 
 `ProofStateCompilerService` maintains a bounded cache whose material key is:
 
@@ -2297,7 +2291,7 @@ The current service records:
 - state, environment, compiler feature-set, and manifest identity;
 - declaration-load request, scope, member/loaded cardinality, latency, and
   hash-bound loaded-declaration identities;
-- exact-observation, material-certification, and resource-environment cache
+- material-certification and resource-environment cache
   hits/misses; material hashes; origin/current observation versions and event
   IDs; origin environment; performed loads; and reused cardinalities;
 - input, P1-P4 aggregate, certification, admission, and total duration;

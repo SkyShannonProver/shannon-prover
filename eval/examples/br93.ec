@@ -269,7 +269,6 @@ local lemma pr_Game0_Game1 &m:
   <=   Pr[Game1.main() @ &m: res]
      + Pr[Game1.main() @ &m: Game1.r \in Log.qs].
 proof.
-(* COMPLETE THIS *)
   have h1: Pr[BR93_CPA(A).main() @ &m : res] <= Pr[Game1.main() @ &m : res \/ Game1.r \in Log.qs]. 
   + byequiv (_: ={glob A} ==> res{1} => res{2} \/ (Game1.r \in Log.qs){2})=> //=. proc. 
   inline LRO.o. call (_: Game1.r \in Log.qs, ={Log.qs} /\ eq_except (pred1 Game1.r{2}) LRO.m{1} LRO.m{2}). 
@@ -296,7 +295,6 @@ local module Game2 = Game1 with {
 local equiv eq_Game1_Game2: Game1.main ~ Game2.main:
   ={glob A} ==> ={glob Log, res} /\ Game1.r{1} = Game2.r{2}.
 proof.
-(* COMPLETE THIS *)
   proc. call (_: ={glob Log, glob LRO}). by proc; inline *; auto. wp. rnd (fun x => x +^ (if b then m0 else m1)){2}. rnd. auto. call (_: ={glob Log, glob LRO}). by proc; inline *; auto. inline *; auto=> />; smt(addpK dptxt_fu dptxt_funi dptxt_uni).
 qed.
 
@@ -321,7 +319,7 @@ auto; call (_: true).
 + exact A_a1_ll. (* adversary *)
 + by proc; call (LRO_o_ll _); auto=> /=; apply: dptxt_ll. (* oracle *)
 auto=> />; rewrite dkeys_ll drand_ll dptxt_ll /predT /=.
-by move=> _ _ _ _ _ _ r; rewrite dbool1E pred1E.
+by move=> _ _ _ _ _ _ r; rewrite dbool1E.
 qed.
 
 (* Step 3: The reduction step -- if A queries the RO with the randomness *)
@@ -350,7 +348,6 @@ local lemma pr_Game2_OW &m:
      Pr[Game2.main() @ &m: Game2.r \in Log.qs]
   <= Pr[OW(I(A)).main() @ &m: res].
 proof.
-  (* COMPLETE THIS *)
   rewrite (OW_OWr &m (I(A))).
   byequiv=> //=. proc. inline *.
   swap{1} 3 -2. wp.
@@ -368,7 +365,6 @@ lemma Reduction &m:
      Pr[BR93_CPA(A).main() @ &m : res] - 1%r/2%r
   <= Pr[OW(I(A)).main() @ &m: res].
 proof.
-(* COMPLETE THIS *)
   smt(pr_Game0_Game1 pr_Game1_Game2 pr_bad_Game1_Game2 pr_Game2 pr_Game2_OW).
 qed.
 end section.
@@ -585,8 +581,28 @@ lemma Reduction &m:
      Pr[CPA(LRO, BR, A).main() @ &m : res] - 1%r / 2%r
   <= Pr[Exp_OW(Self.I(A, LRO)).main() @ &m : res].
 proof.
-(* COMPLETE THIS *)
-  smt(pr_Game0_Game1 pr_Game1_Game2 pr_bad_Game1_Game2 pr_Game2 pr_Game2_OW).
+have <-:   Pr[BR93_CPA(A_CPA(A)).main() @ &m: res]
+         = Pr[CPA(LRO,BR,A).main() @ &m: res].
++ byequiv=> //=; proc.
+  inline A_CPA(A,Log(H.Lazy.LRO)).a2.
+  wp; call (: H.Lazy.LRO.m{1} = LRO.m{2}).
+  + by proc; inline *; auto.
+  inline BR93(H.Lazy.LRO).enc BR(LRO).enc H.Lazy.LRO.o LRO.o; auto.
+  call (: H.Lazy.LRO.m{1} = LRO.m{2}).
+  + by proc; inline *; auto.
+  inline *; auto=> /> [pk sk] _ [m0 m1] c b _ r _ h _ /=.
+  by rewrite addC /= addC.
+have <-:   Pr[OW_rand.OW(I(A_CPA(A))).main() @ &m: res]
+         = Pr[Exp_OW(Self.I(A,LRO)).main() @ &m: res].
++ byequiv=> //=; proc.
+  inline *; auto; call (: H.Lazy.LRO.m{1} = LRO.m{2} /\ ={qs}(Log,Self.I)).
+  + by sim.
+  auto; call (: H.Lazy.LRO.m{1} = LRO.m{2} /\ ={qs}(Log,Self.I)).
+  + by sim.
+  by auto.
+apply/(Reduction (A_CPA(A)) _ _ &m).
++ by move=> O O_o_ll; exact/(A_a1_ll O O_o_ll).
+by move=> O O_o_ll; proc; call (A_a2_ll O O_o_ll).
 qed.
 
 end section.

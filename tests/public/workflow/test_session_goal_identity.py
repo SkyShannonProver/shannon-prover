@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from core.easycrypt.session.session_projection import (
     active_goal_hash_from_raw,
     read_proof_state_projection,
@@ -115,18 +117,27 @@ def test_active_goal_hash_is_empty_without_a_canonical_goal_body() -> None:
         assert active_goal_hash_from_raw(raw) == ""
 
 
-def test_open_projection_requires_nonempty_resume_identity(
-    tmp_path: Path,
-    monkeypatch,
+@pytest.mark.parametrize(
+    "status, required, events_ok, expected_status, expected_required",
+    [
+        pytest.param("open", True, True, "open", True, id="open-requires-identity"),
+        pytest.param("candidate_closed", False, True, "candidate_closed", False,
+                     id="closed-may-omit-identity"),
+        pytest.param("candidate_closed", False, False, "unknown", True,
+                     id="invalid-authority-fails-closed"),
+    ],
+)
+def test_session_goal_identity_preserves_projection_authority(
+    tmp_path, monkeypatch, status, required, events_ok, expected_status, expected_required,
 ) -> None:
     monkeypatch.setattr(
         session_goal_identity,
         "read_proof_state_projection",
         lambda _path: SimpleNamespace(
-            status="open",
-            goal_identity_required=True,
+            status=status,
+            goal_identity_required=required,
             goal=SimpleNamespace(active_goal_hash=""),
-            events=SimpleNamespace(ok=True),
+            events=SimpleNamespace(ok=events_ok),
             consistency=SimpleNamespace(ok=True),
         ),
     )
@@ -134,54 +145,8 @@ def test_open_projection_requires_nonempty_resume_identity(
     identity = session_goal_identity.read_session_goal_identity(tmp_path)
 
     assert identity.goal_hash == ""
-    assert identity.proof_status == "open"
-    assert identity.goal_identity_required is True
-
-
-def test_closed_projection_may_omit_resume_identity(
-    tmp_path: Path,
-    monkeypatch,
-) -> None:
-    monkeypatch.setattr(
-        session_goal_identity,
-        "read_proof_state_projection",
-        lambda _path: SimpleNamespace(
-            status="candidate_closed",
-            goal_identity_required=False,
-            goal=SimpleNamespace(active_goal_hash=""),
-            events=SimpleNamespace(ok=True),
-            consistency=SimpleNamespace(ok=True),
-        ),
-    )
-
-    identity = session_goal_identity.read_session_goal_identity(tmp_path)
-
-    assert identity.goal_hash == ""
-    assert identity.proof_status == "candidate_closed"
-    assert identity.goal_identity_required is False
-
-
-def test_session_goal_identity_rejects_invalid_projection_authority(
-    tmp_path: Path,
-    monkeypatch,
-) -> None:
-    monkeypatch.setattr(
-        session_goal_identity,
-        "read_proof_state_projection",
-        lambda _path: SimpleNamespace(
-            status="candidate_closed",
-            goal_identity_required=False,
-            goal=SimpleNamespace(active_goal_hash=""),
-            events=SimpleNamespace(ok=False),
-            consistency=SimpleNamespace(ok=True),
-        ),
-    )
-
-    identity = session_goal_identity.read_session_goal_identity(tmp_path)
-
-    assert identity.goal_hash == ""
-    assert identity.proof_status == "unknown"
-    assert identity.goal_identity_required is True
+    assert identity.proof_status == expected_status
+    assert identity.goal_identity_required is expected_required
 
 
 def test_manager_workspace_goal_hash_has_no_goal_text_fallback() -> None:

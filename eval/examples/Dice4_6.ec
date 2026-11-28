@@ -37,7 +37,6 @@ module D6 = {
 
 equiv D4_Sample: D4.sample ~ D4_6.SampleE.sample: true ==> ={res}.
 proof.
-  (* COMPLETE THIS, REMOVE ADMIT ONCE YOU COMPLETE. DO NOT REMOVE THIS COMMENT *)
   proc; rnd; skip=> />.
   split=> [r hr|_ r hr].
   + rewrite dexcepted1E !dinter1E weight_dinter /=.
@@ -55,8 +54,9 @@ qed.
 
 equiv D6_Sample: D6.sample ~ D4_6.SampleWi.sample: r{2} = 5 ==> ={res}.
 proof.
-  (* COMPLETE THIS, REMOVE ADMIT ONCE YOU COMPLETE. DO NOT REMOVE THIS COMMENT *)
-  proc; while (={r} /\ (5 <= r{1} <=> (fun (r0 : int) => ! 1 <= r0 <= 4) r{2})); auto; smt().
+proc=> /=; while (={r}).
++ by rnd; auto=> /> &2 _ + r; rewrite supp_dinter /#.
+by auto.
 qed.
 
 lemma D4_D6 (f finv : int -> int) :
@@ -64,7 +64,6 @@ lemma D4_D6 (f finv : int -> int) :
     (forall i, 1 <= i <= 4 => f (finv i) = i /\ finv (f i) = i) =>
     equiv [D4.sample ~ D6.sample : true ==> res{1} = finv res{2}].
 proof.
-(* COMPLETE THIS, REMOVE ADMIT ONCE YOU COMPLETE. DO NOT REMOVE THIS COMMENT *)
   move=> hf hfinv.
   have dinter16_ll : is_lossless [1..6] by apply dinter_ll.
   bypr (res{1}) (finv res{2})=> //.
@@ -93,7 +92,6 @@ qed.
 lemma prD6 : forall k &m, Pr[D6.sample() @ &m : res = k] =
       if 1 <= k <= 4 then 1%r/4%r else 0%r.
 proof.
-(* COMPLETE THIS, REMOVE ADMIT ONCE YOU COMPLETE. DO NOT REMOVE THIS COMMENT *)
   move=> k &m.
   have h : Pr[D4.sample() @ &m : res = k] = Pr[D6.sample() @ &m : res = k].
   byequiv (D4_D6 (fun i => i) (fun i => i) _ _)=> //; smt().

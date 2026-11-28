@@ -20,6 +20,10 @@ from pathlib import Path
 from typing import Optional
 
 from core.paths import REPO_ROOT
+from workflow.proof_tool.easycrypt_source_resource import (
+    EasyCryptSourceResource,
+    SOURCE_RESOURCE_MANIFEST_ENV,
+)
 from workflow.schemas.config import (
     DEFAULT_CLAUDE_MODEL,
     DEFAULT_CODEX_MODEL,
@@ -66,23 +70,34 @@ def run_prover(config: RunConfig, run_dir: Path):
     )
 
 
-def _restore_eval_env_on_exit(fn):
-    """Restore EVAL_TARGET_LEMMA to its pre-call value on every exit path.
-
-    Without this, a process that calls run() twice (tests, long-lived server)
-    or a caller that sets EVAL_TARGET_LEMMA externally would see the env var
-    bleed across runs. Fires on normal return, early return, or exception.
-    """
+def _configure_run_environment(fn):
+    """Bind explicit run inputs to worker transport, restoring every exit."""
     @functools.wraps(fn)
-    def _wrapper(*args, **kwargs):
-        prior = os.environ.get("EVAL_TARGET_LEMMA")
+    def _wrapper(config: RunConfig):
+        keys = ("EVAL_TARGET_LEMMA", SOURCE_RESOURCE_MANIFEST_ENV)
+        prior = {key: os.environ.get(key) for key in keys}
         try:
-            return fn(*args, **kwargs)
-        finally:
-            if prior is None:
-                os.environ.pop("EVAL_TARGET_LEMMA", None)
+            if config.eval_mode:
+                os.environ["EVAL_TARGET_LEMMA"] = config.lemma
             else:
-                os.environ["EVAL_TARGET_LEMMA"] = prior
+                os.environ.pop("EVAL_TARGET_LEMMA", None)
+            os.environ.pop(SOURCE_RESOURCE_MANIFEST_ENV, None)
+            if config.source_manifest:
+                resource = EasyCryptSourceResource.from_manifest(
+                    config.source_manifest,
+                    project_root=_PROJECT_ROOT,
+                    source_file=config.file,
+                    target_lemma=config.lemma,
+                    include_dir=config.include_dir,
+                )
+                os.environ[SOURCE_RESOURCE_MANIFEST_ENV] = str(resource.manifest_path)
+            return fn(config)
+        finally:
+            for key, value in prior.items():
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
     return _wrapper
 
 
@@ -161,7 +176,7 @@ def _create_run_dir(output_root: Path, lemma: str) -> Path:
             index += 1
 
 
-@_restore_eval_env_on_exit
+@_configure_run_environment
 def run(config: RunConfig) -> dict:
     """Execute one managed proof-construction run.
 
@@ -209,12 +224,9 @@ def run(config: RunConfig) -> dict:
     # Eval mode: advertise the target lemma to subprocesses via env var so
     # prompt/rendering code can enforce target-lemma retrieval guards.
     if getattr(config, "eval_mode", False):
-        os.environ["EVAL_TARGET_LEMMA"] = config.lemma
         status("Orchestrator",
                f"EVAL MODE: blinding prover to concrete proofs of {config.lemma}",
                "\033[35m")
-    else:
-        os.environ.pop("EVAL_TARGET_LEMMA", None)
 
     # ── Precheck: verify EasyCrypt is available ──────────────────
     from core.easycrypt.ec_env import check_ec_available
@@ -369,6 +381,9 @@ def main():
     parser.add_argument("--lemma", type=str, help="Lemma name")
     parser.add_argument("--include-dir", type=str, default="",
                         help="EC include directory")
+    parser.add_argument("--source-manifest", type=str, default=None,
+                        help="Proof-stripped source manifest for managed source tools; "
+                             "empty disables source navigation.")
     parser.add_argument("--prover-effort", type=str, default=None,
                         help="Reasoning effort for the prover agent session "
                              "(low/medium/high; default from ProverConfig).")
@@ -464,6 +479,8 @@ def main():
     else:
         parser.error("Either --config or (--file and --lemma) required")
 
+    if args.source_manifest is not None:
+        config.source_manifest = args.source_manifest
     if args.agent_backend:
         prior_model = config.prover.model
         config.prover.agent_backend = normalize_agent_backend(args.agent_backend)

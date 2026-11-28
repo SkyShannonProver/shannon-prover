@@ -23,13 +23,15 @@ from workflow.reporting.run_report_bundle import _ensure_bundle_root
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def test_eval_suite_readme_example_dry_runs(tmp_path):
+@pytest.mark.parametrize("source_navigation", [False, True])
+def test_eval_suite_readme_example_dry_runs(tmp_path, source_navigation):
     readme = (ROOT / "eval_suite/README.md").read_text(encoding="utf-8")
     example = re.search(r"## Suite JSON\n\n```json\n(.*?)```", readme, re.S).group(1)
     suite = json.loads(example)
+    suite.setdefault("defaults", {})["source_navigation"] = source_navigation
     assert all(target.get("id") for target in suite["targets"])
     path = tmp_path / "suite.json"
-    path.write_text(example, encoding="utf-8")
+    path.write_text(json.dumps(suite), encoding="utf-8")
 
     result = subprocess.run(
         [sys.executable, "-m", "eval_suite.run", "--suite", str(path), "--dry-run"],
@@ -38,6 +40,7 @@ def test_eval_suite_readme_example_dry_runs(tmp_path):
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert "--lemma PIR_correct" in result.stdout
+    assert ("--source-manifest" in result.stdout) is source_navigation
 
 
 def _git(root, *args):

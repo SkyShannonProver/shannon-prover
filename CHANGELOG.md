@@ -6,6 +6,52 @@ together as `v0.1.0`.
 
 ## Unreleased
 
+## 0.4.0 (2026-11-28)
+
+- Upgrade the managed EasyCrypt toolchain and vendored source from r2026.06
+  to r2026.10, which fixes several soundness bugs (among them clone
+  overrides of subtypes and negative probability bounds in pHL). The build
+  requires MPFR, and the toolchain is installed under
+  `.toolchains/opam-r2026.10`; an old `.toolchains/opam-r2026.06` can be
+  removed. Declaration queries read the new `print` output, and names that
+  end in a quote (`x'`) now resolve. The PRG and Cramér–Shoup examples
+  discharge the non-negativity obligations this version adds.
+- The four case studies of the proof browser (ML-KEM, Dilithium, ChaChaPoly,
+  MEE-CBC) are in `eval/case_studies/`, ported to EasyCrypt r2026.10, and
+  `uv run python eval/case_studies/check.py` checks them without a model.
+  Each `PORTING.md` lists the changes: proof steps that now discharge the
+  non-negativity of a probability bound, one unfolding of `\o`, and, in the
+  Dilithium formalization, two clones that overrode a subtype with an abstract
+  type, which r2026.07 rejects as a soundness fix. No theorem statement
+  changed. README opens with these results.
+- A read-only manager call that times out no longer voids the run. The
+  stopped call never recorded its result, so every later state of the
+  session read as invalid, and a node that had committed `qed.` ended without
+  a proof. The manager now records the stopped call as timed out.
+- `LICENSE` holds only the MIT text, so GitHub recognises it; the notice for
+  the vendored EasyCrypt source is in `licenses/README.md`.
+- The `Dice4_6` and `br93` examples check again: three proofs written by
+  agent runs, which EasyCrypt rejected, are replaced by upstream's.
+- Failed or partial compiler resource loads remain retryable. The compiler
+  service retains declaration and tactic-certification caches, rebuilds each
+  compilation with fresh provenance, and no longer emits whole-result cache
+  metrics for current runs; historical metric records remain readable.
+- Declaration lookup rejects changes to the prepared target or dependencies
+  before or during native resolution, including added shadowing source files.
+- Clarify installation order, native dependencies, the managed EasyCrypt/SMT
+  check, and MPFR/linker troubleshooting in the setup and contributor guides.
+- Configure managed source navigation with `source_manifest` in run config or
+  `--source-manifest` on the orchestrator CLI. Eval and interleaved runners
+  pass their prepared manifests explicitly; an inherited environment variable
+  alone no longer enables source tools. Task prompts defer to the actual
+  runtime tool contract. Unknown run config fields now fail early instead of
+  silently taking defaults. Run configs saved by earlier releases still
+  load: their retired fields are dropped, except in a config that asked for
+  the removed planner, proof bank or human proofs, which is refused.
+- Eval metrics and interleaved handbacks share strict validation of summary
+  identity, status, and boolean success against the canonical prover result.
+  Compiler telemetry derives profile settings from the existing assembly.
+
 ## 0.3.4 (2026-11-14)
 
 - Proof search defaults to one proof node: `tree_initial_provers` and

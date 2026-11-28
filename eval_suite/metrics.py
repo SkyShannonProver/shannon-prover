@@ -12,6 +12,7 @@ from core.jsonio import canonical_json, read_jsonl
 from workflow.schemas.prover_result import (
     PROVER_RUN_INFRASTRUCTURE_INVALID,
     ProverResult,
+    summary_consistency_errors,
 )
 from workflow.proof_management.common import node_memory_slug
 from workflow.reporting.agent_thinking_trace import (
@@ -146,12 +147,7 @@ def collect_run_metrics(
         except Exception as exc:
             validity_reasons.append(f"prover run result is invalid: {exc}")
     if prover_result is not None:
-        if summary.get("final_prover_result_id") != prover_result.result_id:
-            validity_reasons.append("summary prover result identity drifted")
-        if summary.get("final_prover_result_status") != prover_result.status:
-            validity_reasons.append("summary prover result status drifted")
-        if bool(summary.get("final_proved")) != prover_result.is_verified:
-            validity_reasons.append("summary final_proved contradicts prover result")
+        validity_reasons.extend(summary_consistency_errors(prover_result, summary))
         if prover_result.status == PROVER_RUN_INFRASTRUCTURE_INVALID:
             validity_reasons.extend(
                 f"prover infrastructure invalid: {reason}"
@@ -375,8 +371,8 @@ def render_markdown(rows: list[dict[str, Any]]) -> str:
     lines = [
         "# Eval Suite Metrics",
         "",
-        "| Profile | Target | Proved | Time (min) | Thinking tokens | Turns | Commits | Failed commits | Undo | Restart | Compiler exec/skip | Compiler ms | Native req/batch | Loader ms | Observation cache h/m | Certification cache h/m | Cert work/reuse | Presented | Consumed | Route repairs | Destructive lowering | Blind spikes |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Profile | Target | Proved | Time (min) | Thinking tokens | Turns | Commits | Failed commits | Undo | Restart | Compiler exec/skip | Compiler ms | Native req/batch | Loader ms | Certification cache h/m | Cert work/reuse | Presented | Consumed | Route repairs | Destructive lowering | Blind spikes |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in rows:
         target = row.get("target") or {}
@@ -392,8 +388,7 @@ def render_markdown(rows: list[dict[str, Any]]) -> str:
             "| {profile} | {target} | {proved} | {time} | {thinking_tokens} | "
             "{turns} | {commits} | {failed_commits} | {undo} | {restart} | "
             "{compiler_execution} | {compiler_ms} | {native_work} | "
-            "{loader_ms} | {observation_cache_hits}/"
-            "{observation_cache_misses} | {cert_cache_hits}/"
+            "{loader_ms} | {cert_cache_hits}/"
             "{cert_cache_misses} | {cert_work}/{cert_reuse} | {presented} | "
             "{consumed} | "
             "{repairs} | {destructive} | {spikes} |".format(
@@ -417,12 +412,6 @@ def render_markdown(rows: list[dict[str, Any]]) -> str:
                     f"{_fmt(compiler.get('native_batch_count'))}"
                 ),
                 loader_ms=_fmt(compiler.get("resource_loading_wall_ms")),
-                observation_cache_hits=_fmt(
-                    compiler.get("exact_observation_cache_hit_count")
-                ),
-                observation_cache_misses=_fmt(
-                    compiler.get("exact_observation_cache_miss_count")
-                ),
                 cert_cache_hits=_fmt(
                     compiler.get("material_certification_cache_hit_count")
                 ),
@@ -587,6 +576,7 @@ def _collect_proof_state_compiler_economics(
                 if isinstance(record.get("certifications"), dict)
                 else {}
             )
+            # Historical runs may contain the retired whole-result cache.
             exact_observation_cache = (
                 record.get("exact_observation_cache")
                 if isinstance(record.get("exact_observation_cache"), dict)
@@ -779,8 +769,10 @@ def _collect_proof_state_compiler_economics(
         "candidate_action_count": candidate_actions,
         "certification_attempt_count": certification_attempts,
         "certification_accepted_count": certification_accepts,
-        "exact_observation_cache_hit_count": exact_observation_cache_hits,
-        "exact_observation_cache_miss_count": exact_observation_cache_misses,
+        **({
+            "exact_observation_cache_hit_count": exact_observation_cache_hits,
+            "exact_observation_cache_miss_count": exact_observation_cache_misses,
+        } if exact_observation_cache_hits or exact_observation_cache_misses else {}),
         "material_certification_cache_hit_count": (
             material_certification_cache_hits
         ),

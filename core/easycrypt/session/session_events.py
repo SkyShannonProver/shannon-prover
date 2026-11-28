@@ -8,12 +8,15 @@ instead of grepping display markers.
 from __future__ import annotations
 
 import json
+import os
+import time
 import traceback
 import uuid
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Union
+from typing import Any, Callable, Iterator, Union
 
 from core.jsonio import append_jsonl
 
@@ -680,6 +683,107 @@ def append_error_event(
         "traceback": traceback.format_exc(limit=6),
     })
     return append_event(session_dir, event_type, data, source=source)
+
+
+@contextmanager
+def session_action_lock(
+    session_dir: Path,
+    *,
+    timeout: float | None = None,
+) -> Iterator[None]:
+    """Serialize processes sharing one append-only session event stream.
+
+    With ``timeout`` the lock is given up after that many seconds and
+    ``TimeoutError`` is raised; without it the wait is unbounded.
+    """
+
+    import fcntl
+
+    resolved = session_dir.expanduser().resolve()
+    lock_path = resolved.with_name(f"{resolved.name}.cli.lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor = os.open(str(lock_path), os.O_WRONLY | os.O_CREAT, 0o600)
+    try:
+        if timeout is None:
+            fcntl.flock(descriptor, fcntl.LOCK_EX)
+        else:
+            deadline = time.monotonic() + timeout
+            while True:
+                try:
+                    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError(
+                            f"session action lock {lock_path} still held"
+                        ) from None
+                    time.sleep(0.05)
+        try:
+            yield
+        finally:
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+    finally:
+        os.close(descriptor)
+
+
+def close_interrupted_tool_call(
+    session_dir: Path,
+    *,
+    since_offset: int,
+    status: str,
+    exit_code: int,
+    source: str,
+    lock_timeout: float = 5.0,
+) -> bool:
+    """Write the ``tool.result`` a stopped backend process did not write.
+
+    ``session_cli`` writes ``tool.called`` before an action and
+    ``tool.result`` after it. A process stopped in between, as a timed-out
+    call is, leaves the call open; the stream check then reports every later
+    call as nested and the session is invalid from then on, however the proof
+    went. The caller, which has already stopped that process, passes the
+    stream size taken before starting it. When the last tool event written
+    since then is an open ``tool.called``, the matching ``tool.result`` with
+    ``status`` and ``exit_code`` is appended. Returns whether it was.
+    """
+
+    path = events_path(session_dir)
+    try:
+        with session_action_lock(session_dir, timeout=lock_timeout):
+            try:
+                with path.open("rb") as stream:
+                    stream.seek(since_offset)
+                    tail = stream.read()
+            except FileNotFoundError:
+                return False
+            pending: dict[str, Any] | None = None
+            for raw in tail.split(b"\n"):
+                try:
+                    event = json.loads(raw)
+                except ValueError:
+                    continue
+                if not isinstance(event, dict):
+                    continue
+                if event.get("type") == "tool.called":
+                    payload = event.get("payload")
+                    pending = dict(payload) if isinstance(payload, dict) else {}
+                elif event.get("type") == "tool.result":
+                    pending = None
+            if pending is None:
+                return False
+            if tail and not tail.endswith(b"\n"):
+                # The process stopped inside a line; end that line so the
+                # result is read as a line of its own.
+                with path.open("ab") as stream:
+                    stream.write(b"\n")
+            return append_event(
+                session_dir,
+                "tool.result",
+                {**pending, "exit_code": exit_code, "status": status},
+                source=source,
+            )
+    except (OSError, TimeoutError):
+        return False
 
 
 def read_event_file(path: Path) -> list[dict[str, Any]]:

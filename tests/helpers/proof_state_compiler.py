@@ -5,8 +5,10 @@ from __future__ import annotations
 import dataclasses
 from typing import Any
 
+from core.easycrypt.proof_state_compiler import AuthoritativeSnapshotInput
 from core.easycrypt.proof_state_compiler.contracts import (
     CompilationEnvironment,
+    CompilerTurnEvidence,
     NativeApplicationHeadDescriptor,
     NativeApplicationSlotDescriptor,
     NativeFormulaDescriptor,
@@ -28,6 +30,8 @@ from core.easycrypt.proof_state_compiler.contracts import (
     NativeSemanticRequest,
     ProvenanceRef,
     StateRef,
+    TargetRef,
+    TransitionRef,
     freeze_json_object,
 )
 from core.easycrypt.proof_state_compiler.syntax.attempted_operation import (
@@ -35,6 +39,81 @@ from core.easycrypt.proof_state_compiler.syntax.attempted_operation import (
 )
 from core.easycrypt.ec_runtime_identity import EasyCryptRuntimeIdentity
 from core.easycrypt.native_semantics import NativeCompanionIdentity
+
+
+def compiler_state_ref(*, prefix: str = "p" * 64) -> StateRef:
+    return StateRef(
+        session_id="mechanical-batch-fixture",
+        state_version=7,
+        goal_identity="mechanical-goal",
+        goal_identity_required=True,
+        committed_prefix_identity=prefix,
+    )
+
+
+def compiler_snapshot(
+    lines: list[str],
+    *,
+    prefix: str = "p" * 64,
+    native_override=None,
+):
+    state_ref = compiler_state_ref(prefix=prefix)
+    return AuthoritativeSnapshotInput(
+        state_ref=state_ref,
+        provenance=ProvenanceRef(
+            producer="mechanical.fixture",
+            authority="prover.workspace_view.produced",
+            source_sha256="a" * 64,
+            artifact_ref="fixtures/mechanical-view.json",
+            source_event_id="view-event-7",
+            source_event_sequence=7,
+            authoritative=True,
+        ),
+        target=TargetRef(source_file="eval/mechanical.ec", lemma="fixture"),
+        transition=TransitionRef(
+            kind="inspected",
+            previous_state_ref=state_ref,
+            result_artifact_ref="fixtures/mechanical-view.json",
+        ),
+        goal_lines=lines,
+        goal_count=1,
+        goal_count_known=True,
+        closed=False,
+        native_state=native_override or native_state(
+            state_ref,
+            formula=typed_node("true", "true"),
+        ),
+    )
+
+
+def compiler_turn_evidence(
+    snapshot,
+    *,
+    tactic: str,
+    outcome: str,
+    error: str = "",
+    prefix: str | None = None,
+) -> CompilerTurnEvidence:
+    post_state_ref = snapshot.state_ref
+    if prefix is not None:
+        post_state_ref = dataclasses.replace(
+            post_state_ref,
+            committed_prefix_identity=prefix,
+        )
+    return CompilerTurnEvidence(
+        source_event_id="tactic-event-7",
+        source_event_sequence=6,
+        authority_kind="event_bound_tactic_execution_result",
+        artifact_ref="tactic_execution_results/result-7.json",
+        artifact_hash="b" * 64,
+        hash_algorithm="sha256",
+        post_state_ref=post_state_ref,
+        intent="commit_tactic",
+        payload=freeze_json_object({"tactic": tactic}),
+        outcome_kind=outcome,
+        proof_state_effect="changed" if outcome == "accepted" else "unchanged",
+        structured_error=error,
+    )
 
 
 def empty_compilation_environment() -> CompilationEnvironment:

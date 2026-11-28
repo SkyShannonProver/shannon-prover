@@ -8,13 +8,10 @@ from pathlib import Path
 import pytest
 
 from core.easycrypt.proof_state_compiler import (
-    AuthoritativeSnapshotInput,
     CompilationEnvironment,
     LoadedDeclaration,
     LoadedSourceUnit,
     ProofStateCompiler,
-    ProvenanceRef,
-    StateRef,
 )
 from core.easycrypt.proof_state_compiler.backend import (
     action_surface_payload,
@@ -25,13 +22,10 @@ from core.easycrypt.proof_state_compiler.contracts import (
     APPLICATION_INAPPLICABLE,
     APPLICATION_INDETERMINATE,
     CertificationResult,
-    CompilerTurnEvidence,
     NativeAttemptDiagnosticQuery,
     NativeNamespaceSpellingSetQuery,
     NativeSemanticPlanningReport,
     NativeSemanticPlanningStage,
-    TargetRef,
-    TransitionRef,
     compiler_invocation_context,
     freeze_json_object,
     frozen_json_sha256,
@@ -47,6 +41,9 @@ from core.easycrypt.proof_state_compiler.features.operation_binding_repair.proba
 )
 from tests.helpers.compiler_feature_assembly import feature_assembly
 from tests.helpers.proof_state_compiler import (
+    compiler_state_ref as _state_ref,
+    compiler_snapshot as _snapshot,
+    compiler_turn_evidence as _turn,
     attempted_operation_native_observation,
     b2_losslessness_native_observation,
     bare_native_observation,
@@ -71,81 +68,6 @@ ROOT = Path(__file__).resolve().parents[3]
 STEP2_1_CASE = json.loads((
     ROOT / "tests/public/fixtures/proof_state_compiler/step2_1_theorem.json"
 ).read_text())
-
-
-def _state_ref(*, prefix: str = "p" * 64) -> StateRef:
-    return StateRef(
-        session_id="mechanical-batch-fixture",
-        state_version=7,
-        goal_identity="mechanical-goal",
-        goal_identity_required=True,
-        committed_prefix_identity=prefix,
-    )
-
-
-def _snapshot(
-    lines: list[str],
-    *,
-    prefix: str = "p" * 64,
-    native_override=None,
-):
-    state_ref = _state_ref(prefix=prefix)
-    return AuthoritativeSnapshotInput(
-        state_ref=state_ref,
-        provenance=ProvenanceRef(
-            producer="mechanical.fixture",
-            authority="prover.workspace_view.produced",
-            source_sha256="a" * 64,
-            artifact_ref="fixtures/mechanical-view.json",
-            source_event_id="view-event-7",
-            source_event_sequence=7,
-            authoritative=True,
-        ),
-        target=TargetRef(source_file="eval/mechanical.ec", lemma="fixture"),
-        transition=TransitionRef(
-            kind="inspected",
-            previous_state_ref=state_ref,
-            result_artifact_ref="fixtures/mechanical-view.json",
-        ),
-        goal_lines=lines,
-        goal_count=1,
-        goal_count_known=True,
-        closed=False,
-        native_state=native_override or native_state(
-            state_ref,
-            formula=typed_node("true", "true"),
-        ),
-    )
-
-
-def _turn(
-    snapshot,
-    *,
-    tactic: str,
-    outcome: str,
-    error: str = "",
-    prefix: str | None = None,
-) -> CompilerTurnEvidence:
-    post_state_ref = snapshot.state_ref
-    if prefix is not None:
-        post_state_ref = replace(
-            post_state_ref,
-            committed_prefix_identity=prefix,
-        )
-    return CompilerTurnEvidence(
-        source_event_id="tactic-event-7",
-        source_event_sequence=6,
-        authority_kind="event_bound_tactic_execution_result",
-        artifact_ref="tactic_execution_results/result-7.json",
-        artifact_hash="b" * 64,
-        hash_algorithm="sha256",
-        post_state_ref=post_state_ref,
-        intent="commit_tactic",
-        payload=freeze_json_object({"tactic": tactic}),
-        outcome_kind=outcome,
-        proof_state_effect="changed" if outcome == "accepted" else "unchanged",
-        structured_error=error,
-    )
 
 
 def _environment_from_text(text: str) -> CompilationEnvironment:

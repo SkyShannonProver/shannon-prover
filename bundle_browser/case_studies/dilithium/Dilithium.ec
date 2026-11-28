@@ -1410,7 +1410,7 @@ proof.
   rewrite /state_potential /programmed_inv hskarg FMap.fsize_empty /= qS_ge0.
   apply Xreal.xle_cxr_l.
   move: harg => /= [hpk hsk']; rewrite hsk' /= /external_budget; smt(qS_ge0 qH_ge0).
-  by [].
+  by []. by apply trial_cost_ge0; [exact ge0_pmax | exact qS_ge0 | trivial].
 qed.
 
 local module MonitoredGame (B : SD.FSaG.DSS.Adv_EFCMA_RO) (Policy : ROMCollisionPolicy) = {
@@ -2283,7 +2283,7 @@ proof.
   - by rnd.
   - by rnd; auto => />; rewrite pred1E.
   - call (_ : (glob G)=(glob G){m} /\ arg=ks0 ==> res) => //.
-    rewrite /pr; bypr => /> &0 eqGlob.
+    rewrite /pr; bypr => /> &0; rewrite Pr[mu_ge0] /= => eqGlob _.
     by byequiv (_ : ={glob G,arg} ==> ={res,glob G}) => //; proc true.
   by hoare; call (_ : true); auto => /#.
 qed.
@@ -3094,7 +3094,7 @@ proof.
   split; first by rewrite /b2r; smt().
   move=> _; exact (hidden_collision_indicator ws result).
   by [].
-  move=> &hr; apply Xreal.xle_cxr_r; move=> hdom; exact (hdom res{hr}).
+  move=> &hr; apply Xreal.xle_cxr_r; move=> hdom; exact (hdom res{hr}). by apply mulr_ge0; [smt() | exact log_hit_cost_ge0].
 qed.
 
 module SequentialRawTranscript = {
@@ -4082,7 +4082,7 @@ qed.
 lemma check_batch_bound sk0 : SD.check sk0 =>
   phoare [CheckBatch.run : sk=sk0 /\ size ws<=external_budget ==> res] <= (hidden_budget sk0).
 proof.
-  move=> hsk; bypr=> &m [hkey hsize].
+  move=> hsk; bypr=> &m; split; [apply (ler_trans Pr[FailedBatch.run(sk0,qS) @ &m : hidden_collision [] res]); [by rewrite Pr[mu_ge0] | by apply (failed_batch_budget sk0 [] &m hsk); smt(qS_ge0 qH_ge0)] | move=> [hkey hsize]].
   rewrite hkey (check_batch_probability sk0 ws{m} &m).
   exact (failed_batch_budget sk0 ws{m} &m hsk hsize).
 qed.

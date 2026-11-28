@@ -196,16 +196,18 @@ acceptance is the offline verification in `workflow/agents/prover_writeback.py`.
 Do not restore `-agent-view`, `-goal-info`, `-where`, `-members`, search or
 tactic-form menus, `-next/-prev/-chain`, or old inspect wrappers.
 
-EasyCrypt is repository-locked to `r2026.06`. Install it as described in
-[README.md#install](README.md#install) (`tools/bootstrap_easycrypt.py`,
-including the solver and Alt-Ergo steps). Python runtime entry points select
-this managed environment through `core/easycrypt/ec_env.py`, bind its solver
-configuration, and never fall back to an ambient opam switch. Use
-`eval "$(uv run python tools/bootstrap_easycrypt.py --print-env)"` only for a
-developer command that invokes `easycrypt` directly; that command must also pass
-`-why3 "$SHANNON_WHY3_CONFIG"`. When the OS sandbox blocks `why3server` or its
-`nice()` call, rerun the bounded command with the required permission rather
-than adding a parser, stdout, ambient-opam or stale-file fallback.
+EasyCrypt is repository-locked to `r2026.10`. Follow
+[Install](README.md#install), including the native/SMT check after setup or
+environment changes. `--verify-only` validates the recorded toolchain; it does
+not establish native linking or SMT execution. Python runtime entry points
+select the managed environment through `core/easycrypt/ec_env.py`, bind its
+solver configuration, and never fall back to an ambient opam switch.
+Direct `easycrypt` commands must use the managed environment and explicitly
+pass its Why3 configuration; use the commands in
+[environment maintenance](CONTRIBUTING.md#environment-maintenance).
+When the OS sandbox blocks `why3server` or its `nice()` call, rerun the bounded
+command with the required permission rather than adding a parser, stdout,
+ambient-opam or stale-file fallback.
 
 The `uv` launcher must live outside the project `.venv` it manages. Never use
 `.venv/bin/uv` to recreate that same `.venv`: synchronization can remove the

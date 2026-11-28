@@ -6,6 +6,7 @@ import inspect
 import sys
 from dataclasses import fields
 from pathlib import Path
+import pytest
 
 _ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT) not in sys.path:
@@ -94,6 +95,10 @@ def test_retired_workflow_planner_contract_is_absent_from_signatures():
 
 def test_root_prompt_is_target_pointer_without_strategy_seed(monkeypatch, tmp_path):
     _stub_prover_runtime(monkeypatch, tmp_path)
+    sibling = tmp_path / ".ec_session_prover_tree_9_9"
+    sibling.mkdir()
+    history = sibling / "history.ec"
+    history.write_bytes(b"proc.\nwp.\n")
 
     result = prover.run(
         file_path="eval/examples/Test.ec",
@@ -109,6 +114,7 @@ def test_root_prompt_is_target_pointer_without_strategy_seed(monkeypatch, tmp_pa
     assert result.status == PROVER_RUN_INCOMPLETE
     assert not result.is_verified
     assert result.turns == 7
+    assert history.read_bytes() == b"proc.\nwp.\n"
     prompt = (tmp_path / "prover_prompt.md").read_text(encoding="utf-8")
     assert "Strategy" + " Seed" not in prompt
     assert "**Opener**" not in prompt
@@ -125,8 +131,8 @@ def test_eval_prompt_matches_manager_only_tool_policy(monkeypatch, tmp_path):
         "target",
     )
 
-    assert "not an agent-facing filesystem resource" in prompt
-    assert "Do not call shell, filesystem, MCP resource" in prompt
+    assert "only when the runtime contract advertises" in prompt
+    assert "no filesystem access" in prompt
     assert "Read the target file on demand" not in prompt
 
 
@@ -144,6 +150,21 @@ def test_eval_prompt_exposes_only_manager_owned_source_read(monkeypatch):
     assert "provider-native filesystem, shell" in prompt
     assert "Proof-state interaction remains exclusively" in prompt
     assert "not an agent-facing filesystem resource" not in prompt
+
+
+@pytest.mark.parametrize("builder", [
+    prover_prompt._build_prover_prompt, prover_prompt._build_child_prover_prompt,
+])
+@pytest.mark.parametrize("eval_mode", [False, True])
+def test_source_prompt_does_not_infer_capabilities_from_environment(
+    monkeypatch, builder, eval_mode,
+):
+    monkeypatch.setenv("EVAL_TARGET_LEMMA", "target" if eval_mode else "")
+    monkeypatch.delenv(SOURCE_RESOURCE_MANIFEST_ENV, raising=False)
+    without_manifest = builder("Target.ec", "target")
+    monkeypatch.setenv(SOURCE_RESOURCE_MANIFEST_ENV, "unvalidated.json")
+    assert builder("Target.ec", "target") == without_manifest
+    assert "only when the runtime contract advertises" in without_manifest
 
 
 def test_nonzero_worker_exit_is_canonical_infrastructure_failure(

@@ -233,6 +233,65 @@ def test_manager_source_search_rejects_regex_escape_and_drift(
     assert "drifted" in drifted.text
 
 
+@pytest.mark.parametrize(("change", "timing"), [
+    ("target", "before"),
+    ("sibling", "before"),
+    ("missing", "before"),
+    ("shadow", "before"),
+    ("symlink", "before"),
+    ("root_symlink", "before"),
+    ("sibling", "during"),
+])
+def test_declaration_resolution_rejects_prepared_source_drift(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str, timing: str,
+) -> None:
+    project, prepared, resource, events = _resource(tmp_path)
+    calls = []
+
+    def mutate():
+        path = prepared.isolated_root / "Sibling.eca"
+        if change == "missing":
+            path.unlink()
+        elif change == "symlink":
+            path.unlink()
+            path.symlink_to(project / "easycrypt-src/theories/Distr.ec")
+        elif change == "root_symlink":
+            moved = prepared.isolated_root.with_name("moved-source")
+            prepared.isolated_root.rename(moved)
+            prepared.isolated_root.symlink_to(moved, target_is_directory=True)
+        else:
+            if change == "target":
+                path = prepared.isolated_file
+            elif change == "shadow":
+                path = prepared.isolated_root / "Sibling.ec"
+            original = path.read_text() if path.exists() else ""
+            path.write_text(original + "\nop drifted : bool = false.\n")
+
+    def resolve(*args, **kwargs):
+        calls.append(args)
+        if timing == "during":
+            mutate()
+        return {"helper": {
+            "status": "resolved", "resolved": "helper",
+            "body": "lemma helper : true.",
+        }}
+
+    monkeypatch.setattr(
+        "core.easycrypt.compiler_namespace_adapter.load_exact_declarations",
+        resolve,
+    )
+    if timing == "before":
+        mutate()
+
+    response = resource.resolve_declaration({"symbol": "helper"})
+
+    assert response.is_error
+    assert "SOURCE RESOURCE ERROR" in response.text
+    assert "lemma helper" not in response.text
+    assert len(calls) == (1 if timing == "during" else 0)
+    assert events[-1]["status"] == "rejected"
+
+
 def test_manager_exact_declaration_resolution_is_native_and_non_mutating(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
