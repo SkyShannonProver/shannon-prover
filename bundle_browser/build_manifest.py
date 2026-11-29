@@ -29,6 +29,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -118,6 +119,168 @@ def view_roots(bundle_abs: str) -> list[str]:
     return roots
 
 
+# --- committed proof replay --------------------------------------------------
+# A bundle's run_meta.json `committed_proofs` was written from the raw list of
+# `ok: true` commits. That list is not the proof EasyCrypt accepted: `ok` is
+# true for rejected and no-progress commits, undone or rewound tactics stay in
+# it, a fresh restart does not clear it, and a respawned tree's bootstrap
+# replay prefix is missing. The captured per-turn records under views/ hold
+# what EasyCrypt did, so the manifest replays them instead and leaves the
+# immutable bundle files untouched.
+
+ACCEPTED_COMMIT = "EasyCrypt accepted the committed tactic."
+UNDO_DONE = "The manager completed this proof-level request."
+REWIND_DONE = "The manager rewound this branch to the selected checkpoint."
+RESTART_DONE = "EasyCrypt restarted this node from the target lemma"
+_PROMPT = re.compile(r"^\[\d+\|\w+\]>\s*$")
+
+
+def _load_json(path: str):
+    try:
+        if os.path.getsize(path) == 0:
+            return None
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _goal_text(view) -> str:
+    lines = ((view or {}).get("current_goal") or {}).get("lines") or []
+    return "\n".join(line for line in lines if not _PROMPT.match(line.strip()))
+
+
+def tree_view_dir(bundle_abs: str, tree: str) -> tuple[str, str] | None:
+    """(views root, tree dir) holding ``tree``: the flat layout, else the last
+    candidate root (an aggregated bundle's final chunk) that has it."""
+    vdir = os.path.join(bundle_abs, "views")
+    for root in [vdir] + [os.path.join(vdir, r) for r in reversed(view_roots(bundle_abs))]:
+        tdir = os.path.join(root, tree)
+        if os.path.isdir(tdir):
+            return root, tdir
+    return None
+
+
+def _bootstrap_prefix(views_root: str, tree: str) -> list[str]:
+    path = os.path.join(views_root, "_bootstrap",
+                        f"manager_bootstrap_{tree.replace('Tree_', '', 1)}.json")
+    data = _load_json(path) or {}
+    prefix = []
+    for action in data.get("manager_actions") or []:
+        obs = action.get("agent_observation") or {}
+        if str(obs.get("manager_action") or "").startswith("replay_prefix") \
+                and action.get("exit_code") == 0 and obs.get("tactic"):
+            prefix.append(str(obs["tactic"]).strip())
+    return prefix
+
+
+def _turn_events(tree_dir: str):
+    """(intent, payload, outcome texts, goal after the turn) per recorded turn.
+
+    The manager result is the primary record. A result without a handled
+    intent (a bootstrap or a message the manager could not parse) is no
+    action, even though its view still shows the previous ``last_result``.
+    Only when the result file is missing or empty does the turn view's
+    ``last_result`` stand in for it, and a ``last_result`` repeated with an
+    unchanged goal is that stale copy, not a second action. Turn N's view
+    shows the state after action N."""
+    turns = set()
+    for sub in ("", "manager_results"):
+        d = os.path.join(tree_dir, sub)
+        if os.path.isdir(d):
+            turns.update(n for n in os.listdir(d) if re.fullmatch(r"turn_\d+\.json", n))
+    previous = (None, None)
+    for name in sorted(turns, key=lambda n: int(n[5:-5])):
+        result = _load_json(os.path.join(tree_dir, "manager_results", name))
+        view = _load_json(os.path.join(tree_dir, name)) or {}
+        goal = _goal_text(view) if view else None
+        last = view.get("last_result") or {}
+        if result:
+            intent = result.get("handled_intent") or {}
+            outcomes = [str(a.get("outcome") or "") for a in result.get("manager_actions") or []]
+        elif last and (last, goal) != previous:
+            intent, outcomes = last, [str(last.get("result") or "")]
+        else:
+            intent, outcomes = {}, []
+        previous = (last, goal)
+        yield intent.get("intent"), intent.get("payload") or {}, outcomes, goal
+
+
+def replay_committed_tactics(bundle_abs: str, tree: str) -> tuple[list[str], bool] | None:
+    """The tactics EasyCrypt accepted for ``tree``, and whether any step could
+    not be resolved exactly. None when the bundle has no turn records for it."""
+    found = tree_view_dir(bundle_abs, tree)
+    if found is None:
+        return None
+    views_root, tdir = found
+    prefix = _bootstrap_prefix(views_root, tree)
+    stack = list(prefix)
+    approximate = False
+    seen: list[tuple[str, int]] = []   # (goal after a turn, committed depth)
+    events = 0
+    for intent, payload, outcomes, goal in _turn_events(tdir):
+        events += 1
+        if intent == "commit_tactic":
+            tactic = str(payload.get("tactic") or "").strip()
+            if tactic and any(o.startswith(ACCEPTED_COMMIT) for o in outcomes):
+                stack.append(tactic)
+        elif intent == "undo_last_step":
+            if any(o.startswith(UNDO_DONE) for o in outcomes) and stack:
+                stack.pop()
+            elif not any(outcomes):
+                approximate = True
+        elif intent == "undo_to_checkpoint":
+            # A rewind runs only when its outcome says so; an older record
+            # without an outcome ran when the goal changed (else it only
+            # showed the checkpoint menu). The branch returns to the latest
+            # earlier depth showing the same goal, else to just before commit
+            # N of checkpoint `cp_N` (both agree wherever both resolve).
+            done = any(o.startswith(REWIND_DONE) for o in outcomes)
+            if not any(outcomes) and seen and goal and goal != seen[-1][0]:
+                done = True
+            if done:
+                depth = next((d for g, d in reversed(seen)
+                              if goal and g == goal and d <= len(stack)), None)
+                match = re.match(r"cp_(\d+)_", str(payload.get("checkpoint_id") or ""))
+                if depth is None and match:
+                    depth = int(match.group(1)) - 1
+                if depth is not None and 0 <= depth <= len(stack):
+                    del stack[depth:]
+                else:
+                    approximate = True
+        elif intent in ("fresh_restart", "request_restart"):
+            if any(RESTART_DONE in o for o in outcomes):
+                stack = list(prefix)
+        if goal:
+            seen.append((goal, len(stack)))
+    if events == 0:
+        return None
+    return stack, approximate
+
+
+def committed_trees(meta: dict, bundle_abs: str) -> list[dict]:
+    """Per-tree committed proofs for the browser, replayed from the turn records.
+
+    Proved/open flags stay as the run recorded them; only the tactic text is
+    derived. A tree without exact turn records keeps run_meta's tactics."""
+    cps = meta.get("committed_proofs") or []
+    if not cps and meta.get("committed_proof_tree"):
+        cps = [{"tree": meta["committed_proof_tree"], "tactics": [],
+                "proved": meta.get("outcome") == "proved"}]
+    trees = []
+    for c in cps:
+        tree = str(c.get("tree") or "")
+        replayed = replay_committed_tactics(bundle_abs, tree) if tree else None
+        if replayed is not None and not replayed[1]:
+            tactics, source = replayed[0], "replay"
+        else:
+            tactics, source = c.get("tactics") or [], "run_meta"
+        trees.append({"tree": c.get("tree"), "proved": bool(c.get("proved")),
+                      "tactics": tactics, "tactics_source": source})
+    return trees
+# ----------------------------------------------------------------------------
+
+
 def record(meta: dict, bundle_dir: str, bundle_abs: str,
            curated: frozenset[str] | None = None) -> dict:
     cps = meta.get("committed_proofs") or []
@@ -144,14 +307,7 @@ def record(meta: dict, bundle_dir: str, bundle_abs: str,
         "tier": tier,
         "proved": out == "proved",
         "view_roots": view_roots(bundle_abs),
-        "per_tree": [
-            {
-                "tree": c.get("tree"),
-                "proved": bool(c.get("proved")),
-                "tactics": c.get("tactics") or [],
-            }
-            for c in cps
-        ],
+        "per_tree": committed_trees(meta, bundle_abs),
     }
 
 
