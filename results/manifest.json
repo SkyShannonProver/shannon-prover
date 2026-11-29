@@ -40,7 +40,8 @@
             "case: Hinv => [Hi [Hr [Hjb [Hss Hsx]]]]; rewrite Hi /predT /=.",
             "case: (j{hr} = i0) => Hji.",
             "rewrite Hji; case: v => Hv."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -73,7 +74,8 @@
             "rewrite xorwC !big_cat big_consT; move: (big predT<:int> a u1) (big predT<:int> a u2) => A B; rewrite (xorwC (a i0) B) !xorwA.",
             "have hz : A +^ B +^ A +^ B = zerow by rewrite -xorwA xorwK. by rewrite hz xorwC xorw0.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -98,7 +100,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -108,7 +111,8 @@
             "inline *.",
             "auto => />.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -133,12 +137,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -163,12 +169,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -193,12 +201,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -223,12 +233,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -253,12 +265,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -283,12 +297,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -313,12 +329,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -343,12 +361,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -373,12 +393,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -403,12 +425,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -433,12 +457,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -463,12 +489,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -493,12 +521,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -523,12 +553,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -558,7 +590,8 @@
             "rewrite (CleanupAdversary (<:PRP) &m) (CleanupAdversary (<:PRPi) &m).",
             "exact (local_conclusion &m).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -567,7 +600,8 @@
             "rewrite (MEE_unfold &m).",
             "rewrite (CleanupAdversary PRP &m) (CleanupAdversary PRPi &m).",
             "exact/(local_conclusion &m)."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -598,12 +632,14 @@
             "by byequiv=> //=; sim.",
             "by byequiv=> //=; sim.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -628,7 +664,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -653,7 +690,8 @@
             "inline *; wp; rnd; auto => />; smt(leak_pad).",
             "by auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -680,7 +718,8 @@
           "proved": false,
           "tactics": [
             "by rewrite !size_pad size_mkseq #smt:(size_ge0 @IntDiv)."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -688,7 +727,8 @@
           "tactics": [
             "by rewrite !size_pad size_mkseq #smt:(size_ge0 @IntDiv).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -722,7 +762,8 @@
             "have ->: 48 + (size m - size m %% 16) - (16 - size m %% 16) - 32 = size m by ring.",
             "have ->: 48 + (size m - size m %% 16) - (16 - size m %% 16) = size m + 32 by ring.",
             "rewrite take_size_cat."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -736,7 +777,8 @@
             "rewrite -!catA (take_size_cat (size m)) // (drop_size_cat (size m)) // (take_size_cat 32) 1:size_t2os // t2osK.",
             "by rewrite /pad_length /= #smt:(@IntDiv).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -764,14 +806,14 @@
           "tactics": [
             "by rewrite /pad /= size_os2bs size_padded #smt:(@IntDiv).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": [
-            "by rewrite /pad /= size_os2bs size_padded #smt:(@IntDiv)."
-          ]
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -796,7 +838,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -804,7 +847,8 @@
           "tactics": [
             "by rewrite size_padded #smt:(@IntDiv).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -829,9 +873,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": [
-            "by rewrite !size_cat size_t2os size_padding /#."
-          ]
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -839,7 +882,8 @@
           "tactics": [
             "by rewrite !size_cat size_t2os size_padding /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -867,12 +911,14 @@
           "tactics": [
             "by rewrite /padding /pad_length mkseq_nseq last_nseq; smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -897,7 +943,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -905,7 +952,8 @@
           "tactics": [
             "by rewrite /padding size_mkseq /pad_length /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -930,9 +978,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": [
-            "by elim: p iv => //= pi p ih iv; rewrite ih."
-          ]
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -940,7 +987,8 @@
           "tactics": [
             "by elim: p iv => [|pi p ih] iv //=; rewrite ih.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -965,7 +1013,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -974,7 +1023,8 @@
             "elim: c st => [|ci c ih] st //=.",
             "smt(size_ge0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1003,7 +1053,8 @@
             "elim: p st => [|pi p ih] st //=.",
             "smt(size_ge0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1011,7 +1062,8 @@
           "tactics": [
             "elim: p st => //= pi p ih st.",
             "have -> /=: 1 + size p <> 0 by smt(size_ge0)."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1042,7 +1094,8 @@
             "by rewrite cats0.",
             "by rewrite -cat_rcons ih.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1051,7 +1104,8 @@
             "rewrite /cbc_dec_fold /= -(cat0s (cbc_dec Pi k iv c)).",
             "elim: c iv []=> //= [iv|ci c ih iv acc].",
             "by rewrite cats0."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1082,12 +1136,14 @@
             "by rewrite cats0.",
             "by rewrite -cat_rcons ih.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1118,12 +1174,14 @@
             "rewrite /mkseq /= (iotaS _ 0) //= drop0.",
             "by rewrite -sz_os take_size oftagK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1152,12 +1210,14 @@
             "rewrite /t2os /os2t /chunk size_tag divzz /b2i /=.",
             "by rewrite /mkseq /= (iotaS _ 0) //= drop0 -(size_tag t) take_size mktagK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1185,14 +1245,16 @@
           "tactics": [
             "by rewrite /t2os size_tag.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "by rewrite /t2os size_tag."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1221,7 +1283,8 @@
             "move=> dvd16.",
             "rewrite /bs2os /os2bs -map_comp.",
             "have ->: map (ofblock \\o mkblock) (chunk 16 os) = chunk 16 os."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1232,7 +1295,8 @@
             "have ->: map (ofblock \\o mkblock) (chunk 16 os) = map idfun (chunk 16 os) by apply/eq_in_map => x xin @/(\\o) @/idfun /=; rewrite ofblockK // (@in_chunk_size 16 os).",
             "by rewrite map_id chunkK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1260,12 +1324,14 @@
           "tactics": [
             "by rewrite /os2bs size_map size_chunk.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1294,7 +1360,8 @@
             "rewrite /bs2os; elim: bs => [|b bs ih] //=.",
             "by rewrite flatten_cons size_cat size_block ih /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1302,7 +1369,8 @@
           "tactics": [
             "elim: bs => [|b bs ih].",
             "by rewrite /bs2os /= flatten_nil."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1327,9 +1395,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": [
-            "by move=> b1 b2 b3; apply/blockP=> i ge0_gti_n; rewrite !andbE // !xorbE // !andbE // andwDl."
-          ]
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1338,7 +1405,8 @@
             "rewrite /left_distributive.",
             "by move=> x y z; apply/blockP=> i ge0_gti_n; rewrite !(andbE, xorbE) // andwDl.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1363,7 +1431,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1371,7 +1440,8 @@
           "tactics": [
             "by move=> b; apply/blockP=> i ge0_gti_n; rewrite !andbE // andwK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1399,14 +1469,16 @@
           "tactics": [
             "by move=> b1 b2 b3; apply/blockP=> i ge0_gti_n; rewrite !andbE // andwA.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "move=> x y z."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1431,7 +1503,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1439,7 +1512,8 @@
           "tactics": [
             "by move=> b1 b2; apply/blockP=> i ge0_gti_n; rewrite !andbE // andwC.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1464,7 +1538,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1472,7 +1547,8 @@
           "tactics": [
             "by move=> b; apply/blockP=> i ge0_gti_n; rewrite !andbE 2:offunE // andw1.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1500,14 +1576,14 @@
           "tactics": [
             "by move=> lt_i; rewrite /andb offunE.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": [
-            "by move=> /offunE ->."
-          ]
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1535,14 +1611,16 @@
           "tactics": [
             "by apply/blockP=> i ge0_gti_n; rewrite !xorbE 2:offunE // xorwK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "by apply/blockP=> i ge0_gti_n; rewrite xorbE // offunE // xorwK."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1567,7 +1645,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1575,7 +1654,8 @@
           "tactics": [
             "by move=> b1 b2 b3; apply/blockP=> i ge0_gti_n; rewrite !xorbE // xorwA.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1603,12 +1683,14 @@
           "tactics": [
             "by move=> b1 b2; apply/blockP=> i ge0_gti_n; rewrite !xorbE // xorwC.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1636,14 +1718,16 @@
           "tactics": [
             "by move=> b; apply/blockP=> i ge0_gti_n; rewrite xorbE // offunE // xorw0.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "by move=> b; apply/blockP=> i ge0_gti_n; rewrite xorbE // offunE // xorw0."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1668,7 +1752,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1676,7 +1761,8 @@
           "tactics": [
             "by move=> /offunE ->.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1706,12 +1792,14 @@
             "have: oneb.[0] = zerob.[0] by rewrite heq.",
             "rewrite /oneb /zerob !offunE //; exact/Octet.onew_neq0.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1739,12 +1827,14 @@
           "tactics": [
             "by split; [exact/DBlock.dunifin_ll | exact/DBlock.dunifin_funi].",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1775,7 +1865,8 @@
             "rewrite ofoctetK 1:size_int2bs //.",
             "rewrite int2bsK //.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1783,7 +1874,8 @@
           "tactics": [
             "move=> [ge0_i lt_i].",
             "rewrite /o2int /int2o ofoctetK ?size_int2bs //."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1811,7 +1903,8 @@
           "tactics": [
             "by rewrite /int2o /o2int -(size_octet o) bs2intK mkoctetK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1819,7 +1912,8 @@
           "tactics": [
             "by rewrite /int2o /o2int -(size_octet o) bs2intK mkoctetK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1858,7 +1952,8 @@
             "have B2 := Bound_by_Birthday A A_run_ll &m.",
             "apply (ler_trans _ _ _ Red).",
             "rewrite -RField.addrA RealOrder.ler_add2l."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1880,7 +1975,8 @@
             "have ->: (q * ell) ^ 2 = q * ell * (q * ell) by rewrite expr2.",
             "smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1905,7 +2001,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1913,7 +2010,8 @@
           "tactics": [
             "byequiv (PushBound Sample (Wrap(A)))=> //.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1943,7 +2041,8 @@
             "proc.",
             "call (_: ={bad,qs}(DoubleQuery,Compute)).",
             "by conseq DQ_Sample_Compute_eq."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -1955,7 +2054,8 @@
             "by conseq DQ_Sample_Compute_eq.",
             "by inline *; auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -1985,7 +2085,8 @@
             "proc; inline *; sim.",
             "call (_: ={glob F}).",
             "proc; inline *; sim."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2000,7 +2101,8 @@
             "auto.",
             "inline {2} DoubleQuery(F).init; wp; call (_: true); auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2029,14 +2131,16 @@
             "rewrite (refactor_abstract PRP &m) (refactor_abstract PRFi &m).",
             "smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "rewrite (refactor_abstract PRP &m) (refactor_abstract PRFi &m)."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2068,12 +2172,14 @@
             "by proc; sim.",
             "by call (_: true); auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2100,7 +2206,8 @@
           "proved": false,
           "tactics": [
             "by rewrite (success_eq &m) (success_eq_random &m)."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2108,7 +2215,8 @@
           "tactics": [
             "by rewrite (success_eq &m) (success_eq_random &m).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2139,7 +2247,8 @@
             "call (_: true); 1:by conseq random_eq.",
             "by inline *; auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2149,7 +2258,8 @@
             "proc.",
             "call (_: true); 1:by conseq random_eq.",
             "by inline *; auto."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2181,7 +2291,8 @@
             "by auto=> /=; smt(size_ge0).",
             "wp; while (c0{1} = c{2} /\\ i{1} = i{2} + 1 /\\ p0{1} = p{2}); auto=> /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2194,7 +2305,8 @@
             "by auto=> /=; smt(size_ge0).",
             "wp; while (c0{1} = c{2} /\\ i{1} = i{2} + 1 /\\ p0{1} = p{2}).",
             "by auto=> /#."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2219,12 +2331,14 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2251,7 +2365,8 @@
           "proved": false,
           "tactics": [
             "byequiv=> //=."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2263,7 +2378,8 @@
             "by conseq enc_eq.",
             "by inline *; auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2292,7 +2408,8 @@
             "proc; inline *; wp.",
             "while (={i, s} /\\ key0{1} = PRP.k{2} /\\ p1{1} = p{2} /\\ c1{1} = c{2}); by auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2302,7 +2419,8 @@
             "while (={i, s} /\\ key0{1} = PRP.k{2} /\\ p1{1} = p{2} /\\ c1{1} = c{2}).",
             "auto.",
             "auto."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2336,7 +2454,8 @@
             "call P_init_eq.",
             "by auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2348,7 +2467,8 @@
             "call (_: I (glob P){1} (glob P'){2}).",
             "exact (CBC_Oracle_enc_eq P P' I P_f_eq).",
             "by call P_init_eq."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2378,7 +2498,8 @@
             "proc.",
             "while (={i, p, c, s} /\\ I (glob P){1} (glob P'){2}).",
             "wp; call Hf; auto."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2389,7 +2510,8 @@
             "by wp; call Hf; auto.",
             "by auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2427,7 +2549,8 @@
             "symmetry; call Sample_LoopSnoc_eq; auto=> /#.",
             "inline *; wp; rnd; auto=> />.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2440,7 +2563,8 @@
             "inline *; wp.",
             "while (i{1} = i0{2} /\\ n{2} = size p{1} + 1 /\\ c{1} = l{2}); by auto=> /#.",
             "transitivity {1} { c <@ Sample.sample(size p + 1); } (={p} ==> ={c}) (size p{1} = size p{2} ==> c{1} = r{2})."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2477,7 +2601,8 @@
             "wp; rnd; wp; call{2} Mtag_ll; auto.",
             "call{2} Mkg_ll; auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2490,7 +2615,8 @@
             "proc; inline *.",
             "wp; call (_: true).",
             "proc; inline *."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2523,7 +2649,8 @@
             "wp; call (_: true); wp; call (_: true); auto.",
             "wp; call (_: true); call (_: true); auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2532,7 +2659,8 @@
             "byequiv=> //.",
             "proc; inline *.",
             "wp; call (_: ={glob E, glob M} /\\ RCPA_Wrap.k{1} = (SKEa.RCPA.RCPA_Wrap.k{2}, RCPAa.mk{2}))."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2563,7 +2691,8 @@
             "wp; call (_: ={RCPA_Wrap.k, RCPA_QueryBounder.qC}).",
             "proc; sp; if=> //.",
             "inline *."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2576,7 +2705,8 @@
             "wp; inline *.",
             "wp; while (={i0, s} /\\ c1{1} = c4{2} /\\ p'{1} = p3{2} /\\ ek{1} = key0{2}); auto=> />.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2624,7 +2754,8 @@
             "move=> O enc_ll; islossless.",
             "apply (A_distinguish_ll (<: RCPA_WUF_RCPA.RCPAa(MAC, A, RCPAa(RCPA_WUF_RCPA.RCPAa(MAC, A), O).S).Sim) _).",
             "islossless."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2643,7 +2774,8 @@
             "by auto.",
             "have CC := Conclusion (<: RCPAa(RCPA_WUF_RCPA.RCPAa(MAC,A))) &m.",
             "have eL: Pr[CBCa.SKEa.RCPA.INDR_CPA(IV_Wrap(CBC(PseudoRP)), QueryBounder(RCPAa(RCPA_WUF_RCPA.RCPAa(MAC,A)))).main() @ &m : res] = Pr[CBCa.SKEa.RCPA.INDR_CPA(IV_Wrap(CBC(PRPr.PseudoRP)), QueryBounder(RCPAa(RCPA_WUF_RCPA.RCPAa(MAC,A)))).main() @ &m : res]."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1_r1",
@@ -2672,7 +2804,8 @@
             "by proc; inline *; wp; call O_enc_ll; auto.",
             "by inline *; auto; smt(d_mK_uffu).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2700,12 +2833,14 @@
           "tactics": [
             "by rewrite -addmA addK addm0.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2729,7 +2864,211 @@
         "c0",
         "c1"
       ],
-      "per_tree": []
+      "per_tree": [
+        {
+          "tree": "Tree_0_0_r1",
+          "proved": true,
+          "tactics": [
+            "transitivity UFCMA2(ROIN.RO).distinguish (={glob A} ==> ={UFCMA.bad2} /\\ res{1} = UF.forged{2}) (={glob A} ==> ={UFCMA.bad2, UF.forged} /\\ res{2} = (UF.forged{2} \\/ UFCMA.bad2{2})).",
+            "by move=> &1 &2 ->; exists (glob A){2}.",
+            "by smt().",
+            "proc.",
+            "seq 5 5 : (={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m}).",
+            "sim.",
+            "transitivity{2} { UF.forged <- false; if (size Mem.lc <= qdec) { ns <- undup (map (fun (p:ciphertext) => p.`1) Mem.lc); Iter(Orcl).iter(ns); } } (={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m} ==> ={UFCMA.bad2} /\\ forged{1} = UF.forged{2}) (={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m} ==> ={UFCMA.bad2, UF.forged}).",
+            "by move=> &1 &2 />; exists UFCMA.bad2{2} UFCMA.cbad2{2} UFCMA.log{2} RO.m{2} Mem.lc{2} ROout.m{2}.",
+            "by smt().",
+            "sp 1 1; if.",
+            "by move=> &1 &2 />.",
+            "inline{2} Iter(Orcl).iter.",
+            "inline{2} Orcl.f.",
+            "while (={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m, ns} /\\ forged{1} = UF.forged{2} /\\ 0 <= i{1} /\\ l{2} = drop i{1} ns{2}).",
+            "sp 1 1; if.",
+            "by move=> &1 &2 />; smt(drop_nth).",
+            "by inline *; auto => />; smt(drop_nth drop_drop size_drop size_eq0).",
+            "seq 3 3 : (={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m, ns} /\\ forged{1} = UF.forged{2} /\\ 0 <= i{1} /\\ l{2} = drop i{1} ns{2} /\\ i{1} < size ns{1}).",
+            "conseq (_ : ={n, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m, ns} /\\ forged{1} = UF.forged{2} /\\ 0 <= i{1} /\\ l{2} = drop i{1} ns{2} /\\ i{1} < size ns{1} ==> _).",
+            "by move=> &1 &2 />; smt(drop_nth).",
+            "by inline *; auto => />; smt().",
+            "by auto => />; smt(drop_drop size_drop size_eq0).",
+            "by auto => />; smt(drop0 size_eq0 size_ge0).",
+            "by auto => />.",
+            "sp 1 1; if.",
+            "by move=> &1 &2 />.",
+            "sp 1 3.",
+            "call (iter_perm Orcl _).",
+            "proc.",
+            "case ((t1 = t2){1}).",
+            "by sim />.",
+            "inline *.",
+            "case (((t1, C.ofintd 0) \\in ROout.m){1}).",
+            "case (((t2, C.ofintd 0) \\in ROout.m){1}).",
+            "rcondt{1} 2; first by auto => />.",
+            "rcondt{2} 2; first by auto => />.",
+            "rcondt{1} 8; first by auto => />.",
+            "rcondt{2} 8; first by auto => />.",
+            "swap{2} 9 -6.",
+            "case (((t1, C.ofintd 0) \\in RO.m){1}).",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondf{1} 4; first by auto => />.",
+            "rcondf{2} 5; first by auto => />.",
+            "rcondf{1} 9; first by auto => />.",
+            "rcondf{2} 9; first by auto => />.",
+            "by auto => />; smt().",
+            "rcondf{1} 4; first by auto => />.",
+            "rcondt{2} 5; first by auto => />.",
+            "rcondt{1} 9; first by auto => />.",
+            "rcondf{2} 10; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "move=> &2 ne h1 h2 h3 h4 r1L _ r3L _; rewrite !get_setE /=.",
+            "by smt().",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondt{1} 4; first by auto => />.",
+            "rcondf{2} 5; first by auto => />.",
+            "rcondf{1} 10; first by auto => />; smt(mem_set).",
+            "rcondt{2} 9; first by auto => />.",
+            "auto => />.",
+            "move=> &2 ne h1 h2 h3 h4 r1L _ r3L _; rewrite !get_setE /=; smt().",
+            "rcondt{1} 4; first by auto => />.",
+            "rcondt{2} 5; first by auto => />.",
+            "rcondt{1} 10; first by auto => />; smt(mem_set).",
+            "rcondt{2} 10; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "move=> &2 ne h1 h2 h3 h4 r1L _ r3L _; (have ->: RO.m{2}.[t1{2}, C.ofintd 0 <- r1L].[t2{2}, C.ofintd 0 <- r3L] = RO.m{2}.[t2{2}, C.ofintd 0 <- r3L].[t1{2}, C.ofintd 0 <- r1L] by rewrite set_setE /#); rewrite !get_setE /=; smt().",
+            "rcondt{1} 2; first by auto => />.",
+            "rcondf{2} 2; first by auto => />.",
+            "rcondf{1} 8; first by auto => />.",
+            "rcondt{2} 15; first by auto => />; smt(mem_set).",
+            "swap{2} 16 -13.",
+            "case (((t1, C.ofintd 0) \\in RO.m){1}).",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondf{1} 4; first by auto => />.",
+            "rcondf{2} 5; first by auto => />.",
+            "rcondf{1} 9; first by auto => />.",
+            "rcondf{2} 16; first by auto => />.",
+            "by auto => />; smt().",
+            "rcondf{1} 4; first by auto => />.",
+            "rcondt{1} 9; first by auto => />.",
+            "rcondt{2} 5; first by auto => />.",
+            "rcondf{2} 17; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r1L _ r4L _ t4L _; rewrite !get_setE /=; smt().",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondt{1} 4; first by auto => />.",
+            "rcondf{1} 10; first by auto => />; smt(mem_set).",
+            "rcondf{2} 5; first by auto => />.",
+            "rcondt{2} 16; first by auto => />.",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r1L _ r4L _ t4L _; rewrite !get_setE /=; smt().",
+            "rcondt{1} 4; first by auto => />.",
+            "rcondt{1} 10; first by auto => />; smt(mem_set).",
+            "rcondt{2} 5; first by auto => />.",
+            "rcondt{2} 17; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "move=> &2 ne h1 h2 h3 h4 r1L _ r4L _ t4L _; (have ->: RO.m{2}.[t1{2}, C.ofintd 0 <- r1L].[t2{2}, C.ofintd 0 <- r4L] = RO.m{2}.[t2{2}, C.ofintd 0 <- r4L].[t1{2}, C.ofintd 0 <- r1L] by rewrite set_setE /#); rewrite !get_setE /=; smt().",
+            "case (((t2, C.ofintd 0) \\in ROout.m){1}).",
+            "rcondf{1} 2; first by auto => />.",
+            "rcondt{2} 2; first by auto => />.",
+            "rcondt{1} 15; first by auto => />; smt(mem_set).",
+            "rcondf{2} 8; first by auto => />.",
+            "swap{1} 16 -13.",
+            "case (((t1, C.ofintd 0) \\in RO.m){1}).",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondf{1} 5; first by auto => />.",
+            "rcondf{2} 4; first by auto => />.",
+            "rcondf{2} 9; first by auto => />.",
+            "rcondf{1} 16; first by auto => />.",
+            "by auto => />; smt().",
+            "rcondf{1} 5; first by auto => />.",
+            "rcondt{1} 16; first by auto => />.",
+            "rcondt{2} 4; first by auto => />.",
+            "rcondf{2} 10; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r3L _ r2L _ t3L _; rewrite !get_setE /=; smt().",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondt{1} 5; first by auto => />.",
+            "rcondf{1} 17; first by auto => />; smt(mem_set).",
+            "rcondf{2} 4; first by auto => />.",
+            "rcondt{2} 9; first by auto => />.",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r3L _ r2L _ t3L _; rewrite !get_setE /=; smt().",
+            "rcondt{1} 5; first by auto => />.",
+            "rcondt{2} 4; first by auto => />.",
+            "rcondt{1} 17; first by auto => />; smt(mem_set).",
+            "rcondt{2} 10; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "move=> &2 ne h1 h2 h3 h4 r3L _ r2L _ t3L _; (have ->: RO.m{2}.[t1{2}, C.ofintd 0 <- r2L].[t2{2}, C.ofintd 0 <- r3L] = RO.m{2}.[t2{2}, C.ofintd 0 <- r3L].[t1{2}, C.ofintd 0 <- r2L] by rewrite set_setE /#); rewrite !get_setE /=; smt().",
+            "rcondf{1} 2; first by auto => />.",
+            "rcondf{2} 2; first by auto => />.",
+            "rcondf{1} 15; first by auto => />; smt(mem_set).",
+            "rcondf{2} 15; first by auto => />; smt(mem_set).",
+            "swap{1} 16 -13.",
+            "swap{1} 20 -16.",
+            "case (((t1, C.ofintd 0) \\in RO.m){1}).",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondf{1} 6; first by auto => />.",
+            "rcondf{2} 4; first by auto => />.",
+            "rcondf{1} 17; first by auto => />.",
+            "rcondf{2} 16; first by auto => />.",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r4L _ t4L _ r2L _ t3L _; rewrite set_setE /#.",
+            "rcondf{1} 6; first by auto => />.",
+            "rcondt{1} 17; first by auto => />.",
+            "rcondt{2} 4; first by auto => />.",
+            "rcondf{2} 17; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r4L _ t4L _ r2L _ t3L _; rewrite !get_setE set_setE /=; smt().",
+            "case (((t2, C.ofintd 0) \\in RO.m){1}).",
+            "rcondt{1} 6; first by auto => />.",
+            "rcondf{1} 18; first by auto => />; smt(mem_set).",
+            "rcondf{2} 4; first by auto => />.",
+            "rcondt{2} 16; first by auto => />.",
+            "auto => />.",
+            "by move=> &2 ne h1 h2 h3 h4 r4L _ t4L _ r2L _ t3L _; rewrite !get_setE set_setE /=; smt().",
+            "rcondt{1} 6; first by auto => />.",
+            "rcondt{1} 18; first by auto => />; smt(mem_set).",
+            "rcondt{2} 4; first by auto => />.",
+            "rcondt{2} 17; first by auto => />; smt(mem_set).",
+            "auto => />.",
+            "move=> &2 ne h1 h2 h3 h4 r4L _ t4L _ r2L _ t3L _.",
+            "have ->: RO.m{2}.[t1{2}, C.ofintd 0 <- r2L].[t2{2}, C.ofintd 0 <- r4L] = RO.m{2}.[t2{2}, C.ofintd 0 <- r4L].[t1{2}, C.ofintd 0 <- r2L] by rewrite set_setE /#.",
+            "have ->: SplitC2.I2.RO.m{2}.[t1{2}, C.ofintd 0 <- witness<:poly_out>].[t2{2}, C.ofintd 0 <- witness<:poly_out>] = SplitC2.I2.RO.m{2}.[t2{2}, C.ofintd 0 <- witness<:poly_out>].[t1{2}, C.ofintd 0 <- witness<:poly_out>] by rewrite set_setE /#.",
+            "by rewrite !get_setE /=; smt().",
+            "auto => />.",
+            "by move=> &2 _; rewrite perm_eq_sym; apply (perm_filterC (fun (n : nonce) => (n, C.ofintd 0) \\in SplitC2.I2.RO.m{2}) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{2}))).",
+            "by auto => />.",
+            "proc.",
+            "seq 5 5 : (={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m}).",
+            "sim.",
+            "sp 1 1; if.",
+            "by move=> &1 &2 />.",
+            "sp 3 3.",
+            "transitivity{1} { Iter(Orcl).iters(ns1, ns2); } (={ns1, ns2, UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m} ==> ={UF.forged, UFCMA.bad2}) (={ns1, ns2, UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m} /\\ uniq ns2{2} /\\ (forall n0, n0 \\in ns1{2} => (n0, C.ofintd 0) \\in ROout.m{2}) /\\ (forall n0, n0 \\in ns2{2} => (n0, C.ofintd 0) \\notin ROout.m{2}) ==> ={UF.forged, UFCMA.bad2}).",
+            "move=> &1 &2 [#] hns2 hns12 hns22 hns1 hns11 hns21 hf2 hf1 hb hc hl hlc hr ho hsz.",
+            "(have ens: ns{1} = ns{2} by rewrite hns1 hns2 hlc); (have ens1: ns1{1} = ns1{2} by rewrite hns11 hns12 ho ens); (have ens2: ns2{1} = ns2{2} by rewrite hns21 hns22 ho ens); exists UF.forged{2} UFCMA.bad2{2} UFCMA.cbad2{2} UFCMA.log{2} RO.m{2} Mem.lc{2} ROout.m{2} ns1{2} ns2{2}; rewrite ens1 ens2 hf1 hf2 hb hc hl hlc hr ho /=; rewrite hns22 hns12 hns2; split; [by apply/filter_uniq/undup_uniq | split; [by move=> n0; rewrite mem_filter /= => -[] | by move=> n0; rewrite mem_filter /= => -[]]].",
+            "by smt().",
+            "by call (iter_cat Orcl); auto => />.",
+            "inline{1} Iter(Orcl).iters Iter(Orcl).iter.",
+            "while (={UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m} /\\ l0{1} = drop i{2} ns2{2} /\\ 0 <= i{2} /\\ uniq l0{1} /\\ (forall n0, n0 \\in l0{1} => (n0, C.ofintd 0) \\notin ROout.m{1})).",
+            "inline{1} Orcl.f.",
+            "rcondf{1} 2; first by auto => />; smt(head_behead).",
+            "inline *.",
+            "auto => />.",
+            "move=> &1 &2 hge huniq hout hne hlt; have hhd : head witness<:nonce> (drop i{2} ns2{2}) = nth witness<:nonce> ns2{2} i{2} by smt(drop_nth head_cons); rewrite hhd /=; smt(drop_nth drop_drop drop0 mem_drop mem_set cons_uniq size_drop size_eq0).",
+            "rewrite hhd /=.",
+            "smt(drop_nth drop_drop cons_uniq in_cons mem_set size_drop size_eq0).",
+            "sp 3 1; wp; while (={UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, ROout.m, ns1, ns2} /\\ l2{1} = ns2{2} /\\ l{1} = drop i{2} ns1{2} /\\ 0 <= i{2} /\\ uniq ns2{2} /\\ (forall (n0 : nonce), n0 \\in ns1{2} => (n0, C.ofintd 0) \\in ROout.m{2}) /\\ (forall (n0 : nonce), n0 \\in ns2{2} => (n0, C.ofintd 0) \\notin ROout.m{2})).",
+            "inline{1} Orcl.f.",
+            "rcondt{1} 2.",
+            "by auto => />; smt(head_behead mem_head mem_drop).",
+            "by inline *; auto => />; smt(drop_nth head_cons drop_drop size_drop size_eq0 get_setE).",
+            "by auto => />; smt(drop0 size_eq0 size_ge0).",
+            "by auto => />.",
+            "qed."
+          ],
+          "tactics_source": "replay"
+        }
+      ]
     },
     {
       "id": "equiv_step4__2026-06-11_0811_equiv_step4__685f509d2-dirty",
@@ -2753,7 +3092,200 @@
         "c2",
         "c3"
       ],
-      "per_tree": []
+      "per_tree": [
+        {
+          "tree": "Tree_0_0_r2",
+          "proved": true,
+          "tactics": [
+            "have eqRO : equiv [ROIN.RO.get ~ ROIN.RO.get : ={arg} /\\ ={ROIN.RO.m} ==> ={res} /\\ ={ROIN.RO.m}]; first by proc; auto.",
+            "have eqSB2 : equiv [UFCMA(ROIN.RO).set_bad2 ~ UFCMA(ROIN.RO).set_bad2 : ={arg, UFCMA.bad2, UFCMA.cbad2} ==> ={res, UFCMA.bad2, UFCMA.cbad2}]; first by proc; auto.",
+            "have eqf : equiv [Orcl.f ~ Orcl.f : ={arg} /\\ ={glob Orcl} ==> ={glob Orcl}]; first by sim.",
+            "have Hsw : equiv [Iter(Orcl).iter_12 ~ Iter(Orcl).iter_21 : ={glob Orcl, t1, t2} ==> ={glob Orcl}].",
+            "proc.",
+            "case (t1{1} = t2{1}).",
+            "seq 1 1 : (={glob Orcl} /\\ t2{1} = t1{2}); first by call eqf; auto => /#.",
+            "by call eqf; auto.",
+            "inline *.",
+            "case ((t1{1}, C.ofintd 0) \\in ROout.m{1}).",
+            "case ((t2{1}, C.ofintd 0) \\in ROout.m{1}).",
+            "rcondt{1} 2.",
+            "by auto => /#.",
+            "rcondt{2} 2.",
+            "by auto => /#.",
+            "rcondt{1} 8.",
+            "by auto => /#.",
+            "rcondt{2} 8.",
+            "by auto => /#.",
+            "swap{1} 9 -6.",
+            "by auto; smt(get_setE set_set_neqE mem_set fmap_eqP).",
+            "rcondt{1} 2.",
+            "by auto => /#.",
+            "rcondf{1} 8.",
+            "by auto => /#.",
+            "rcondf{2} 2.",
+            "by auto => /#.",
+            "rcondt{2} 15.",
+            "by auto; smt(mem_set).",
+            "swap{1} 9 -6.",
+            "swap{1} 13 -9.",
+            "case ((t1{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 6.",
+            "by auto => /#.",
+            "rcondf{2} 17.",
+            "by auto; smt(mem_set).",
+            "case ((t2{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 10.",
+            "by auto => /#.",
+            "rcondf{2} 4.",
+            "by auto => /#.",
+            "by auto => /#.",
+            "rcondt{1} 10.",
+            "by auto => /#.",
+            "rcondt{2} 4.",
+            "by auto => /#.",
+            "auto.",
+            "move => />.",
+            "move => &2 hneq _ _ _ _ r4L _ t4L _ r1L _; rewrite get_set_neqE 1:/# //.",
+            "auto.",
+            "move => />.",
+            "move => &2 neq hS1 hS2 h3 r4L _; split.",
+            "move => h4 t4L _ r1L _; split; last by smt(mem_set).",
+            "move => h5; split; last by smt(mem_set).",
+            "by move => h6; rewrite !get_set_sameE set_set_neqE 1:/#.",
+            "move => hB t4L _ r1L _; split; [by smt(mem_set) | by move => h6; rewrite get_set_neqE 1:/#].",
+            "case ((t2{1}, C.ofintd 0) \\in ROout.m{1}).",
+            "rcondf{1} 2; first by auto => /#.",
+            "rcondt{2} 2; first by auto => /#.",
+            "rcondt{1} 15; first by auto; smt(mem_set).",
+            "rcondf{2} 8; first by auto => /#.",
+            "swap{1} 16 -13.",
+            "case ((t1{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 5; first by auto => /#.",
+            "rcondf{2} 10; first by auto; smt(mem_set).",
+            "case ((t2{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 16; first by auto => /#.",
+            "rcondf{2} 4; first by auto => /#.",
+            "by auto => /#.",
+            "rcondt{1} 16; first by auto => /#.",
+            "rcondt{2} 4; first by auto => /#.",
+            "auto => />.",
+            "by move => &2 hneq h1 h2 h3 h4 r3L _ r2L _ t3L _; rewrite get_set_neqE 1:/#.",
+            "rcondt{1} 5; first by auto => /#.",
+            "rcondt{2} 10; first by auto; smt(mem_set).",
+            "case ((t2{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 17; first by auto; smt(mem_set).",
+            "rcondf{2} 4; first by auto => /#.",
+            "auto => />.",
+            "by move => &2 hneq _ _ _ _ r3L _ r2L _ t3L _; rewrite get_set_neqE 1:/#.",
+            "rcondt{1} 17; first by auto; smt(mem_set).",
+            "rcondt{2} 4; first by auto => /#.",
+            "auto => />.",
+            "by move => &2 hneq _ _ _ _ r3L _ r2L _ t3L _; rewrite !get_set_sameE set_set_neqE 1:/#.",
+            "rcondf{1} 2; first by auto => /#.",
+            "rcondf{2} 2; first by auto => /#.",
+            "rcondf{1} 15; first by auto; smt(mem_set).",
+            "rcondf{2} 15; first by auto; smt(mem_set).",
+            "swap{2} 16 -13.",
+            "swap{2} 20 -16.",
+            "case ((t1{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 4; first by auto => /#.",
+            "rcondf{2} 18; first by auto; smt(mem_set).",
+            "case ((t2{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 16; first by auto => /#.",
+            "rcondf{2} 6; first by auto => /#.",
+            "auto => />.",
+            "move => &2 hneq hn1 hn2 hm1 hm2 r2L _ t3L _ r4L _ t4L _; split.",
+            "by smt().",
+            "by rewrite set_set_neqE 1:/#.",
+            "rcondt{1} 16; first by auto => /#.",
+            "rcondt{2} 6; first by auto => /#.",
+            "auto => />.",
+            "move => &2 hneq hn1 hn2 hm1 hm2 r2L _ t3L _ r4L _ t4L _; rewrite !get_set_sameE get_set_neqE 1:/#; split; [by smt() | by rewrite set_set_neqE 1:/#].",
+            "rcondt{1} 4; first by auto => /#.",
+            "rcondt{2} 18; first by auto; smt(mem_set).",
+            "case ((t2{1}, C.ofintd 0) \\in RO.m{1}).",
+            "rcondf{1} 17; first by auto; smt(mem_set).",
+            "rcondf{2} 6; first by auto => /#.",
+            "auto => />.",
+            "move => &2 hneq hn1 hn2 hm1 hm2 r2L _ t3L _ r4L _ t4L _; rewrite !get_set_sameE get_set_neqE 1:/#; split; [by smt() | by rewrite set_set_neqE 1:/#].",
+            "rcondt{1} 17; first by auto; smt(mem_set).",
+            "rcondt{2} 6; first by auto => /#.",
+            "auto => />.",
+            "move => &2 hneq hn1 hn2 hm1 hm2 r2L _ t3L _ r4L _ t4L _; rewrite !get_set_sameE; split; [by smt() | split; by rewrite set_set_neqE 1:/#].",
+            "transitivity UFCMA2(RO).distinguish (={glob A} ==> ={UFCMA.bad2} /\\ res{1} = res{2}) (={glob A} ==> ={UFCMA.bad2} /\\ res{1} = UF.forged{2} /\\ res{2} = (UF.forged{2} \\/ UFCMA.bad2{2})) => //.",
+            "by move => &1 &2 h; exists (glob A){2}.",
+            "proc.",
+            "seq 6 6 : (forged{1} = UF.forged{2} /\\ ={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m}).",
+            "wp; call (_: ={glob A, UFCMA.bad1, UFCMA.cbad1, UFCMA.bad2, UFCMA.cbad2} ==> ={res, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m}).",
+            "proc; inline *; wp; call (_: ={UFCMA.log, UFCMA.bad1, UFCMA.cbad1, UFCMA.bad2, UFCMA.cbad2, Mem.log, Mem.lc, RO.m, SplitC2.I2.RO.m, BNR.lenc, BNR.ndec}).",
+            "by sim.",
+            "by sim.",
+            "by auto.",
+            "by auto.",
+            "if.",
+            "by move => />.",
+            "seq 1 1 : (forged{1} = UF.forged{2} /\\ ={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m} /\\ ={ns}); first by auto.",
+            "transitivity{2} { Iter(Orcl).iter(ns); } (forged{1} = UF.forged{2} /\\ ={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m} /\\ ={ns} ==> UFCMA.bad2{1} = UFCMA.bad2{2} /\\ forged{1} = UF.forged{2}) (={ns, UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m} ==> ={UFCMA.bad2, UF.forged}).",
+            "by move => &1 &2 h; exists UF.forged{2} UFCMA.bad2{2} UFCMA.cbad2{2} UFCMA.log{2} RO.m{2} Mem.lc{2} SplitC2.I2.RO.m{2} ns{2}; smt().",
+            "by move => &1 &m &2 />.",
+            "have eqSet : equiv [ROout.set ~ ROout.set : ={arg, SplitC2.I2.RO.m} ==> ={SplitC2.I2.RO.m}]; first by proc; auto.",
+            "inline{2} Iter(Orcl).iter; inline{2} Orcl.f.",
+            "while (0 <= i{1} /\\ l{2} = drop i{1} ns{1} /\\ forged{1} = UF.forged{2} /\\ ={UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m}).",
+            "sp 1 1; if.",
+            "by smt(drop_nth).",
+            "by wp; call eqRO; auto; smt(drop_nth drop_drop size_drop size_eq0 size_ge0).",
+            "by wp; call eqSet; call eqSB2; call eqRO; auto; smt(drop_nth drop_drop size_drop size_eq0 size_ge0).",
+            "by auto => />; smt(drop0 size_eq0 size_ge0).",
+            "call (iter_perm Orcl Hsw).",
+            "auto => /> &2; rewrite perm_eq_sym; have := perm_filterC (fun (n : nonce) => (n, C.ofintd 0) \\in ROout.m{2}) ns{2}; by rewrite /predC /=.",
+            "by auto.",
+            "proc.",
+            "seq 6 6 : (={UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m}).",
+            "wp; call (_: ={glob A, UFCMA.bad1, UFCMA.cbad1, UFCMA.bad2, UFCMA.cbad2} ==> ={res, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m}).",
+            "proc; inline *; wp; call (_: ={UFCMA.log, UFCMA.bad1, UFCMA.cbad1, UFCMA.bad2, UFCMA.cbad2, Mem.log, Mem.lc, RO.m, SplitC2.I2.RO.m, BNR.lenc, BNR.ndec}).",
+            "by sim.",
+            "by sim.",
+            "by auto.",
+            "by auto.",
+            "if; first by move => />.",
+            "seq 3 3 : (={UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m, ns, ns1, ns2} /\\ uniq ns{2} /\\ ns1{2} = filter (fun (n0 : nonce) => (n0, C.ofintd 0) \\in ROout.m{2}) ns{2} /\\ ns2{2} = filter (fun (n0 : nonce) => (n0, C.ofintd 0) \\notin ROout.m{2}) ns{2}); first by auto => />; smt(undup_uniq).",
+            "transitivity{1} { Iter(Orcl).iters(ns1, ns2); } (={UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m, ns, ns1, ns2} ==> ={UF.forged, UFCMA.bad2, UFCMA.cbad2, UFCMA.log, Mem.lc, RO.m, SplitC2.I2.RO.m}) ((UF.forged{1} = UF.forged{2} /\\ UFCMA.bad2{1} = UFCMA.bad2{2} /\\ UFCMA.cbad2{1} = UFCMA.cbad2{2} /\\ UFCMA.log{1} = UFCMA.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ RO.m{1} = RO.m{2} /\\ SplitC2.I2.RO.m{1} = SplitC2.I2.RO.m{2} /\\ ns{1} = ns{2} /\\ ns1{1} = ns1{2} /\\ ns2{1} = ns2{2}) /\\ uniq ns{2} /\\ ns1{2} = filter (fun (n0 : nonce) => (n0, C.ofintd 0) \\in ROout.m{2}) ns{2} /\\ ns2{2} = filter (fun (n0 : nonce) => (n0, C.ofintd 0) \\notin ROout.m{2}) ns{2} ==> UFCMA.bad2{1} = UFCMA.bad2{2} /\\ UF.forged{1} = UF.forged{2}).",
+            "by move => &1 &2 h; exists UF.forged{2} UFCMA.bad2{2} UFCMA.cbad2{2} UFCMA.log{2} RO.m{2} Mem.lc{2} SplitC2.I2.RO.m{2} ns{2} ns1{2} ns2{2}; smt().",
+            "by move => &1 &m &2 />.",
+            "by call (iter_cat Orcl); auto => />.",
+            "inline {1} Iter(Orcl).iters.",
+            "inline {1} Iter(Orcl).iter.",
+            "seq 4 2 : (UF.forged{1} = UF.forged{2} /\\ UFCMA.bad2{1} = UFCMA.bad2{2} /\\ UFCMA.cbad2{1} = UFCMA.cbad2{2} /\\ UFCMA.log{1} = UFCMA.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ RO.m{1} = RO.m{2} /\\ SplitC2.I2.RO.m{1} = SplitC2.I2.RO.m{2} /\\ l2{1} = ns2{2} /\\ uniq ns2{2} /\\ (forall n0, n0 \\in ns2{2} => (n0, C.ofintd 0) \\notin SplitC2.I2.RO.m{2})).",
+            "while (UF.forged{1} = UF.forged{2} /\\ UFCMA.bad2{1} = UFCMA.bad2{2} /\\ UFCMA.cbad2{1} = UFCMA.cbad2{2} /\\ UFCMA.log{1} = UFCMA.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ RO.m{1} = RO.m{2} /\\ SplitC2.I2.RO.m{1} = SplitC2.I2.RO.m{2} /\\ l{1} = drop i{2} ns1{2} /\\ 0 <= i{2} /\\ l2{1} = ns2{2} /\\ uniq ns2{2} /\\ (forall n0, n0 \\in ns1{2} => (n0, C.ofintd 0) \\in SplitC2.I2.RO.m{2}) /\\ (forall n0, n0 \\in ns2{2} => (n0, C.ofintd 0) \\notin SplitC2.I2.RO.m{2})).",
+            "inline {1} Orcl.f.",
+            "sp 1 1.",
+            "rcondt {1} 1.",
+            "move=> &m; skip; smt(drop_nth mem_nth).",
+            "wp; call eqRO; skip; smt(drop_nth drop_drop size_drop size_eq0).",
+            "auto => />.",
+            "move=> &2 Hu; rewrite drop0 /=; do ! split.",
+            "by apply/filter_uniq.",
+            "by move=> n0; rewrite mem_filter => -[h _].",
+            "by move=> n0; rewrite mem_filter => -[h _].",
+            "smt(size_eq0 size_ge0).",
+            "smt(size_eq0 size_ge0).",
+            "while (UF.forged{1} = UF.forged{2} /\\ UFCMA.bad2{1} = UFCMA.bad2{2} /\\ UFCMA.cbad2{1} = UFCMA.cbad2{2} /\\ UFCMA.log{1} = UFCMA.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ RO.m{1} = RO.m{2} /\\ l0{1} = drop i{2} ns2{2} /\\ 0 <= i{2} /\\ uniq l0{1} /\\ (forall n0, n0 \\in l0{1} => (n0, C.ofintd 0) \\notin SplitC2.I2.RO.m{1})).",
+            "inline {1} Orcl.f.",
+            "sp 1 1.",
+            "rcondf {1} 1.",
+            "move=> &m; skip; smt(drop_nth in_cons head_cons mem_head mem_nth).",
+            "inline {1} ROout.set; wp; call eqSB2; call eqRO; skip.",
+            "move => &1 &2 [#] hn2 hn1 hf hb hcb hlog hlc hro hl0 hi hu hnotin hne hlt.",
+            "have hd : drop i{2} ns2{2} = n{2} :: drop (i{2} + 1) ns2{2} by smt(drop_nth).",
+            "have hn12 : n{1} = n{2} by rewrite hn1 hl0 hd head_cons.",
+            "rewrite hn12 hf hb hcb hlog hlc hro /=; move => resL resR mL mR [-> ->] /=; move => r0L r0R b2L cb2L b2R cb2R [#] _ -> -> /=; smt(drop_drop mem_set in_cons mem_drop size_drop size_eq0 size_ge0).",
+            "auto => />; smt(drop0 size_eq0 size_ge0).",
+            "by auto => />.",
+            "qed."
+          ],
+          "tactics_source": "replay"
+        }
+      ]
     },
     {
       "id": "step4_bad2__2026-06-11_0654_step4_bad2__685f509d2-dirty",
@@ -2776,7 +3308,61 @@
         "c1",
         "c2"
       ],
-      "per_tree": []
+      "per_tree": [
+        {
+          "tree": "Tree_0_0",
+          "proved": true,
+          "tactics": [
+            "have -> : Pr[UFCMA(ROIN.RO).distinguish() @ &m : res \\/ UFCMA.bad2] = Pr[UFCMA3(ROIN.RO).distinguish() @ &m : res].",
+            "byequiv equiv_step4 => // /#.",
+            "have -> : Pr[UFCMA3(ROIN.RO).distinguish() @ &m : res] = Pr[UFCMA3(ROIN.LRO).distinguish() @ &m : res].",
+            "byequiv (ROIN.FullEager.RO_LRO_D UFCMA3 _) => //; move=> _; apply dpoly_in_ll.",
+            "byphoare => //.",
+            "proc.",
+            "seq 6 : (UF.forged = false /\\ UFCMA.bad2 = false /\\ ROIN.RO.m = empty) (1%r) (qdec%r * maxr pr_zeropol pr1_poly_out) (0%r) (1%r).",
+            "trivial.",
+            "trivial.",
+            "if.",
+            "sp.",
+            "seq 2 : (UF.forged) (BRA.big predT (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc))%r) ns1 * pr_zeropol) (1%r) (1%r) (BRA.big predT (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc))%r) ns2 * pr1_poly_out).",
+            "trivial.",
+            "wp.",
+            "while (true) (size ns1 - i).",
+            "move=> z; inline *; auto => />; smt(dpoly_in_ll).",
+            "hoare.",
+            "move=> &hr _; apply mulr_ge0; [by apply StdBigop.Bigreal.sumr_ge0=> a _ /=; smt(size_ge0) | exact ge0_pr_zeropol].",
+            "auto => />; smt(size_ge0).",
+            "conseq (_: _ ==> true) => //.",
+            "conseq (_: _ ==> true) => //.",
+            "while (true) (size ns2 - i).",
+            "move=> z; inline *; auto => />; smt(dpoly_in_ll dpoly_out_ll).",
+            "hoare.",
+            "move=> &hr _; apply mulr_ge0; [by apply StdBigop.Bigreal.sumr_ge0=> a _ /=; smt(size_ge0) | rewrite /pr1_poly_out; smt(ge0_mu1 ge0_mu)].",
+            "auto => />; smt(size_ge0).",
+            "move=> &hr />; rewrite !BRA.big_filter => szlc.",
+            "have nE : BRA.big (fun (n0 : nonce) => (n0, C.ofintd 0) \\notin SplitC2.I2.RO.m{hr}) (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) = BRA.big (predC (fun (n0 : nonce) => (n0, C.ofintd 0) \\in SplitC2.I2.RO.m{hr})) (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) by apply BRA.eq_bigl => n0 @/predC.",
+            "have key : BRA.big (fun (n0 : nonce) => (n0, C.ofintd 0) \\in SplitC2.I2.RO.m{hr}) (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) + BRA.big (fun (n0 : nonce) => (n0, C.ofintd 0) \\notin SplitC2.I2.RO.m{hr}) (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) = (size Mem.lc{hr})%r.",
+            "rewrite nE -BRA.bigEM.",
+            "have -> : BRA.big predT (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) = (BIA.big predT (fun (n0 : nonce) => count (pred1 n0) (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})))%r by rewrite sumr_ofint; apply BRA.eq_bigr => n0 _ /=; rewrite count_map size_filter.",
+            "by rewrite big_count filter_predT size_map.",
+            "have hA : 0%r <= BRA.big (fun (n0 : nonce) => (n0, C.ofintd 0) \\in SplitC2.I2.RO.m{hr}) (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) by apply StdBigop.Bigreal.sumr_ge0 => a _ /=; smt(size_ge0).",
+            "have hB : 0%r <= BRA.big (fun (n0 : nonce) => (n0, C.ofintd 0) \\notin SplitC2.I2.RO.m{hr}) (fun (n0 : nonce) => (size (filter (fun (c : ciphertext) => c.`1 = n0) Mem.lc{hr}))%r) (undup (map (fun (p : ciphertext) => p.`1) Mem.lc{hr})) by apply StdBigop.Bigreal.sumr_ge0 => a _ /=; smt(size_ge0).",
+            "have [hp [hq h0]] : pr_zeropol <= maxr pr_zeropol pr1_poly_out /\\ pr1_poly_out <= maxr pr_zeropol pr1_poly_out /\\ 0%r <= maxr pr_zeropol pr1_poly_out by smt(ge0_pr_zeropol).",
+            "apply (ler_trans ((size Mem.lc{hr})%r * maxr pr_zeropol pr1_poly_out)); [by rewrite -key RField.mulrDl; apply ler_add; apply ler_wpmul2l | by apply ler_wpmul2r; [exact h0 | smt()]].",
+            "hoare.",
+            "move=> &hr _; smt(ge0_qdec ge0_pr_zeropol).",
+            "auto => />.",
+            "hoare.",
+            "wp; inline *.",
+            "wp; call (_: UFCMA.bad2 = false /\\ ROIN.RO.m = empty); auto => />.",
+            "proc; inline *; sp; if; auto.",
+            "proc; inline *; auto.",
+            "done.",
+            "qed."
+          ],
+          "tactics_source": "replay"
+        }
+      ]
     },
     {
       "id": "step2__2026-06-11_0220_step2__685f509d2-dirty",
@@ -2802,9 +3388,9 @@
           "tactics": [
             "have h1 := step1 &m.",
             "have h2 := step2_1 &m.",
-            "have h3 := step2_2 &m.",
-            "have h4 := step2_3 &m."
-          ]
+            "have h3 := step2_2 &m."
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2812,7 +3398,8 @@
           "tactics": [
             "move: (step1 &m) (step2_1 &m) (step2_2 &m) (step2_3 &m) => /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2842,14 +3429,16 @@
             "inline *.",
             "auto => />.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "proc; inline *; wp; skip => />."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2882,7 +3471,8 @@
             "proc; sp; if; [wp; call dec_ll; auto | auto].",
             "inline *; auto.",
             "have h3 := step3 &m."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2898,7 +3488,8 @@
             "have hb2 := step4_bad2 &m; have hb1 := step4_bad1 &m.",
             "smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2923,7 +3514,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2931,7 +3523,8 @@
           "tactics": [
             "by byequiv CCP_OCCP.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -2975,7 +3568,8 @@
             "auto => />; smt(take0 take_size size_ge0).",
             "done.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -2990,7 +3584,8 @@
             "conseq (_: true ==> true) (_: _ ==> _) => //=.",
             "wp; while (0 <= i <= size p' /\\ ek = _ek /\\ head witness _c :: cbc_enc AES _ek (head witness _c) p' = _c /\\ c = head witness _c :: cbc_enc AES _ek (head witness _c) (take i p') /\\ s = nth witness c i).",
             "auto => />."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3020,7 +3615,8 @@
             "wp.",
             "while (0 <= i <= size c /\\ ek = _ek /\\ mk = _mk /\\ c = behead _c /\\ s = nth witness (head witness _c :: c) i /\\ padded = cbc_dec AESi _ek (head witness _c) (take i c)) (size c - i).",
             "auto => />."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3033,7 +3629,8 @@
             "auto=> />; smt(take_nth cats1 cbc_dec_rcons size_take nth_take xorbC size_ge0).",
             "auto=> />; smt(take_size take0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3063,12 +3660,14 @@
             "by move=> b /mapP [x [_ ->]]; rewrite size_block.",
             "by rewrite -map_comp id_map // => x; rewrite /(\\o) mkblockK.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3115,7 +3714,8 @@
             "by call (_: true); skip; smt().",
             "if{1}; [exists* (glob E){1}, ek{1}, c0{1}; elim* => ge kk cc; wp; call{1} (dec_ph ge kk cc); skip; smt() | by wp; skip; smt()].",
             "by move=> &2 _; proc; wp; call (EtM_dec_ll E M E_dec_ll M_verify_ll); auto."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3152,7 +3752,8 @@
             "by inline *; wp; call M_verify_ll; auto.",
             "by wp; call (_: true); call (_: true); skip; smt(in_fset0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3177,7 +3778,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3210,7 +3812,8 @@
             "move=> &1; proc; inline *; wp; call M_verify_ll; auto => />.",
             "wp; call (_: true); call (_: true); auto => />; smt(in_fset0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3240,7 +3843,8 @@
             "proc; inline *.",
             "swap{2} 4 -3.",
             "call (_: ={glob E, glob M} /\\ PTXT_Wrap.k{1} = (CMAa.ek, MACa.WUF_CMA.WUF_Wrap.k){2} /\\ PTXT_Wrap.s{1} = MACa.WUF_CMA.WUF_Wrap.s{2} /\\ PTXT_Wrap.win{1} = MACa.WUF_CMA.WUF_Wrap.win{2})."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3248,22 +3852,13 @@
           "tactics": [
             "byequiv=> //=.",
             "proc; inline *.",
-            "call (_:    ={glob E, glob M}",
-            "         /\\ PTXT_Wrap.k{1} = (CMAa.ek, MACa.WUF_CMA.WUF_Wrap.k){2}",
-            "         /\\ PTXT_Wrap.s{1} = MACa.WUF_CMA.WUF_Wrap.s{2}",
-            "         /\\ PTXT_Wrap.win{1} = MACa.WUF_CMA.WUF_Wrap.win{2}).",
+            "call (_:    ={glob E, glob M}\n         /\\ PTXT_Wrap.k{1} = (CMAa.ek, MACa.WUF_CMA.WUF_Wrap.k){2}\n         /\\ PTXT_Wrap.s{1} = MACa.WUF_CMA.WUF_Wrap.s{2}\n         /\\ PTXT_Wrap.win{1} = MACa.WUF_CMA.WUF_Wrap.win{2}).",
             "proc; inline *.",
             "wp; call (_: true).",
             "wp; call (_: true).",
             "by auto.",
             "proc; inline *.",
-            "seq 5 2: (   ={glob E, glob M, pt}",
-            "          /\\ PTXT_Wrap.k{1} = (CMAa.ek{2}, MACa.WUF_CMA.WUF_Wrap.k{2})",
-            "          /\\ PTXT_Wrap.s{1} = MACa.WUF_CMA.WUF_Wrap.s{2}",
-            "          /\\ PTXT_Wrap.win{1} = MACa.WUF_CMA.WUF_Wrap.win{2}",
-            "          /\\ mk{1} = MACa.WUF_CMA.WUF_Wrap.k{2}",
-            "          /\\ p0{1} = None",
-            "          /\\ b{2} = false).",
+            "seq 5 2: (   ={glob E, glob M, pt}\n          /\\ PTXT_Wrap.k{1} = (CMAa.ek{2}, MACa.WUF_CMA.WUF_Wrap.k{2})\n          /\\ PTXT_Wrap.s{1} = MACa.WUF_CMA.WUF_Wrap.s{2}\n          /\\ PTXT_Wrap.win{1} = MACa.WUF_CMA.WUF_Wrap.win{2}\n          /\\ mk{1} = MACa.WUF_CMA.WUF_Wrap.k{2}\n          /\\ p0{1} = None\n          /\\ b{2} = false).",
             "by wp; call (_: true); auto.",
             "if=> //.",
             "by wp; call (_: true); auto=> /#.",
@@ -3271,7 +3866,8 @@
             "swap{2} 4 -3.",
             "by wp; call (_: true); call (_: true); auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3300,7 +3896,8 @@
             "move=> hcancel.",
             "elim: p st => //= pi p ih st.",
             "rewrite hcancel ih."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3310,7 +3907,8 @@
             "rewrite kK ih; split=> //; rewrite xorbC xorbA xorbK xorbC xorb0.",
             "done.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3340,7 +3938,8 @@
             "rewrite (cbc_correct P Pi ek iv (pad m (M mk m)) hPi) padK /=.",
             "done.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3369,7 +3968,8 @@
             "move=> PiK; rewrite /mee_enc /mee_dec /= cbc_correct // padK /=.",
             "done.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3413,7 +4013,8 @@
             "rewrite /predT in H; smt(BBS.big_cons xorwA xorwC xorw0 xorwK).",
             "skip; smt(BBS.big_nil xorwA xorwC xorw0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3452,7 +4053,8 @@
             "move: hinv; rewrite /predT /= => hinv; smt(xorwA xorwC xorw0 xorwK).",
             "wp; skip => />; smt(big_nil xorw0 xorwK).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3483,7 +4085,8 @@
             "rewrite H ih /=.",
             "algebra.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3517,7 +4120,8 @@
             "rewrite Pr[mu_has_le].",
             "done.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3569,7 +4173,8 @@
             "have ->: Pr[Split0.IdealAll.MainD(G7(A), SplitC1.RO_Pair(SplitC1.I1.RO, SplitC1.I2.RO)).distinguish() @ &m : res] = Pr[Split1.IdealAll.MainD(G9(A), Split1.IdealAll.RO).distinguish() @ &m : res] by byequiv => //; proc; inline *; sim.",
             "done.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3620,7 +4225,8 @@
             "skip.",
             "move=> &1 &2 [Hns [Hf [Hi [Hlc Hgs]]]]; split; first by rewrite Hi; smt(size_ge0 take0 in_nil).",
             "move=> forged_R i_R; split; first by move=> [hb _] hsz; smt()."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_0_r2",
@@ -3656,7 +4262,8 @@
             "done.",
             "by move=> &1 &2 H Hc; apply H.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3723,7 +4330,8 @@
             "smt(mem_undup map_f take_size take0 size_ge0).",
             "smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3768,22 +4376,13 @@
             "case (UFCMA.cbad1{2} < qenc /\\ size lt{2} <= qdec /\\ size UFCMA_l.lbad1{2} <= UFCMA_li.i{2} < size UFCMA_l.lbad1{2} + size lt{2}).",
             "rcondt{1} 2; 1: (by auto => /#); rcondt{2} 2; 1: (by auto => /#); rcondt{2} 2; 1: (by auto => /#); rcondt{2} 4; 1: (by auto => /#).",
             "wp; rnd; wp; rnd{2}; skip => />.",
-            "smt(size_cat size_map nth_cat nth_map size_ge0).",
-            "move=> &2 hinv hc1 hltq hge hlt t1 _ tL _; rewrite size_cat size_map nth_cat; have -> /= : (nth0 < size UFCMA_l.lbad1{2}) = false; 1: by smt(); split; 1: by smt(); move=> _; rewrite (nth_map witness) /=; smt().",
             "move=> &2 hinv hc1 hltq hge hlt t1 _ tL _; rewrite size_cat size_map nth_cat; have -> /= : (nth0 < size UFCMA_l.lbad1{2}) = false by smt(); have hbnd : 0 <= nth0 - size UFCMA_l.lbad1{2} < size lt{2} by smt(); rewrite (nth_map witness) // /=; smt().",
             "have hbnd : 0 <= nth0 - size UFCMA_l.lbad1{2} < size lt{2} by smt(); rewrite hlt /= (nth_map witness) // /=; smt().",
             "rewrite hlt /= (nth_map witness) // /=; smt().",
             "seq 1 1 : (lt{1} = lt{2} /\\ ={UFCMA.cbad1, UFCMA_l.lbad1, t} /\\ UFCMA_li.i{2} = nth0 /\\ (UFCMA_li.cbadi{2} = if nth0 < size UFCMA_l.lbad1{2} then 1 else 0) /\\ (nth0 < size UFCMA_l.lbad1{2} => (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`1 = (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`2 => UFCMA_li.badi{2}) /\\ !(UFCMA.cbad1{2} < qenc /\\ size lt{2} <= qdec /\\ size UFCMA_l.lbad1{2} <= nth0 < size UFCMA_l.lbad1{2} + size lt{2})); 1: by auto => /#.",
-            "if => //; 1: by move=> &1 &2 /#.",
             "if => //.",
-            "rcondf{2} 1; 1: (by auto => /#); by auto => />; smt(size_cat size_map nth_cat).",
             "rcondf{2} 1; 1: by auto => /#.",
-            "auto => /> *; rewrite size_cat size_map nth_cat; case (nth0 < size UFCMA_l.lbad1{2}) => /= hcase; smt().",
-            "auto => /> *; rewrite size_cat size_map nth_cat; smt().",
-            "auto => /> *; rewrite ?size_cat ?size_map ?nth_cat; smt().",
             "auto => />.",
-            "move=> &2 hinv hneg hc1 hltq; rewrite size_cat size_map nth_cat; smt().",
-            "move=> &2 hinv hneg hc1 hltq; rewrite size_cat size_map nth_cat; case (nth0 < size UFCMA_l.lbad1{2}) => hcase; [ rewrite hcase /=; have -> /= : (nth0 < size UFCMA_l.lbad1{2} + size lt{2}) = true by smt(size_ge0); by apply (hinv hcase) | have -> /= : (nth0 < size UFCMA_l.lbad1{2}) = false by smt(); by have -> /= : (nth0 < size UFCMA_l.lbad1{2} + size lt{2}) = false by smt() ].",
             "move=> &2 hinv hneg hc1 hltq; rewrite size_cat size_map nth_cat; case (nth0 < size UFCMA_l.lbad1{2}) => hcase /=; [ have -> /= : (nth0 < size UFCMA_l.lbad1{2} + size lt{2}) = true by smt(size_ge0); by apply (hinv hcase) | by have -> /= : (nth0 < size UFCMA_l.lbad1{2} + size lt{2}) = false by smt() ].",
             "by apply (hinv hcase).",
             "call (: ={RO.m}).",
@@ -3793,18 +4392,17 @@
             "sp; if => //.",
             "inline CPA_CCA_Orcls(UFCMA_l.O).dec CPA_CCA_Orcls(UFCMA_li.O).dec UFCMA_l.O.dec UFCMA_li.O.dec.",
             "by auto => />.",
-            "by auto => />; smt().",
             "auto => />.",
-            "smt().",
-            "smt(neq_w1_w2).",
             "split; [smt() | move=> _ _ lbad1_R badi_R hinv hproj; smt(nth_out neq_w1_w2)].",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3845,8 +4443,6 @@
             "auto.",
             "swap{2} 10 -5.",
             "wp.",
-            "rnd (fun (u : ZModE.exp) => u + e1{2} * w{2}) (fun (u : ZModE.exp) => u - e1{2} * w{2}).",
-            "wp.",
             "rnd (fun (u : ZModE.exp) => u - e1{2} * w{2}) (fun (u : ZModE.exp) => u + e1{2} * w{2}).",
             "wp.",
             "rnd (fun (u : ZModE.exp) => u) (fun (u : ZModE.exp) => u).",
@@ -3855,7 +4451,8 @@
             "wp.",
             "auto => />.",
             "move=> &2 r1 _ eL _; split=> [rR _|_ z1L _]; [by ring | split; [by ring | move=> _; rewrite -expM -expD; congr; ring]]."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3882,7 +4479,8 @@
             "done.",
             "smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3907,7 +4505,8 @@
         {
           "tree": "Tree_0_0",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -3927,7 +4526,6 @@
             "sp.",
             "inline{2} 1.",
             "sp.",
-            "while{2} ( (p{1} = p{2} /\\ Mem.k{1} = Mem.k{2} /\\ Mem.log{1} = Mem.log{2} /\\ Mem.lc{1} = Mem.lc{2}) /\\ StLSke.gs{1} = RO.m{2} /\\ k0{2} = Mem.k{2} /\\ n0{2} = n{2} /\\ k{2} = Mem.k{2} /\\ (n{2}, a{2}, p1{2}) = p{2} /\\ c2{2} ++ gen_CTR_encrypt_bytes take_xor (get RO.m{2}) k0{2} n0{2} i{2} p2{2} = gen_CTR_encrypt_bytes take_xor (get RO.m{2}) k0{2} n0{2} 1 p1{2} ) (size p2{2}).",
             "seq 0 1 : ( (n{2}, a{2}, p1{2}) = p{2} /\\ p{1} = p{2} /\\ Mem.k{1} = Mem.k{2} /\\ Mem.log{1} = Mem.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ StLSke.gs{1} = RO.m{2} /\\ k0{2} = Mem.k{2} /\\ n0{2} = n{2} /\\ c2{2} = gen_CTR_encrypt_bytes take_xor (get RO.m{2}) k0{2} n0{2} 1 p1{2} ).",
             "while{2} ( (p{1} = p{2} /\\ Mem.k{1} = Mem.k{2} /\\ Mem.log{1} = Mem.log{2} /\\ Mem.lc{1} = Mem.lc{2}) /\\ StLSke.gs{1} = RO.m{2} /\\ k0{2} = Mem.k{2} /\\ n0{2} = n{2} /\\ k{2} = Mem.k{2} /\\ (n{2}, a{2}, p1{2}) = p{2} /\\ c2{2} ++ gen_CTR_encrypt_bytes take_xor (get RO.m{2}) k0{2} n0{2} i{2} p2{2} = gen_CTR_encrypt_bytes take_xor (get RO.m{2}) k0{2} n0{2} 1 p1{2} ) (size p2{2}).",
             "move=> &m z.",
@@ -3936,10 +4534,7 @@
             "skip.",
             "move=> &hr [[hI hne] hsz].",
             "have hmerge : forall (str : block), take_xor [] str = [] by move=> str; rewrite /take_xor; smt(take0 size_eq0).",
-            "rewrite (gen_CTR_encrypt_bytes_cons take_xor (get RO.m{hr}) k0{hr} n0{hr} i{hr} p2{hr} hmerge) in hI.",
-            "rewrite (gen_CTR_encrypt_bytes_cons _ _ _ _ _ _ hmerge) in hI.",
             "rewrite gen_CTR_encrypt_bytes_cons in hI.",
-            "exact hmerge.",
             "move=> str; rewrite /take_xor; smt(take0 size_eq0).",
             "rewrite catA in hI.",
             "simplify.",
@@ -3948,11 +4543,9 @@
             "smt(size_drop gt0_block_size size_eq0 size_ge0).",
             "move=> />.",
             "move=> &1 &2 hpre hyp; smt(cat0s size_ge0 size_eq0).",
-            "move=> &1 &2 hpre c2_R i_R p2_R.",
             "skip.",
             "move=> &1 &2 hpre c2_R i_R p2_R.",
             "have hnil : gen_CTR_encrypt_bytes take_xor (get RO.m{2}) Mem.k{2} n{2} i_R [] = [] by apply gen_CTR_encrypt_bytes0; move=> str; rewrite /take_xor; smt(take0 size_eq0).",
-            "split; [ smt(size_ge0 size_eq0) | smt(hnil cats0) ].",
             "split; [ smt(size_ge0 size_eq0) | smt(cats0) ].",
             "sp.",
             "inline{2} 1.",
@@ -3968,7 +4561,8 @@
             "inline *.",
             "sim.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -3998,7 +4592,8 @@
             "inline *.",
             "wp; skip; smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4006,7 +4601,8 @@
           "tactics": [
             "proc.",
             "inline *."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4040,7 +4636,8 @@
             "proc.",
             "seq 1 1 : (={n, a, p, k, glob I, glob OCC}).",
             "auto."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4067,7 +4664,8 @@
             "wp; exists* (glob OCC){1}, k{1}, n{1}, c{1}; elim* => gs kk nn cc0; call {1} (chacha_spec kk nn cc0 gs); skip; smt().",
             "auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4098,7 +4696,8 @@
             "sim.",
             "sim.",
             "proc."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4110,8 +4709,6 @@
             "sim.",
             "proc.",
             "sp.",
-            "exists* OCC.gs{1}, k{1}, n{1}, a{1}, c{1}; elim* => gs0 k0 n0 a0 c0; call{1} (poly_spec k0 n0 a0 c0 gs0).",
-            "exists* OCC.gs{1}, k{1}, n{1}, p{1}; elim* => gs1 k1 n1 p1; call{1} (chacha_spec k1 n1 p1 gs1).",
             "seq 1 0 : (c{1} = gen_CTR_encrypt_bytes take_xor (cc OCC.gs{1}) k{1} n{1} 1 p{1} /\\ (n{2}, a{2}, p{2}) = nap{2} /\\ c{2} = gen_CTR_encrypt_bytes take_xor (cc OCC.gs{2}) k{2} n{2} 1 p{2} /\\ t{2} = genpoly1305 (cc OCC.gs{2}) k{2} n{2} (topol a{2} c{2}) /\\ (n{1}, a{1}, p{1}) = nap{1} /\\ k{1} = k{2} /\\ nap{1} = nap{2} /\\ OCC.gs{1} = OCC.gs{2} /\\ (glob I){1} = (glob I){2}).",
             "exists* OCC.gs{1}, k{1}, n{1}, p{1}; elim* => gs0 k0 n0 p0; call{1} (chacha_spec k0 n0 p0 gs0).",
             "auto.",
@@ -4129,7 +4726,8 @@
             "auto.",
             "auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4160,7 +4758,6 @@
             "while (={i} /\\ c{1} = c{2} /\\ n{1} = n0 /\\ n{2} = n0 /\\ size p{1} = size p{2} /\\ 1 <= i{1} /\\ size c{1} + size p{1} <= max_cipher_size /\\ (p{1} <> [] => size c{1} = block_size * (i{1} - 1)) /\\ (forall (cc : C.counter), (n0, cc) \\in ROF.m{1} => C.toint cc < i{1}) /\\ (forall (nn : nonce) (cc : C.counter), (nn, cc) \\in ROF.m{1} => nn \\in n0 :: BNR.lenc{1}) /\\ mr0 = ROin.m{1} /\\ ms0 = ROout.m{1}).",
             "inline{1}.",
             "rcondf{1} 5.",
-            "auto; smt(C.ofintdK gt0_block_size max_cipher_size_ok C.gt0_max_counter size_eq0 size_ge0).",
             "auto.",
             "move=> &hr H; have hp1 : 1 <= size p{hr} by smt(size_eq0 size_ge0); have hmul : block_size * (i{hr} - 1) < block_size * C.max_counter by smt(max_cipher_size_ok mulzC); have hb : i{hr} - 1 < C.max_counter by smt(ltr_pmul2l gt0_block_size); rewrite /SplitD.test /= C.ofintdK 1:/# /#.",
             "have hc : size c{hr} = block_size * (i{hr} - 1) by smt(); have hmul : block_size * (i{hr} - 1) < block_size * C.max_counter by smt(max_cipher_size_ok mulzC); have hb : i{hr} - 1 < C.max_counter by smt(IntOrder.ltr_pmul2l gt0_block_size); rewrite /SplitD.test /= C.ofintdK 1:/# /#.",
@@ -4176,12 +4773,12 @@
             "rnd (fun (r:block) => extend p{1} +^ r) (fun (r:block) => extend p{1} +^ r).",
             "skip.",
             "move=> &1 &2 H; have inv : forall (b zz:block), b +^ (b +^ zz) = zz by smt(Block.addK Block.MB.addmA Block.MB.add0m Block.MB.addmC).",
-            "split; 1: by move=> zR _; rewrite inv. move=> r0L hr0L; split; 1: by rewrite inv.",
             "split.",
             "by move=> zR _; rewrite inv.",
             "move=> _ r0L hr0L; rewrite inv /=.",
             "rewrite get_set_sameE /=."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4190,17 +4787,11 @@
             "proc.",
             "inline *.",
             "seq 2 3 : (c{1} = c{2} /\\ size p{1} = size p{2} /\\ size c{1} + size p{1} <= max_cipher_size /\\ 1 <= i{1} /\\ i{1} - 1 + (size p{1} + block_size - 1) %/ block_size <= C.max_counter /\\ n{1} = n0 /\\ mr0 = ROin.m{1} /\\ ms0 = ROout.m{1} /\\ (forall (nn : nonce) (cc : C.counter), (nn, cc) \\in ROF.m{1} => nn \\in n0 :: BNR.lenc{1}) /\\ (forall (cc : C.counter), (n0, cc) \\in ROF.m{1} => C.toint cc < i{1})).",
-            "auto => /> *; smt(size_map max_cipher_size_ok gt0_block_size mem_cons).",
-            "auto => /> *; smt(size_map max_cipher_size_ok gt0_block_size in_cons).",
-            "wp; skip => /> &1 &2 hpre1 hpre2 hsz hnlenc hdom hr hs.",
             "wp; skip => />.",
             "move=> &1 hsz hnl hdom; split; first by rewrite size_map.",
-            "split; first by smt(max_cipher_size_ok gt0_block_size).",
             "split.",
             "apply (lez_trans ((C.max_counter * block_size + block_size - 1) %/ block_size)); first by apply leq_div2r; smt(max_cipher_size_ok gt0_block_size).",
             "have heq : C.max_counter * block_size + block_size - 1 = C.max_counter * block_size + (block_size - 1) by smt().",
-            "rewrite heq divzMDl 1:gtr_eqF 1:gt0_block_size divz_small 1:ltr_subl_addr; smt(gt0_block_size).",
-            "rewrite heq divzMDl 1:gtr_eqF // divz_small; smt(gt0_block_size).",
             "rewrite heq.",
             "have hbn : block_size <> 0 by smt(gt0_block_size).",
             "rewrite divzMDl // divz_small; smt(gt0_block_size).",
@@ -4218,21 +4809,19 @@
             "move=> &1 &2 hsz hc hi1 hcnt hdom1 hdom2 hp1 hp2; split; first by move=> zR _; rewrite hinv.",
             "move=> _ r0L hr0L; split; first by rewrite hinv.",
             "move=> _; rewrite !get_set_sameE /=.",
-            "smt(size_cat size_take size_drop size_ge0 size_eq0 Block.bytes_of_blockP mem_set C.ofintdK gt0_block_size divzMDl divz_small).",
-            "split; first by rewrite hsz.",
             "split; last by smt(size_drop size_eq0 gt0_block_size).",
             "split; first by rewrite hsz.",
             "split; first by smt(size_drop gt0_block_size).",
             "split; first by smt(size_cat size_take size_drop Block.bytes_of_blockP gt0_block_size size_ge0).",
             "split; first by smt().",
             "split; first by smt(size_drop divzMDl divz_small lez_divRL leq_div2r gt0_block_size size_ge0 size_eq0).",
-            "split; first by smt(mem_set hdom1).",
             "split; first by smt(mem_set).",
             "smt(mem_set C.ofintdK lez_divRL leq_div2r divz_small gt0_block_size size_ge0 size_eq0).",
             "skip.",
             "smt(size_eq0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4260,10 +4849,6 @@
           "tactics": [
             "proc.",
             "sp.",
-            "while (={c, i} /\\ p{2} = map (fun (_:byte) => witness<:byte>) p{1} /\\ 1 <= i{1} /\\ size c{1} + size p{1} <= max_cipher_size /\\ (p{1} <> [] => size c{1} = (i{1} - 1) * block_size) /\\ ROin.m{1} = mr0 /\\ ROout.m{1} = ms0 /\\ (forall (n1:nonce) (c0:C.counter), (n1, c0) \\in ROF.m{1} => n1 \\in n0 :: BNR.lenc{1}) /\\ (forall (c0:C.counter), (n0, c0) \\in ROF.m{1} => C.toint c0 < i{1})).",
-            "inline{1}.",
-            "rcondf{1} 5.",
-            "move=> &m; wp; skip; rewrite /SplitD.test /=; smt(C.ofintdK max_cipher_size_ok gt0_block_size size_ge0 size_eq0).",
             "while (={c, i} /\\ n{1} = n0 /\\ p{2} = map (fun (_:byte) => witness<:byte>) p{1} /\\ 1 <= i{1} /\\ size c{1} + size p{1} <= max_cipher_size /\\ (p{1} <> [] => size c{1} = (i{1} - 1) * block_size) /\\ ROin.m{1} = mr0 /\\ ROout.m{1} = ms0 /\\ (forall (n1:nonce) (c0:C.counter), (n1, c0) \\in ROF.m{1} => n1 \\in n0 :: BNR.lenc{1}) /\\ (forall (c0:C.counter), (n0, c0) \\in ROF.m{1} => C.toint c0 < i{1})).",
             "inline{1}.",
             "rcondf{1} 5.",
@@ -4274,12 +4859,12 @@
             "rnd (fun r0 => extend p{1} +^ r0) (fun z => extend p{1} +^ z).",
             "skip.",
             "move=> &1 &2 />.",
-            "split=> [zR _|hI r0L hr0L]; first by smt(Block.MB.addmA Block.MB.addmC Block.MB.add0m Block.addK).",
             "move=> hi hsz hcsz hm1 hm2 hp1 hp2; split=> [zR _|hI r0L hr0L]; first by smt(Block.MB.addmA Block.MB.addmC Block.MB.add0m Block.addK).",
             "split; [by smt(Block.MB.addmA Block.MB.addmC Block.MB.add0m Block.addK) | move=> _; rewrite !get_set_sameE !oget_some !size_map].",
             "smt(size_cat size_take size_drop size_map size_eq0 Block.bytes_of_blockP gt0_block_size ge0_block_size size_ge0 mem_set C.ofintdK C.gt0_max_counter max_cipher_size_ok map_drop).",
             "skip."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4299,19 +4884,18 @@
             "wp.",
             "rnd (fun (w : block) => extend p{1} +^ w) (fun (w : block) => extend p{1} +^ w).",
             "auto => />.",
-            "smt(Block.xorK1 Block.addK Block.MB.addmA Block.MB.addmC Block.MB.add0m get_setE get_set_sameE mem_set C.ofintdK C.gt0_max_counter gt0_block_size max_cipher_size_ok size_drop size_take size_cat size_eq0 size_ge0).",
             "move=> &1 &2 hsz hi hbnd hdisj hc1 hc2 hp1 hp2; split.",
             "move=> zR _; smt(Block.addK Block.MB.addmA Block.MB.add0m Block.MB.addmC).",
             "move=> hbij r0L hr0L; split; first by smt(Block.addK Block.MB.addmA Block.MB.add0m Block.MB.addmC).",
             "move=> _; rewrite !get_set_sameE /=.",
-            "split; last by smt(size_drop size_eq0 size_ge0).",
             "split.",
             "smt(Block.bytes_of_blockP mem_set size_cat size_take size_drop size_ge0 size_eq0 ge0_block_size gt0_block_size max_cipher_size_ok C.ofintdK C.gt0_max_counter).",
             "smt(size_drop size_eq0 size_ge0 ge0_block_size gt0_block_size).",
             "auto => />.",
             "smt(size_map size_eq0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4337,31 +4921,19 @@
           "tree": "Tree_0_0",
           "proved": true,
           "tactics": [
-            "have HP := LP.list_partitioning UFCMA_l tt (fun (_:unit) (g:glob UFCMA_l) (_:unit) => size g <= qdec /\\ exists (p:tag*tag), p \\in g /\\ p.`1 = p.`2) (fun (_:unit) (g:glob UFCMA_l) (_:unit) => find (fun (p:tag*tag) => p.`1 = p.`2) g) (iota_ 0 qdec) &m (iota_uniq 0 qdec).",
-            "have HP := LP.list_partitioning UFCMA_l tt (fun _ g _ => size g <= qdec /\\ exists (p:tag*tag), p \\in g /\\ p.`1 = p.`2) (fun _ g _ => find (fun (p:tag*tag) => p.`1 = p.`2) g) (iota_ 0 qdec) &m (iota_uniq 0 qdec).",
             "have HP := LP.list_partitioning UFCMA_l tt.",
             "have EQ := HP (fun _ (g: glob UFCMA_l) _ => size g.`6 <= qdec /\\ exists (p:tag*tag), p \\in g.`6 /\\ p.`1 = p.`2) (fun _ (g: glob UFCMA_l) _ => find (fun (p:tag*tag) => p.`1 = p.`2) g.`6) (iota_ 0 qdec) &m (iota_uniq 0 qdec).",
             "move: EQ => /= EQ.",
-            "have R0 : Pr[UFCMA_l.f() @ &m : (size UFCMA_l.lbad1 <= qdec /\\ exists (p : tag * tag), (p \\in UFCMA_l.lbad1) /\\ p.`1 = p.`2) /\\ ! (find (fun (p : tag * tag) => p.`1 = p.`2) UFCMA_l.lbad1 \\in iota_ 0 qdec)] = Pr[UFCMA_l.f() @ &m : false] by rewrite Pr[mu_eq] // => &hr; smt(hasP has_find find_ge0 mem_iota size_ge0).",
             "have R0 : Pr[UFCMA_l.f() @ &m : (size UFCMA_l.lbad1 <= qdec /\\ exists (p : tag * tag), (p \\in UFCMA_l.lbad1) /\\ p.`1 = p.`2) /\\ ! (find (fun (p : tag * tag) => p.`1 = p.`2) UFCMA_l.lbad1 \\in iota_ 0 qdec)] = Pr[UFCMA_l.f() @ &m : false].",
             "rewrite Pr[mu_eq].",
-            "move=> &hr; rewrite mem_iota; smt(hasP has_find find_ge0).",
-            "move=> &hr; split=> //; case=> [[hsz hex] hnotin]; move: hex => [p [hp hpp]]; have hh: has (fun (p0:tag*tag) => p0.`1 = p0.`2) UFCMA_l.lbad1{hr} by apply/hasP; exists p; smt(); smt(has_find find_ge0 mem_iota).",
             "move=> &hr; split=> [|//]; move=> [[hsz [p [hp hpp]]] hnotin].",
             "have hh: has (fun (p0:tag*tag) => p0.`1 = p0.`2) UFCMA_l.lbad1{hr} by apply/List.hasP; exists p; smt().",
             "have hf := has_find (fun (p0:tag*tag) => p0.`1 = p0.`2) UFCMA_l.lbad1{hr}; have hg := find_ge0 (fun (p0:tag*tag) => p0.`1 = p0.`2) UFCMA_l.lbad1{hr}; move: hnotin; rewrite mem_iota; smt().",
             "trivial.",
-            "rewrite EQ R0 Pr[mu_false] addr0.",
             "rewrite EQ.",
             "rewrite R0.",
-            "rewrite Pr[mu_false] addr0.",
             "rewrite Pr[mu_false].",
-            "rewrite addr0.",
             "rewrite RField.addr0.",
-            "apply ler_sum => a _.",
-            "apply ler_sum.",
-            "apply (ler_sum _ (fun (a : int) => Pr[UFCMA_l.f() @ &m : (size UFCMA_l.lbad1 <= qdec /\\ exists (p : tag * tag), (p \\in UFCMA_l.lbad1) /\\ p.`1 = p.`2) /\\ find (fun (p : tag * tag) => p.`1 = p.`2) UFCMA_l.lbad1 = a]) _ _).",
-            "apply Bigreal.ler_sum.",
             "apply StdBigop.Bigreal.ler_sum.",
             "move=> a _ /=.",
             "rewrite Pr[mu_sub].",
@@ -4370,12 +4942,14 @@
             "rewrite -hfind; apply (nth_find (w1,w2) (fun (p0:tag*tag) => p0.`1 = p0.`2) UFCMA_l.lbad1{hr} hh).",
             "trivial.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4414,7 +4988,8 @@
             "auto.",
             "smt(expM).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4424,13 +4999,13 @@
             "proc.",
             "inline *.",
             "swap{1} 7 -5.",
-            "call (_: true).",
             "wp.",
             "call (_: true).",
             "wp.",
             "rnd.",
             "call (_: true)."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4466,7 +5041,6 @@
             "proc; inline *; auto.",
             "move=> &1 &2 [-> [-> ->]]; rewrite /dec /get /=; smt().",
             "inline *; auto.",
-            "sim.",
             "conseq (_: _ ==> ={glob A} /\\ RO.m{1} = RO.m{2}); first by smt().",
             "sim.",
             "apply (CCA_UFCMA.CCA_CPA_UFCMA St _ _ A _ &m).",
@@ -4474,7 +5048,8 @@
             "proc; auto.",
             "apply A_ll.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4486,14 +5061,14 @@
             "call (_: ={glob Mem} /\\ OpCCRO.OCC.gs{1} = StLSke.gs{2}).",
             "proc.",
             "inline *; wp; skip => />.",
-            "by move=> &2; rewrite /enc /get /=.",
             "move=> &2.",
             "rewrite /enc /=.",
             "rewrite /get; case: (p{2}) => n a p1 /=.",
             "done.",
             "proc; inline *; wp; skip => />.",
             "by move=> &2; rewrite /dec /get; case: (c{2}) => n a c0 t /=; smt()."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4527,13 +5102,13 @@
             "by case: (p{2}).",
             "proc; inline *; wp; skip => />.",
             "move=> &2; case: (c{2}) => n a c0 t /=; rewrite /dec /get /=; smt().",
-            "inline *; sim.",
             "conseq (: _ ==> (glob A){1} = (glob A){2} /\\ StLSke.gs{1} = OCC.gs{2} /\\ Mem.k{1} = Mem.k{2}).",
             "smt().",
             "inline *; wp; rnd; sim.",
             "apply (CCA_UFCMA.CCA_CPA_UFCMA St _ _ A A_ll &m).",
             "proc; sim."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -4546,23 +5121,21 @@
             "proc; inline *.",
             "wp; skip => />.",
             "move=> &2; rewrite /enc /get /=.",
-            "by case: p{2}.",
             "smt().",
             "proc; inline *.",
             "wp; skip => />.",
             "move=> &2; rewrite /dec /get /=; smt().",
-            "inline *; sim.",
             "conseq (_ : _ ==> ={glob A} /\\ Mem.k{1} = Mem.k{2} /\\ OCC.gs{1} = StLSke.gs{2}).",
             "by move=> />.",
             "inline *; sim.",
             "rewrite hL.",
-            "apply (CCA_UFCMA.CCA_CPA_UFCMA St A &m).",
             "apply (CCA_UFCMA.CCA_CPA_UFCMA St _ _ A _ &m).",
             "sim.",
             "proc; auto.",
             "apply A_ll.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4594,7 +5167,8 @@
             "auto=> />; smt(supp_dinter).",
             "skip=> /> /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4621,14 +5195,10 @@
           "proved": true,
           "tactics": [
             "proc.",
-            "inline *.",
-            "inline Pedersen.gen Pedersen.commit Pedersen.verify.",
-            "inline.",
-            "sp.",
-            "inline *.",
             "inline *; auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4658,13 +5228,12 @@
             "move=> &hr _ x1 _ x2 _ y1 _ y2 _ z1 _ z2 _ w _ k _ /= u _ /=.",
             "pose v := H k (DH.G.g ^ u, DH.G.g ^ w ^ u, (DH.G.g ^ z1 * DH.G.g ^ w ^ z2) ^ u * m{hr}).",
             "have hd : (DH.G.g ^ x1 * DH.G.g ^ w ^ x2) ^ u * (DH.G.g ^ y1 * DH.G.g ^ w ^ y2) ^ (u * v) = DH.G.g ^ u ^ (x1 + v * y1) * DH.G.g ^ w ^ u ^ (x2 + v * y2) by rewrite log_bij !(logg1, logrzM, logDr); ring.",
-            "have hc : (DH.G.g ^ z1 * DH.G.g ^ w ^ z2) ^ u * m{hr} / (DH.G.g ^ u ^ z1 * DH.G.g ^ w ^ u ^ z2) = m{hr} by rewrite log_bij !(logg1, logrzM, logDr, logDrN); ring.",
             "have hc : (DH.G.g ^ z1 * DH.G.g ^ w ^ z2) ^ u * m{hr} / (DH.G.g ^ u ^ z1 * DH.G.g ^ w ^ u ^ z2) = m{hr} by rewrite log_bij !(logg1, logrzM, logDr, logrV); ring.",
-            "by rewrite hd eqxx /= hc.",
             "rewrite hd /=.",
             "exact hc.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4705,7 +5274,8 @@
             "move=> &hr /= [eqk [eqn [eqp eqgs]]].",
             "split; first by rewrite eqk eqn eqgs eqp /=. move=> c0 i0 p1; split; first by smt(size_ge0 size_eq0). by move=> ->; rewrite (gen_CTR_encrypt_bytes0 take_xor (cc gs0) k0 n0 i0 Hnil) cats0; smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4733,7 +5303,8 @@
           "tactics": [
             "by move=> h; rewrite -parseK -parseK h.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4760,13 +5331,12 @@
           "proved": true,
           "tactics": [
             "move=> h.",
-            "rewrite -(parseK r p) -(parseK r' p') h.",
-            "rewrite -(parseK r p) -(parseK r' p').",
             "have h1 := parseK r p.",
             "rewrite h parseK in h1.",
             "by rewrite h1.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4801,7 +5371,8 @@
             "smt(addpK dptxt_funi dptxt_fu).",
             "sim.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4838,7 +5409,8 @@
             "skip.",
             "smt(addpK dptxt_funi dptxt_fu).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4886,7 +5458,8 @@
             "ring.",
             "move=> _; rewrite log_bij !(loggK, logDr, logrzM); ring.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4914,7 +5487,8 @@
           "tactics": [
             "proc; inline *; auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4946,7 +5520,8 @@
             "pose V := H k (DH.G.g ^ u, DH.G.g ^ w ^ u, (DH.G.g ^ z1 * DH.G.g ^ w ^ z2) ^ u * m{hr}); have hc: (DH.G.g ^ x1 * DH.G.g ^ w ^ x2) ^ u * (DH.G.g ^ y1 * DH.G.g ^ w ^ y2) ^ (u * V) = DH.G.g ^ u ^ (x1 + V * y1) * DH.G.g ^ w ^ u ^ (x2 + V * y2); first by rewrite log_bij !(logg1, logrzM, logDr); ring.",
             "rewrite hc /=; have hD: (DH.G.g ^ z1 * DH.G.g ^ w ^ z2) ^ u = DH.G.g ^ u ^ z1 * DH.G.g ^ w ^ u ^ z2; first by rewrite log_bij !(logg1, logrzM, logDr); ring. rewrite -hD log_bij !(logg1, logrzM, logDr) -expN !(logg1, logrzM, logDr); ring.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -4978,7 +5553,8 @@
             "auto=> />; smt(supp_dinter).",
             "skip=> /> /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5007,26 +5583,23 @@
             "have htake_xor : forall str, take_xor [] str = [].",
             "by move=> str; rewrite /take_xor take0.",
             "proc.",
-            "inline OCC(I).cc.",
-            "inline.",
             "sp.",
             "while (OCC.gs = gs0 /\\ k = k0 /\\ n = n0 /\\ c ++ gen_CTR_encrypt_bytes take_xor (cc gs0) k0 n0 i p = gen_CTR_encrypt_bytes take_xor (cc gs0) k0 n0 1 p0) (size p).",
-            "move=> bnd.",
-            "inline OCC(I).cc.",
-            "inline.",
-            "inline (1).",
-            "call (_: true ==> res = cc OCC.gs k n c).",
-            "have cc_spec: phoare[OCC(I).cc : true ==> res = cc OCC.gs k n c] = 1%r."
-          ]
+            "move=> bnd."
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_0_0",
           "proved": true,
           "tactics": [
-            "inline OCC(I).cc.",
-            "inline.",
+            "have htake_xor : forall str, take_xor [] str = [].",
+            "by move=> str; rewrite /take_xor take0.",
+            "proc.",
+            "sp.",
+            "while (OCC.gs = gs0 /\\ k = k0 /\\ n = n0 /\\ c ++ gen_CTR_encrypt_bytes take_xor (cc gs0) k0 n0 i p = gen_CTR_encrypt_bytes take_xor (cc gs0) k0 n0 1 p0) (size p).",
+            "move=> bnd.",
             "wp.",
-            "inline *.",
             "exists* OCC.gs, k, n, i.",
             "elim* => gsv kv nv iv.",
             "call (_: k = kv /\\ n = nv /\\ c = C.ofintd iv /\\ OCC.gs = gsv ==> res = cc gsv kv nv (C.ofintd iv)).",
@@ -5039,7 +5612,8 @@
             "move=> c0 i0 p1; split=> [hi hle|]; first by smt(size_eq0 size_ge0).",
             "by rewrite (gen_CTR_encrypt_bytes0 take_xor (cc gs0) k0 n0 i0 htake_xor) cats0.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5069,7 +5643,8 @@
             "sp.",
             "seq 1 : (padded = cbc_dec AESi _ek (head witness _c) (behead _c) /\\ ek = _ek /\\ mk = _mk /\\ p = None).",
             "while (true)."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -5084,7 +5659,8 @@
             "while (0 <= i /\\ i <= size c /\\ padded = cbc_dec AESi ek (head witness _c) (take i c) /\\ s = last (head witness _c) (take i c) /\\ p = None /\\ ek = _ek /\\ mk = _mk /\\ c = behead _c) (size c - i).",
             "move=> z.",
             "wp."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5110,55 +5686,6 @@
           "tree": "Tree_0_0",
           "proved": true,
           "tactics": [
-            "rewrite (doublequery_eq PRFi &m) (doublequery_eq Sample &m).",
-            "rewrite -(DQ_Sample_Compute_pr &m).",
-            "byequiv (_: ={glob A} ==> ={DoubleQuery.bad} /\\ (!DoubleQuery.bad{2} => ={res})).",
-            "byequiv: DoubleQuery.bad => //.",
-            "proc.",
-            "call (_: DoubleQuery.bad, ={DoubleQuery.qs} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1}).",
-            "exact A_distinguish_ll.",
-            "proc.",
-            "seq 3 3: (={i, s, c, p} /\\ !DoubleQuery.bad{2} /\\ ={DoubleQuery.qs} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1}).",
-            "auto.",
-            "while (={i, p} /\\ (!DoubleQuery.bad{2} => ={s, c, DoubleQuery.qs} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1})).",
-            "inline *.",
-            "case (DoubleQuery.bad{2}).",
-            "conseq (_: _ ==> DoubleQuery.bad{2} /\\ i{1} = i{2} /\\ p{1} = p{2}).",
-            "smt().",
-            "wp.",
-            "rnd{2}.",
-            "seq 4 4: (DoubleQuery.bad{2} /\\ i{1} = i{2} /\\ p{1} = p{2}).",
-            "auto.",
-            "if{1}.",
-            "auto; smt(dBlock_uffu).",
-            "auto; smt(dBlock_uffu).",
-            "sp.",
-            "seq 2 2: (={i, s, c, p, x, DoubleQuery.qs} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1} /\\ !DoubleQuery.bad{2} /\\ i{1} < size p{1} /\\ i{2} < size p{2}).",
-            "auto.",
-            "smt().",
-            "if.",
-            "smt().",
-            "rcondf{1} 3.",
-            "auto; smt(mem_fdom).",
-            "wp.",
-            "rnd{2}.",
-            "auto; smt(dBlock_uffu).",
-            "rcondt{1} 2.",
-            "auto; smt(mem_fdom).",
-            "auto; smt(get_set_sameE fdom_set).",
-            "auto; smt().",
-            "move=> &2 _; proc; inline*.",
-            "while (true) (size p - i).",
-            "move=> z; auto; smt(dBlock_uffu).",
-            "move=> z; auto.",
-            "sp 4.",
-            "if; auto; smt(dBlock_uffu).",
-            "auto; smt(dBlock_uffu).",
-            "move=> _; proc; inline*.",
-            "while (DoubleQuery.bad) (size p - i).",
-            "move=> z; auto; smt(dBlock_uffu).",
-            "auto; smt(dBlock_uffu).",
-            "inline*; auto; smt(fdom0).",
             "rewrite (doublequery_eq PRFi &m) (doublequery_eq Sample &m).",
             "rewrite -(DQ_Sample_Compute_pr &m).",
             "byequiv: DoubleQuery.bad => //.",
@@ -5208,7 +5735,8 @@
             "inline*; auto; smt(fdom0).",
             "smt().",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5237,7 +5765,6 @@
             "rewrite (doublequery_eq PRFi &m).",
             "rewrite (doublequery_eq Sample &m).",
             "rewrite -(DQ_Sample_Compute_pr &m).",
-            "byequiv (_: ={glob A} ==> ={DoubleQuery.bad} /\\ (!DoubleQuery.bad{2} => ={res})) => //.",
             "byequiv: DoubleQuery.bad => //=; 2: by smt().",
             "proc.",
             "call (_: DoubleQuery.bad, ={DoubleQuery.qs} /\\ (DoubleQuery.bad{1} <=> DoubleQuery.bad{2}) /\\ fdom PRFi.m{1} = DoubleQuery.qs{1}, DoubleQuery.bad{1} <=> DoubleQuery.bad{2}).",
@@ -5259,7 +5786,6 @@
             "seq 3 3 : (={i, p} /\\ 0 <= i{1} <= size p{1} /\\ (DoubleQuery.bad{1} <=> DoubleQuery.bad{2}) /\\ (!DoubleQuery.bad{2} => c{1} = c{2} /\\ s{1} = s{2} /\\ DoubleQuery.qs{1} = DoubleQuery.qs{2} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1})).",
             "auto; smt(size_ge0).",
             "while (={i, p} /\\ 0 <= i{1} <= size p{1} /\\ (DoubleQuery.bad{1} <=> DoubleQuery.bad{2}) /\\ (!DoubleQuery.bad{2} => c{1} = c{2} /\\ s{1} = s{2} /\\ DoubleQuery.qs{1} = DoubleQuery.qs{2} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1})).",
-            "sp 1 1; wp; call f_eq; auto.",
             "have f_eqM : forall (B : bool), equiv[DoubleQuery(PRFi).f ~ DoubleQuery(Sample).f : DoubleQuery.bad{2} = B /\\ (DoubleQuery.bad{1} <=> DoubleQuery.bad{2}) /\\ (!DoubleQuery.bad{2} => arg{1} = arg{2} /\\ DoubleQuery.qs{1} = DoubleQuery.qs{2} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1}) ==> (B => DoubleQuery.bad{2}) /\\ (DoubleQuery.bad{1} <=> DoubleQuery.bad{2}) /\\ (!DoubleQuery.bad{2} => res{1} = res{2} /\\ DoubleQuery.qs{1} = DoubleQuery.qs{2} /\\ fdom PRFi.m{1} = DoubleQuery.qs{1})].",
             "move=> B; conseq f_eq (_: true ==> true) (_: DoubleQuery.bad = B ==> B => DoubleQuery.bad).",
             "smt().",
@@ -5291,7 +5817,8 @@
             "auto; smt(size_ge0 dBlock_uffu).",
             "inline*; auto; smt(fdom0).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5322,30 +5849,17 @@
             "inline{1} G8(BNR_Adv(A), SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO)).distinguish.",
             "inline{1} G6(BNR_Adv(A), SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO)).distinguish.",
             "inline{1} G4(BNR_Adv(A), SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)).distinguish."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
           "tactics": [
             "byequiv => //.",
-            "inline Split1.IdealAll.MainD(G8(BNR_Adv(A)), SplitC2.RO_Pair(ROin, ROout)).distinguish G8(BNR_Adv(A), SplitC1.RO_Pair(SplitC2.RO_Pair(ROin, ROout), SplitC1.I2.RO)).distinguish.",
-            "inline *.",
             "proc.",
             "inline *.",
             "wp.",
-            "call (_: inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2}).",
-            "proc.",
-            "sp.",
-            "if.",
-            "rewrite /inv_cpa; smt().",
-            "wp.",
-            "inline{2} CPA_CCA_Orcls(EncRnd).enc.",
-            "inline{1} CPA_CCA_Orcls(RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))))).enc.",
-            "sp; wp.",
-            "inline{2} EncRnd.enc.",
-            "inline{1} RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)))).enc.",
-            "inline{1} GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))).enc.",
             "call (_: inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2} /\\ (forall n c, (n,c) \\in SplitD.ROF.RO.m{1} => n \\in BNR.lenc{1})).",
             "proc.",
             "sp; if.",
@@ -5353,22 +5867,9 @@
             "wp; inline{2} CPA_CCA_Orcls(EncRnd).enc; inline{1} CPA_CCA_Orcls(RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))))).enc; sp; wp; inline{2} EncRnd.enc; inline{1} RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)))).enc; inline{1} GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))).enc.",
             "sp.",
             "seq 1 1 : (c2{1} = c1{2} /\\ n{1} = n{2} /\\ a{1} = a{2} /\\ p0{1} = p0{2} /\\ n{1} = p{1}.`1 /\\ ! (p{1}.`1 \\in BNR.lenc{1}) /\\ inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2} /\\ (forall (n0 : nonce) (c3 : C.counter), (n0, c3) \\in SplitD.ROF.RO.m{1} => n0 \\in p{1}.`1 :: BNR.lenc{1})).",
-            "call (equ_cc n{1} SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1}).",
-            "call (equ_cc (n{1}) (SplitC2.I1.RO.m{1}) (SplitC2.I2.RO.m{1})).",
-            "call (equ_cc _ _ _).",
-            "call (equ_cc (p{1}.`1) (SplitC2.I1.RO.m{1}) (SplitC2.I2.RO.m{1})).",
-            "exists* (SplitC2.I1.RO.m{1}), (SplitC2.I2.RO.m{1}); elim* => mr0 ms0; call (equ_cc (p{1}.`1) mr0 ms0).",
             "exists* (SplitC2.I1.RO.m{1}), (SplitC2.I2.RO.m{1}).",
             "elim* => mr0 ms0.",
-            "call (equ_cc _ mr0 ms0).",
-            "conseq (equ_cc (p{1}.`1) mr0 ms0).",
-            "call equ_cc.",
-            "transitivity{1} { c2 <@ ChaCha(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(ROin, ROout), SplitC1.I2.RO), ROF))).enc(k, n, p2); } (={k,n,p2,glob ChaCha, glob CCRO, glob SplitD, glob SplitC1, glob SplitC2} ==> ={c2}) (true ==> c2{1}=c1{2}).",
-            "inline{2} EncRnd.cc.",
-            "call (equ_cc witness mr0 ms0).",
             "exists* (p{1}.`1); elim* => n0; call (equ_cc n0 mr0 ms0).",
-            "rewrite /inv_cpa /check_plaintext /valid_topol; smt().",
-            "rewrite /check_plaintext /valid_topol; move=> />; smt().",
             "move=> />.",
             "done.",
             "wp.",
@@ -5376,35 +5877,29 @@
             "inline{1} CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)).cc.",
             "inline{1} SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO).get.",
             "rcondt{1} 9.",
-            "auto=> />; rewrite /SplitD.test /=; smt(C.gt0_max_counter).",
             "move=> &m0.",
             "wp; skip.",
-            "move=> &hr _; rewrite /SplitD.test /=; smt(C.gt0_max_counter).",
             "move=> &hr _.",
             "rewrite /SplitD.test /=.",
-            "smt(C.insubdK C.gt0_max_counter).",
             "smt(C.ofintdK C.gt0_max_counter).",
             "inline{1} SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO).get."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1_0",
           "proved": true,
           "tactics": [
-            "exists* (n{1}), (SplitC2.I1.RO.m{1}), (SplitC2.I2.RO.m{1}).",
-            "elim* => n0 mr0 ms0.",
-            "call (equ_cc n0 mr0 ms0).",
-            "skip.",
-            "move=> &1 &2; rewrite /check_plaintext /valid_topol /=; smt().",
-            "wp.",
+            "byequiv => //.",
+            "proc.",
             "inline *.",
-            "rcondt{1} 9.",
-            "move=> &m0; wp; skip; rewrite /SplitD.test /=; smt(@C).",
-            "rcondt{1} 13.",
-            "move=> &m0; rnd; wp; skip => /=; rewrite /inv_cpa; smt().",
-            "rcondt{1} 17.",
-            "move=> &m0; rnd; wp; rnd; wp; skip => /=; rewrite /inv_cpa; smt().",
             "wp.",
+            "call (_: inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2} /\\ (forall n c, (n,c) \\in SplitD.ROF.RO.m{1} => n \\in BNR.lenc{1})).",
+            "proc.",
+            "sp; if.",
+            "rewrite /inv_cpa; smt().",
+            "wp; inline{2} CPA_CCA_Orcls(EncRnd).enc; inline{1} CPA_CCA_Orcls(RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))))).enc; sp; wp; inline{2} EncRnd.enc; inline{1} RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)))).enc; inline{1} GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))).enc.",
+            "sp.",
             "seq 1 1 : (c2{1} = c1{2} /\\ n{1} = n{2} /\\ a{1} = a{2} /\\ p0{1} = p0{2} /\\ n{1} = p{1}.`1 /\\ ! (p{1}.`1 \\in BNR.lenc{1}) /\\ inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2} /\\ (forall (n0 : nonce) (c3 : C.counter), (n0, c3) \\in SplitD.ROF.RO.m{1} => n0 \\in p{1}.`1 :: BNR.lenc{1}) /\\ p{1} = p{2}).",
             "exists* (n{1}), (SplitC2.I1.RO.m{1}), (SplitC2.I2.RO.m{1}); elim* => n0 mr0 ms0; call (equ_cc n0 mr0 ms0); skip; move=> &1 &2; rewrite /check_plaintext /valid_topol /=; smt().",
             "wp; inline *.",
@@ -5420,20 +5915,31 @@
             "skip; smt().",
             "proc.",
             "inline *.",
-            "rewrite /inv_cpa; sp; if; auto; smt(mem_set get_setE).",
             "sp.",
             "skip; rewrite /inv_cpa /=; smt(mem_set get_setE).",
-            "wp; rnd{1}; wp; skip; rewrite /inv_cpa /=; smt(mem_empty in_emptyE emptyE).",
             "auto.",
             "rewrite /inv_cpa /=; smt(mem_empty).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1_1",
           "proved": false,
           "tactics": [
-            "call (equ_cc (p{1}.`1) mr0 ms0).",
+            "byequiv => //.",
+            "proc.",
+            "inline *.",
+            "wp.",
+            "call (_: inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2} /\\ (forall n c, (n,c) \\in SplitD.ROF.RO.m{1} => n \\in BNR.lenc{1})).",
+            "proc.",
+            "sp; if.",
+            "rewrite /inv_cpa; smt().",
+            "wp; inline{2} CPA_CCA_Orcls(EncRnd).enc; inline{1} CPA_CCA_Orcls(RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))))).enc; sp; wp; inline{2} EncRnd.enc; inline{1} RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)))).enc; inline{1} GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))).enc.",
+            "sp.",
+            "seq 1 1 : (c2{1} = c1{2} /\\ n{1} = n{2} /\\ a{1} = a{2} /\\ p0{1} = p0{2} /\\ n{1} = p{1}.`1 /\\ ! (p{1}.`1 \\in BNR.lenc{1}) /\\ inv_cpa SplitC2.I1.RO.m{1} SplitC2.I2.RO.m{1} Mem.log{1} Mem.log{2} Mem.lc{1} Mem.lc{2} BNR.lenc{1} BNR.lenc{2} BNR.ndec{1} BNR.ndec{2} /\\ (forall (n0 : nonce) (c3 : C.counter), (n0, c3) \\in SplitD.ROF.RO.m{1} => n0 \\in p{1}.`1 :: BNR.lenc{1})).",
+            "exists* (SplitC2.I1.RO.m{1}), (SplitC2.I2.RO.m{1}).",
+            "elim* => mr0 ms0.",
             "exists* (p{1}.`1).",
             "elim* => n0.",
             "call (equ_cc n0 mr0 ms0).",
@@ -5445,7 +5951,6 @@
             "rcondt{1} 1.",
             "move=> &m0; skip; rewrite /SplitD.test /=; smt(@C).",
             "sp.",
-            "rnd{1}.",
             "wp.",
             "rnd{1}.",
             "rcondt{1} 2.",
@@ -5454,7 +5959,8 @@
             "move=> &m0; rnd; wp; rnd; skip => /=; rewrite /inv_cpa; smt(@SmtMap).",
             "wp.",
             "rnd (fun (s0:poly_out) => s0 + poly1305_eval r10{1} (topol a0{1} c3{1})) (fun (t0:poly_out) => t0 - poly1305_eval r10{1} (topol a0{1} c3{1}))."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5483,34 +5989,24 @@
             "move=> hf hfinv.",
             "bypr (res{1}) (finv res{2})=> //.",
             "move=> &1 &2 a.",
-            "have hL: Pr[D4.sample() @ &1 : res = a] = Pr[D4_6.SampleE.sample(tt) @ &1 : res = a] by byequiv D4_Sample.",
-            "rewrite (prD4 a &1).",
             "rewrite prD4.",
             "have ->: Pr[D6.sample() @ &2 : finv res = a] = Pr[D4_6.SampleWi.sample(tt, 5) @ &2 : finv res = a] by byequiv D6_Sample=> //.",
-            "rewrite -D4_6.sampleE_sampleWi_pr.",
             "rewrite (@D4_6.pr_sampleWi &2 tt 5 (fun (r:int) => finv r = a)).",
-            "by apply (dinter_ll 1 6).",
             "by smt(dinter_ll).",
             "have ->/=: (! 1 <= 5 <= 4) = true by smt().",
             "rewrite (@mu_eq_support ([1..6] \\ (fun (r:int) => ! 1 <= r <= 4)) (fun (r:int) => finv r = a) (pred1 (f a))).",
-            "move=> x; rewrite supp_dexcepted supp_dinter /pred1 /=; smt(hf hfinv).",
             "move=> x hx.",
             "move: hx; rewrite supp_dexcepted supp_dinter.",
-            "rewrite /pred1 /=; smt(hf hfinv).",
             "move=> /= [h1 h2].",
             "rewrite /pred1.",
-            "smt(hf hfinv).",
-            "rewrite eq_iff; smt(hf hfinv).",
             "rewrite eq_iff.",
-            "split=> h; smt(hf hfinv).",
             "split=> h.",
             "move: (hfinv x h2)=> [hA _]; rewrite -h hA //.",
-            "have ha: 1 <= a <= 4 by smt(hf); move: (hfinv a ha)=> [_ hB]; rewrite h hB //.",
-            "have ha: 1 <= a <= 4 by smt(hf).",
             "have ha: 1 <= a <= 4 by rewrite hf -h.",
             "move: (hfinv a ha)=> [_ hB]; rewrite h hB //.",
             "rewrite -(@D4_6.pr_sampleE &2 tt (pred1 (f a)))."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5547,7 +6043,8 @@
             "inline{2} CPA_CCA_Orcls(EncRnd).enc EncRnd.enc.",
             "inline{1} CPA_CCA_Orcls(RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))))).enc RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)))).enc GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))).enc.",
             "sp."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -5569,18 +6066,6 @@
             "inline{1} CPA_CCA_Orcls(RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))))).enc RealOrcls(GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO)))).enc GenChaChaPoly(CCRO(SplitD.RO_DOM(SplitC1.RO_Pair(SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO), SplitC1.I2.RO), SplitD.ROF.RO))).enc.",
             "inline{2} CPA_CCA_Orcls(EncRnd).enc EncRnd.enc.",
             "sp 5 3.",
-            "seq 1 1 : (c2{1} = c1{2} /\\ n{1} = n{2} /\\ a{1} = a{2} /\\ p0{1} = p0{2} /\\ Mem.log{1} = Mem.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ BNR.lenc{1} = BNR.lenc{2} /\\ BNR.ndec{1} = BNR.ndec{2} /\\ !(n{1} \\in BNR.lenc{1}) /\\ (forall nn ci, (nn, ci) \\in SplitC2.I1.RO.m{1} => nn \\in BNR.lenc{1}) /\\ (forall nn ci, (nn, ci) \\in SplitC2.I2.RO.m{1} => nn \\in BNR.lenc{1}) /\\ (forall nn ci, (nn, ci) \\in SplitD.ROF.RO.m{1} => nn \\in n{1} :: BNR.lenc{1})).",
-            "exlim n{2}, SplitC2.I1.RO.m{1}, SplitC2.I2.RO.m{1} => n0 mr0 ms0; call (equ_cc n0 mr0 ms0).",
-            "by move=> /> *.",
-            "inline*.",
-            "rcondt{1} 9.",
-            "by auto; smt(C.ofintdK C.gt0_max_counter).",
-            "rcondt{1} 13; 1: (by auto; smt()).",
-            "rcondt{1} 17; 1: (by auto; smt()).",
-            "wp.",
-            "rnd{1}; wp.",
-            "rnd (fun (u:poly_out) => u + poly1305_eval r5{1} (topol a0{1} c3{1})) (fun (u:poly_out) => u - poly1305_eval r5{1} (topol a0{1} c3{1})); wp; rnd{1}.",
-            "auto.",
             "seq 1 1 : (c2{1} = c1{2} /\\ n{1} = n{2} /\\ a{1} = a{2} /\\ p0{1} = p0{2} /\\ p{1}.`1 = n{1} /\\ p{2}.`1 = n{2} /\\ Mem.log{1} = Mem.log{2} /\\ Mem.lc{1} = Mem.lc{2} /\\ BNR.lenc{1} = BNR.lenc{2} /\\ BNR.ndec{1} = BNR.ndec{2} /\\ !(n{1} \\in BNR.lenc{1}) /\\ (forall nn ci, (nn, ci) \\in SplitC2.I1.RO.m{1} => nn \\in BNR.lenc{1}) /\\ (forall nn ci, (nn, ci) \\in SplitC2.I2.RO.m{1} => nn \\in BNR.lenc{1}) /\\ (forall nn ci, (nn, ci) \\in SplitD.ROF.RO.m{1} => nn \\in n{1} :: BNR.lenc{1})).",
             "exlim n{2}, SplitC2.I1.RO.m{1}, SplitC2.I2.RO.m{1} => n0 mr0 ms0; call (equ_cc n0 mr0 ms0).",
             "by move=> /> *.",
@@ -5591,7 +6076,8 @@
             "proc; inline*; auto; rewrite /inv_cpa /=; smt(get_setE mem_set).",
             "auto; rewrite /inv_cpa /=; smt(mem_empty).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5625,7 +6111,8 @@
             "have ->: Pr[Split1.IdealAll.MainD(G8(A), SplitC2.RO_Pair(SplitC2.I1.RO, SplitC2.I2.RO)).distinguish() @ &m : res] = Pr[Split1.IdealAll.MainD(G8(A), Split1.IdealAll.RO).distinguish() @ &m : res].",
             "apply eq_sym; apply (SplitC2.pr_RO_split (G8(A)) (fun _ (r:bool) => r) &m tt).",
             "have ->: Pr[Split1.IdealAll.MainD(G8(A), Split1.IdealAll.RO).distinguish() @ &m : res] = Pr[Split0.IdealAll.MainD(G6(A), SplitC1.RO_Pair(SplitC1.I1.RO, SplitC1.I2.RO)).distinguish() @ &m : res]."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -5651,7 +6138,8 @@
             "rewrite -(FiniteRO.pr_RO_FinRO_D Hll (G5(A)) &m () (fun b => b)) /=.",
             "byequiv => //; proc; inline *; sim.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5676,7 +6164,96 @@
         "c1",
         "c2"
       ],
-      "per_tree": []
+      "per_tree": [
+        {
+          "tree": "Tree_0_0",
+          "proved": false,
+          "tactics": [
+            "byequiv (_: ={glob A} ==> UFCMA.bad1{1} => (size UFCMA_l.lbad1 <= qdec /\\ exists (tt:tag*tag), tt \\in UFCMA_l.lbad1 /\\ tt.`1 = tt.`2){2}).",
+            "proc.",
+            "seq 5 3 : (={glob A, Mem.log, Mem.lc, BNR.lenc, BNR.ndec, UFCMA.log, UFCMA.cbad1, ROIN.RO.m, ROout.m} /\\ inv_lbad1 UFCMA_l.lbad1{2} BNR.lenc{2} UFCMA.log{2} Mem.log{2} Mem.lc{2} UFCMA.cbad1{2} BNR.ndec{2} /\\ (UFCMA.bad1{1} => exists (tt:tag*tag), (tt \\in UFCMA_l.lbad1{2}) /\\ tt.`1 = tt.`2)).",
+            "sp 4 2.",
+            "inline*.",
+            "sp 8 8; wp.",
+            "call (_: ={Mem.log, Mem.lc, BNR.lenc, BNR.ndec, UFCMA.log, UFCMA.cbad1, ROIN.RO.m, ROout.m} /\\ inv_lbad1 UFCMA_l.lbad1{2} BNR.lenc{2} UFCMA.log{2} Mem.log{2} Mem.lc{2} UFCMA.cbad1{2} BNR.ndec{2} /\\ (UFCMA.bad1{1} => exists (tt:tag*tag), (tt \\in UFCMA_l.lbad1{2}) /\\ tt.`1 = tt.`2)).",
+            "proc.",
+            "sp 1 1.",
+            "if.",
+            "move=> &1 &2 /> /#.",
+            "inline CPA_CCA_Orcls(UFCMA(RO).O).enc CPA_CCA_Orcls(UFCMA_l.O).enc UFCMA(RO).O.enc UFCMA_l.O.enc UFCMA(RO).set_bad1 UFCMA_l.set_bad1.",
+            "seq 6 6 : ((={Mem.log, Mem.lc, BNR.lenc, BNR.ndec, UFCMA.log, UFCMA.cbad1, ROIN.RO.m, ROout.m, n, a, p1, p, nap, p0, c1, lt, t0}) /\\ inv_lbad1 UFCMA_l.lbad1{2} BNR.lenc{2} UFCMA.log{2} Mem.log{2} Mem.lc{2} UFCMA.cbad1{2} BNR.ndec{2} /\\ (UFCMA.bad1{1} => exists (tt:tag*tag), (tt \\in UFCMA_l.lbad1{2}) /\\ tt.`1 = tt.`2) /\\ check_plaintext BNR.lenc{2} p{2} /\\ p{2} = (n{2}, a{2}, p1{2}) /\\ lt{2} = map (fun (c2:ciphertext) => c2.`4) (filter (fun (c2:ciphertext) => c2.`1 = n{2}) Mem.lc{2})).",
+            "sp 3 3.",
+            "rnd.",
+            "wp.",
+            "call (_: true).",
+            "sim.",
+            "skip.",
+            "move=> />.",
+            "wp.",
+            "call (_: ={ROout.m}).",
+            "auto.",
+            "call (_: ={ROIN.RO.m}).",
+            "sim.",
+            "if.",
+            "move=> &1 &2 /> /#.",
+            "wp.",
+            "skip.",
+            "move=> />.",
+            "move=> &1 &2 U Cbq Slen Slb Smk Slc Ndq Hlog Hdom Hlst Hbad1 Hchk Gd Gsz; move: Hchk; rewrite /check_plaintext /= => -[Nnin [Vt Slqe]].",
+            "split.",
+            "have Huniq : uniq (n{2} :: BNR.lenc{2}) by smt(cons_uniq). have Hcons := make_lbad1_size_cons3 UFCMA.log{2} Mem.lc{2} BNR.lenc{2} n{2} a{2} c1{2} t0{2} U Nnin. have Hleq := leq_make_lbad1 (UFCMA.log{2}.[n{2} <- (a{2}, c1{2}, t0{2})]) Mem.lc{2} (n{2} :: BNR.lenc{2}) Huniq.",
+            "do 3! (split; first by smt()). split; first by smt(size_cat size_map). split; first by smt().",
+            "split; first by smt(get_setE get_set_sameE get_set_neqE mem_set). split; first by smt(mem_set).",
+            "move=> t1 t'; rewrite mem_cat => -[Hin|Hin].",
+            "have [n0 [Hn0 [Hg3 Hex]]] := Hlst t1 t' Hin. exists n0; split; [by right | split; [smt(get_set_neqE) | exact Hex]].",
+            "move: Hin => /mapP H.",
+            "move: H => [x [Hx Heq]]; move: Hx => /mapP[cph [Hcphf Hcph4]]; rewrite mem_filter in Hcphf; exists n{2}; split; [by left | split; [smt(get_set_sameE) | exists cph.`2 cph.`3; smt()]].",
+            "move=> -[Hb|Ht].",
+            "have [tt [Htt1 Htt2]] := Hbad1 Hb; exists tt; rewrite mem_cat; smt().",
+            "move=> Ht2; have Hin2 : (t0{2}, t0{2}) \\in map (fun (t' : tag) => (t0{2}, t')) (map (fun (c2 : ciphertext) => c2.`4) (filter (fun (c2 : ciphertext) => c2.`1 = n{2}) Mem.lc{2})) by apply/mapP; exists t0{2}; smt(). exists (t0{2}, t0{2}); rewrite mem_cat; smt().",
+            "wp; skip.",
+            "move=> />.",
+            "move=> &1 &2 U Cbq Slen Slb Smk Slc Ndq Hlog Hdom Hlst Hbad1 Hchk Hng; move: Hchk; rewrite /check_plaintext /= => -[Nnin [Vt Slqe]]; have Huniq : uniq (n{2} :: BNR.lenc{2}) by smt(cons_uniq); have Hcons := make_lbad1_size_cons3 UFCMA.log{2} Mem.lc{2} BNR.lenc{2} n{2} a{2} c1{2} t0{2} U Nnin; have Hleq := leq_make_lbad1 (UFCMA.log{2}.[n{2} <- (a{2}, c1{2}, t0{2})]) Mem.lc{2} (n{2} :: BNR.lenc{2}) Huniq.",
+            "split; first by smt(). split; first by smt(). split; first by smt(size_ge0). split; first by smt(). split; first by smt(get_setE get_set_sameE get_set_neqE mem_set). split; first by smt(mem_set). move=> t1 t' Hin; have [n0 [Hn0 [Hg3 Hex]]] := Hlst t1 t' Hin; exists n0; split; [by right | split; [smt(get_set_neqE) | exact Hex]].",
+            "split.",
+            "split.",
+            "rewrite (make_lbad1_size_cons3 UFCMA.log{2} Mem.lc{2} BNR.lenc{2} n{2} a{2} c1{2} t0{2} U Nnin).",
+            "smt(size_ge0).",
+            "move=> _; have Hleq := leq_make_lbad1 (UFCMA.log{2}.[n{2} <- (a{2}, c1{2}, t0{2})]) Mem.lc{2} (n{2} :: BNR.lenc{2}) Huniq; smt().",
+            "split; first exact Nnin. split; first by smt(get_setE get_set_sameE get_set_neqE mem_set). split; first by smt(mem_set). move=> t1 t' Hin; have [n0 [Hn0 [Hg3 Hex]]] := Hlst t1 t' Hin; exists n0; split; [by right | split; [smt(get_set_neqE) | exact Hex]].",
+            "auto=> /> /#.",
+            "proc. sp 1 1. if.",
+            "by move=> &1 &2 /#.",
+            "inline*. wp. skip.",
+            "move=> &1 &2 [#] hp2 hp1 hc he1 he2 he3 he4 he5 he6 he7 he8 hinv hbad hchk. rewrite he1 he2 he3 he4 he5 he6 he7 he8 hc. split; first smt(). split; first smt(). split; last exact hbad.",
+            "have Hu : uniq BNR.lenc{2} by move: hinv; rewrite /inv_lbad1; smt(). have Hnd : BNR.ndec{2} < qdec by move: hchk; rewrite he4 hc /check_cipher /=; smt(). have Hcons := make_lbad1_size_cons2 UFCMA.log{2} Mem.lc{2} BNR.lenc{2} c{2} Hu. have Hleq := leq_make_lbad1 UFCMA.log{2} (c{2} :: Mem.lc{2}) BNR.lenc{2} Hu. move: hinv; rewrite /inv_lbad1 /=; smt(size_ge0 mem_cons size_cons).",
+            "rewrite /inv_lbad1 in hinv. move: hinv => -[Ha [Hb [Hc [[Hd1 Hd2] [[He1 He2] [Hf [Hg [Hh Hi]]]]]]]]. rewrite /inv_lbad1. do 8!(split; first by smt(size_ge0 size_cons)). move=> t1 t' Hin; case: (Hi t1 t' Hin) => n0 [Hn0 [Hg3 [a0 [c2 Hmem']]]]; exists n0; split; first exact Hn0; split; first exact Hg3; exists a0 c2; smt(mem_cons).",
+            "split; first exact Ha. split; first exact Hb. split; first exact Hc. split; first by smt(Hd1 Hd2 Hcons Hleq He1 Hnd size_ge0 size_cons). split; first by smt(He1 He2 Hnd size_ge0 size_cons). split; first exact Ha. split; first exact Hg. split; first exact Hh. move=> t1 t' Hin; case: (Hi t1 t' Hin) => n0 [Hn0 [Hg3 [a0 [c2 Hmem']]]]; exists n0; split; first exact Hn0; split; first exact Hg3; exists a0 c2; smt(mem_cons).",
+            "split. case: (c{2} \\in Mem.log{2}); smt(Hd1 Hd2 Hcons Hleq He1 Hnd size_cons). split. case: (c{2} \\in Mem.log{2}); smt(He1 Hnd size_cons). split. exact Ha. split. exact Hg. split. exact Hh. move=> t1 t' Hin. case: (Hi t1 t' Hin) => n0 [Hn0 [Hg3 [a0 [c2 Hmem']]]]. exists n0. split. exact Hn0. split. exact Hg3. exists a0 c2. case: (c{2} \\in Mem.log{2}); smt(mem_cons).",
+            "case: (c{2} \\in Mem.log{2}).",
+            "move=> _; exact Hd1. move=> _; smt(Hd1 Hcons).",
+            "have Htest : 0 <= 1 by smt().",
+            "move=> _; apply (lez_trans (size (make_lbad1 UFCMA.log{2} Mem.lc{2} BNR.lenc{2}))). exact Hd1. rewrite Hcons; case: (c{2}.`1 \\in BNR.lenc{2}) => _; smt().",
+            "move=> _; case: (c{2} \\in Mem.log{2}). move=> _; exact Hd2. move=> _; apply (lez_trans (size (c{2} :: Mem.lc{2}))). exact Hleq. rewrite size_cons; smt(He1 Hnd).",
+            "have Hsz : size (c{2} :: Mem.lc{2}) = 1 + size Mem.lc{2} by done. rewrite Hsz; smt(He1 Hnd).",
+            "rewrite Hsz.",
+            "rewrite lez_add1r. apply (ler_lt_trans BNR.ndec{2}). exact He1. exact Hnd.",
+            "apply (IntOrder.ler_lt_trans BNR.ndec{2}). exact He1. exact Hnd.",
+            "split.",
+            "split.",
+            "apply (lez_trans (size Mem.lc{2} + 1)).",
+            "case: (c{2} \\in Mem.log{2}) => Hcl.",
+            "rewrite lez_addl; exact lez01.",
+            "by rewrite addzC.",
+            "rewrite lez_add2r; exact He1.",
+            "move=> _; rewrite -ltzE; exact Hnd.",
+            "split; first exact Ha. split; first exact Hg. split; first exact Hh.",
+            "move=> t1 t' Hin.",
+            "have H := Hi t1 t' Hin."
+          ],
+          "tactics_source": "replay"
+        }
+      ]
     },
     {
       "id": "step1__2026-06-03_1548_step1__0958fbb-dirty",
@@ -5702,7 +6279,6 @@
           "tactics": [
             "congr.",
             "have -> : Pr[CCA_game(A, RealOrcls(ChaChaPoly)).main() @ &m : res] = Pr[CCA_game(A, RealOrcls(OpCCinit.OChaChaPoly(I_stateless))).main() @ &m : res] by byequiv=>//; proc; inline *; sim.",
-            "byequiv => //.",
             "rewrite -(OpCCinit.pr_CCP_OCCP I_stateless G1 &m).",
             "byequiv => //.",
             "proc.",
@@ -5729,7 +6305,8 @@
             "call poly_mac2. auto. if => //. wp. call chacha_enc2. auto. auto.",
             "auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -5747,7 +6324,8 @@
             "wp.",
             "call (_: Mem.k{1} = IndBlock.k{2}).",
             "proc; inline{1} GenChaChaPoly(OpCCinit.OCC(I_stateless)).enc; wp; call poly_mac1; call chacha_enc1; auto."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5777,16 +6355,15 @@
             "proc.",
             "seq 21 : ((G3.a, G3.a_, G3.c, G3.d) \\in G3.cilog) ((PKE_.qD%r / order%r) ^ 3 * (PKE_.qD%r / (order - 1)%r)) 1%r 1%r 0%r.",
             "trivial.",
-            "seq 13 : (size G3.cilog <= PKE_.qD) 1%r ((PKE_.qD%r / order%r) ^ 3 * (PKE_.qD%r / (order - 1)%r)) 0%r 1%r.",
             "conseq (_ : _ ==> (G3.a, G3.a_, G3.c, G3.d) \\in G3.cilog) (_ : _ ==> size G3.cilog <= PKE_.qD).",
             "seq 13 : (size G3.cilog <= size G1.log /\\ size G1.log <= PKE_.qD).",
             "call (_: size G3.cilog <= size G1.log /\\ size G1.log <= PKE_.qD).",
             "proc; auto; smt(size_ge0).",
             "auto; smt(PKE_.qD_pos).",
             "auto; smt().",
-            "wp.",
-            "seq 13 : (size G3.cilog <= PKE_.qD) 1%r ((PKE_.qD%r / order%r) ^ 3 * (PKE_.qD%r / (order - 1)%r)) 0%r 1%r."
-          ]
+            "wp."
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5811,7 +6388,71 @@
         "c1",
         "c2"
       ],
-      "per_tree": []
+      "per_tree": [
+        {
+          "tree": "Tree_0_0",
+          "proved": true,
+          "tactics": [
+            "move=> H.",
+            "byequiv (_: ={glob A} /\\ arg{2} = nth0 ==> (let tt = nth (w1, w2) UFCMA_l.lbad1{1} nth0 in tt.`1 = tt.`2) => UFCMA_li.badi{2}).",
+            "proc.",
+            "inline*.",
+            "seq 10 13 : (={glob A, Mem.lc, Mem.log, glob BNR, UFCMA.log, UFCMA.cbad1, UFCMA_l.lbad1, RO.m, SplitC2.I2.RO.m, SplitD.ROF.RO.m} /\\ UFCMA_li.i{2} = nth0 /\\ UFCMA_li.cbadi{2} = b2i (nth0 < size UFCMA_l.lbad1{2}) /\\ UFCMA_li.badi{2} = (nth0 < size UFCMA_l.lbad1{2} /\\ (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`1 = (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`2)).",
+            "auto.",
+            "move=> &1 &2 [-> ->] /=; smt().",
+            "wp.",
+            "call (_: Mem.lc{1} = Mem.lc{2} /\\ Mem.log{1} = Mem.log{2} /\\ BNR.lenc{1} = BNR.lenc{2} /\\ BNR.ndec{1} = BNR.ndec{2} /\\ UFCMA.log{1} = UFCMA.log{2} /\\ UFCMA.cbad1{1} = UFCMA.cbad1{2} /\\ UFCMA_l.lbad1{1} = UFCMA_l.lbad1{2} /\\ RO.m{1} = RO.m{2} /\\ SplitC2.I2.RO.m{1} = SplitC2.I2.RO.m{2} /\\ SplitD.ROF.RO.m{1} = SplitD.ROF.RO.m{2} /\\ UFCMA_li.i{2} = nth0 /\\ UFCMA_li.cbadi{2} = b2i (nth0 < size UFCMA_l.lbad1{2}) /\\ UFCMA_li.badi{2} = (nth0 < size UFCMA_l.lbad1{2} /\\ (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`1 = (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`2)).",
+            "proc.",
+            "sp 1 1.",
+            "if.",
+            "smt().",
+            "inline*.",
+            "seq 13 13 : (={Mem.lc, Mem.log, glob BNR, UFCMA.log, UFCMA.cbad1, UFCMA_l.lbad1, RO.m, SplitC2.I2.RO.m, SplitD.ROF.RO.m} /\\ ={n, a, c1, p0, t0} /\\ p{1} = p{2} /\\ UFCMA_li.i{2} = nth0 /\\ UFCMA_li.cbadi{2} = b2i (nth0 < size UFCMA_l.lbad1{2}) /\\ UFCMA_li.badi{2} = (nth0 < size UFCMA_l.lbad1{2} /\\ (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`1 = (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`2)).",
+            "seq 11 11 : (={Mem.lc, Mem.log, glob BNR, UFCMA.log, UFCMA.cbad1, UFCMA_l.lbad1, RO.m, SplitC2.I2.RO.m, SplitD.ROF.RO.m} /\\ ={n, a, c1, p0, lt} /\\ p{1} = p{2} /\\ UFCMA_li.i{2} = nth0 /\\ UFCMA_li.cbadi{2} = b2i (nth0 < size UFCMA_l.lbad1{2}) /\\ UFCMA_li.badi{2} = (nth0 < size UFCMA_l.lbad1{2} /\\ (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`1 = (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`2)).",
+            "wp; while (={p2, c2, n, a, p0, Mem.lc, Mem.log, glob BNR, UFCMA.log, UFCMA.cbad1, UFCMA_l.lbad1, RO.m, SplitC2.I2.RO.m, SplitD.ROF.RO.m} /\\ p{1} = p{2} /\\ UFCMA_li.i{2} = nth0 /\\ UFCMA_li.cbadi{2} = b2i (nth0 < size UFCMA_l.lbad1{2}) /\\ UFCMA_li.badi{2} = (nth0 < size UFCMA_l.lbad1{2} /\\ (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`1 = (nth (w1, w2) UFCMA_l.lbad1{2} nth0).`2)); auto.",
+            "case (UFCMA.cbad1{1} < qenc /\\ size lt{1} <= qdec).",
+            "rcondt{1} 2.",
+            "auto.",
+            "rcondt{2} 2.",
+            "auto.",
+            "case (size UFCMA_l.lbad1{2} <= UFCMA_li.i{2} < size UFCMA_l.lbad1{2} + size lt{2}).",
+            "rcondt{2} 2.",
+            "auto.",
+            "rcondt{2} 4.",
+            "auto; smt().",
+            "wp.",
+            "rnd.",
+            "wp.",
+            "rnd{2}.",
+            "skip.",
+            "move=> &1 &2 HP t0_0 _.",
+            "split.",
+            "by move=> ? _.",
+            "move=> _ t0L _ /=.",
+            "smt(size_cat size_map nth_cat nth_map).",
+            "rcondf{2} 2.",
+            "auto.",
+            "wp; rnd; skip.",
+            "move=> &1 &2 HP; split; first by move=> ? _.",
+            "move=> _ t0L _ /=; smt(size_cat size_map nth_cat nth_map size_ge0).",
+            "rcondf{1} 2.",
+            "auto.",
+            "rcondf{2} 2.",
+            "auto.",
+            "auto.",
+            "auto.",
+            "auto.",
+            "proc; inline*; auto.",
+            "skip.",
+            "move=> &1 &2 HP2; split; first by smt().",
+            "move=> *; smt(neq_w1_w2 nth_default).",
+            "done.",
+            "smt().",
+            "qed."
+          ],
+          "tactics_source": "replay"
+        }
+      ]
     },
     {
       "id": "pr_G4__2026-06-03_0854_pr_G4_L1_CLOSED__100fb60-dirty",
@@ -5834,7 +6475,102 @@
         "c1",
         "c2"
       ],
-      "per_tree": []
+      "per_tree": [
+        {
+          "tree": "Tree_0_0",
+          "proved": true,
+          "tactics": [
+            "byphoare => //.",
+            "proc.",
+            "seq 21 : ((G3.a, G3.a_, G3.c, G3.d) \\in G3.cilog) ((PKE_.qD%r / order%r) ^ 3 * (PKE_.qD%r / (order - 1)%r)) 1%r 1%r 0%r.",
+            "have ll_dec : islossless G4.O.dec by islossless.",
+            "wp.",
+            "auto; call (_: true); auto.",
+            "seq 13 : (size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w) 1%r ((PKE_.qD%r / order%r) ^ 3 * (PKE_.qD%r / (order - 1)%r)) 0%r 1%r.",
+            "auto; call (_: true); auto.",
+            "auto; call (_: true); auto.",
+            "wp.",
+            "conseq (: _ ==> ((g ^ G1.u, G1.g_ ^ G1.u', g ^ r', g ^ r) \\in G3.cilog)) (: _ ==> size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w).",
+            "by move=> &hr />.",
+            "auto.",
+            "conseq (: _ ==> ((g ^ G1.u, G1.g_ ^ G1.u', g ^ r', g ^ r) \\in G3.cilog) /\\ size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w) (: _ ==> size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w).",
+            "by move=> &hr />.",
+            "by move=> &hr /> *.",
+            "auto.",
+            "conseq (: _ ==> (g ^ G1.u \\in map (fun (t : ciphertext) => t.`1) G3.cilog) /\\ (G1.g_ ^ G1.u' \\in map (fun (t : ciphertext) => t.`2) G3.cilog) /\\ (g ^ r' \\in map (fun (t : ciphertext) => t.`3) G3.cilog) /\\ (g ^ r \\in map (fun (t : ciphertext) => t.`4) G3.cilog) /\\ size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w).",
+            "move=> &hr hs u u' r0 r'0 [h] hrest; rewrite !mapP; smt().",
+            "seq 1 : (g ^ G1.u \\in map (fun (t : PKE_.ciphertext) => t.`1) G3.cilog /\\ size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w) (PKE_.qD%r / order%r) ((PKE_.qD%r / order%r) ^ 2 * (PKE_.qD%r / (order - 1)%r)) 1%r 0%r.",
+            "auto.",
+            "rnd.",
+            "skip => &hr hp.",
+            "split.",
+            "apply (ler_trans (mu dt (mem (map loge (map (fun (t : PKE_.ciphertext) => t.`1) G3.cilog{hr}))))).",
+            "apply mu_le => x _ /= [hx _]; by move: (map_f loge (map (fun (t : PKE_.ciphertext) => t.`1) G3.cilog{hr}) (g ^ x) hx); rewrite loggK.",
+            "apply (ler_trans (PKE_.qD%r * (1%r / order%r))); last by smt().",
+            "apply (mu_mem_le_mu1_size dt (map loge (map (fun (t : PKE_.ciphertext) => t.`1) G3.cilog{hr})) (1%r / order%r) PKE_.qD); [ by rewrite !size_map; smt() | by move=> x; rewrite dt1E ].",
+            "by move=> _ v _ h; exact h.",
+            "seq 1 : (g ^ G1.u \\in map (fun (t : PKE_.ciphertext) => t.`1) G3.cilog /\\ G1.g_ ^ G1.u' \\in map (fun (t : PKE_.ciphertext) => t.`2) G3.cilog /\\ size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w) (PKE_.qD%r / (order - 1)%r) ((PKE_.qD%r / order%r) ^ 2) 1%r 0%r.",
+            "auto.",
+            "rnd.",
+            "skip => &hr hp; split; last by move=> _ v _ h; exact h.",
+            "move: hp => [hpre htrue].",
+            "move: hpre => [hu [hsz [hw hg]]].",
+            "have hub : unit (loge G1.g_{hr}) by rewrite hg loggK unitE.",
+            "have hmu1 : forall (z : ZModE.exp), mu1 (dt \\ pred1 G1.u{hr}) z <= 1%r / (order - 1)%r by move=> z; rewrite dexcepted1E; case: (pred1 G1.u{hr} z) => _; rewrite ?dt1E; smt(dt_ll gt1_q).",
+            "apply (ler_trans (mu (dt \\ pred1 G1.u{hr}) (mem (map (logb G1.g_{hr}) (map (fun (t : PKE_.ciphertext) => t.`2) G3.cilog{hr}))))).",
+            "apply mu_le => x _ /= [_ [hgx _]]; move: (map_f (logb G1.g_{hr}) (map (fun (t : PKE_.ciphertext) => t.`2) G3.cilog{hr}) (G1.g_{hr} ^ x) hgx); by rewrite (logbK G1.g_{hr} x hub).",
+            "apply (ler_trans (PKE_.qD%r * (1%r / (order - 1)%r))); last by smt().",
+            "apply (mu_mem_le_mu1_size (dt \\ pred1 G1.u{hr}) (map (logb G1.g_{hr}) (map (fun (t : PKE_.ciphertext) => t.`2) G3.cilog{hr})) (1%r / (order - 1)%r) PKE_.qD); [ by rewrite !size_map | by apply hmu1 ].",
+            "seq 1 : (g ^ G1.u \\in map (fun (t : PKE_.ciphertext) => t.`1) G3.cilog /\\ G1.g_ ^ G1.u' \\in map (fun (t : PKE_.ciphertext) => t.`2) G3.cilog /\\ g ^ r' \\in map (fun (t : PKE_.ciphertext) => t.`3) G3.cilog /\\ size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w) (PKE_.qD%r / order%r) (PKE_.qD%r / order%r) 1%r 0%r.",
+            "auto.",
+            "rnd.",
+            "skip => &hr hp; split; last by move=> _ v _ h; exact h.",
+            "apply (ler_trans (mu dt (mem (map loge (map (fun (t : PKE_.ciphertext) => t.`3) G3.cilog{hr}))))).",
+            "apply mu_le => x _ /= [_ [_ [hx _]]]; by move: (map_f loge (map (fun (t : PKE_.ciphertext) => t.`3) G3.cilog{hr}) (g ^ x) hx); rewrite loggK.",
+            "apply (ler_trans (PKE_.qD%r * (1%r / order%r))); last by smt().",
+            "apply (mu_mem_le_mu1_size dt (map loge (map (fun (t : PKE_.ciphertext) => t.`3) G3.cilog{hr})) (1%r / order%r) PKE_.qD); [ by rewrite !size_map; smt() | by move=> x; rewrite dt1E ].",
+            "rnd.",
+            "skip => &hr hp; split; last by move=> _ v _ h; exact h.",
+            "apply (ler_trans (mu dt (mem (map loge (map (fun (t : PKE_.ciphertext) => t.`4) G3.cilog{hr}))))).",
+            "apply mu_le => x _ /= [_ [_ [_ [hx _]]]]; by move: (map_f loge (map (fun (t : PKE_.ciphertext) => t.`4) G3.cilog{hr}) (g ^ x) hx); rewrite loggK.",
+            "apply (ler_trans (PKE_.qD%r * (1%r / order%r))); last by smt().",
+            "apply (mu_mem_le_mu1_size dt (map loge (map (fun (t : PKE_.ciphertext) => t.`4) G3.cilog{hr})) (1%r / order%r) PKE_.qD); [ by rewrite !size_map; smt() | by move=> x; rewrite dt1E ].",
+            "rnd.",
+            "skip => &hr hpre; split; last by move=> _ v _ h; exact h.",
+            "apply (ler_trans (mu dt pred0)); last by rewrite mu0.",
+            "apply mu_le => x _ /= hq; smt().",
+            "by move=> &hr _; rewrite expr2; smt().",
+            "hoare.",
+            "auto; smt().",
+            "move=> &hr _; rewrite expr2; smt().",
+            "hoare.",
+            "auto; smt().",
+            "move=> &hr _; rewrite (_: 3 = 2 + 1) // exprS // expr2; smt().",
+            "hoare.",
+            "conseq (: _ ==> size G3.cilog <= PKE_.qD /\\ G1.w <> zero /\\ G1.g_ = g ^ G1.w).",
+            "call (_: size G3.cilog <= PKE_.qD /\\ size G3.cilog <= size G1.log /\\ size G1.log <= PKE_.qD).",
+            "proc.",
+            "auto.",
+            "smt(size_ge0).",
+            "auto; smt(qD_pos size_ge0 supp_dexcepted).",
+            "smt().",
+            "conseq (: _ ==> true).",
+            "have ll_dec2 : islossless G4.O.dec by islossless.",
+            "have Hg : islossless G4.A.guess by apply (guess_ll G4.O ll_dec2).",
+            "sp.",
+            "conseq (_: _ ==> true : =1%r).",
+            "call (_: true); auto.",
+            "exact guess_ll.",
+            "hoare.",
+            "call (_: ! ((G3.a, G3.a_, G3.c, G3.d) \\in G3.cilog) /\\ G1.cstar <> None).",
+            "proc; auto; smt().",
+            "auto; smt().",
+            "smt().",
+            "qed."
+          ],
+          "tactics_source": "replay"
+        }
+      ]
     },
     {
       "id": "pr_Game0_Game1__2026-06-01_1924_pr_Game0_Game1__ef713ea-dirty",
@@ -5858,8 +6594,6 @@
           "tree": "Tree_0_0",
           "proved": false,
           "tactics": [
-            "byequiv (_ : ={glob A, glob LRO, glob Log} ==> !(Game1.r \\in Log.qs){2} => ={res}) : (Game1.r \\in Log.qs) => //.",
-            "byequiv (_ : ={glob A, glob LRO, glob Log} ==> !(Game1.r \\in Log.qs){2} => ={res}) : (Game1.r \\in Log.qs).",
             "have h : Pr[BR93_CPA(A).main() @ &m : res] <= Pr[Game1.main() @ &m : res \\/ Game1.r \\in Log.qs].",
             "byequiv (_ : ={glob A, glob LRO, glob Log} ==> res{1} => (res{2} \\/ (Game1.r{2} \\in Log.qs{2}))).",
             "proc.",
@@ -5867,62 +6601,54 @@
             "inline{1} LRO.o.",
             "seq 5 4 : (={glob A, glob LRO, glob Log, pk, sk, m0, m1, b}).",
             "sim.",
-            "call (_ : true); auto.",
             "inline *; wp; rnd; auto.",
             "call (_ : ={Log.qs} /\\ eq_except (pred1 Game1.r{2}) LRO.m{1} LRO.m{2})."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": [
-            "byequiv (_ : ={glob A, glob LRO} ==> ={res} \\/ (Game1.r \\in Log.qs){2}) => //.",
-            "proc.",
-            "inline BR93(LRO).keygen BR93(LRO).enc.",
-            "call (_: eq_except (pred1 Game1.r{2}) LRO.m{1} LRO.m{2} /\\ ={Log.qs}, Game1.r{2} \\in Log.qs{2}).",
-            "call (_: ={glob Log, glob LRO}).",
-            "call (_: true, (Game1.r \\in Log.qs){2}).",
-            "call (_: (={Log.qs}) /\\ (forall x, x <> Game1.r{2} => LRO.m{1}.[x] = LRO.m{2}.[x]), (Game1.r \\in Log.qs){2}).",
-            "call (_: ={Log.qs, LRO.m}, (Game1.r \\in Log.qs){2}).",
-            "call (_: (={Log.qs, LRO.m}), ((Game1.r \\in Log.qs){2})).",
-            "call (_: ={Log.qs}, (Game1.r \\in Log.qs){2}).",
-            "call (_: true, (Game1.r \\in Log.qs){2}).",
-            "exact A_a2_ll.",
-            "by exfalso.",
-            "by move=> _; proc; call (LRO_o_ll _); auto=> /=; apply dptxt_ll.",
-            "by move=> _; proc; call (LRO_o_ll _); auto=> /=; apply dptxt_ll.",
-            "proc; inline BR93(LRO).keygen BR93(LRO).enc.",
-            "call (_: Log.qs{1} = Log.qs{2}, (Game1.r \\in Log.qs){2}).",
-            "byequiv (_ : ={glob A, glob LRO} ==> !(Game1.r{2} \\in Log.qs{2}) => ={res}) : (Game1.r \\in Log.qs) => //."
-          ]
+          "tactics": [],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1_0",
           "proved": false,
           "tactics": [
+            "byequiv (_ : ={glob A, glob LRO} ==> ={res} \\/ (Game1.r \\in Log.qs){2}) => //.",
+            "proc.",
+            "inline BR93(LRO).keygen BR93(LRO).enc.",
             "inline{1} LRO.o.",
             "seq 7 4 : (={glob A, Log.qs, LRO.m, b, pk, sk, m0, m1} /\\ pk0{1} = pk{1} /\\ m{1} = (if b{1} then m0{1} else m1{1})).",
             "wp.",
             "rnd.",
             "call (_: ={Log.qs, LRO.m}).",
             "by proc; inline*; auto.",
-            "inline*; wp; rnd; skip; auto.",
             "inline*.",
             "wp.",
             "rnd.",
-            "skip; progress.",
-            "wp; skip; progress.",
-            "call (_: ={Log.qs, LRO.m}, (Game1.r \\in Log.qs){2})."
-          ]
+            "wp; skip; progress."
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1_1",
           "proved": false,
           "tactics": [
+            "byequiv (_ : ={glob A, glob LRO} ==> ={res} \\/ (Game1.r \\in Log.qs){2}) => //.",
+            "proc.",
+            "inline BR93(LRO).keygen BR93(LRO).enc.",
+            "call (_: true, (Game1.r \\in Log.qs){2}).",
+            "exact A_a2_ll.",
+            "by exfalso.",
+            "by move=> _; proc; call (LRO_o_ll _); auto=> /=; apply dptxt_ll.",
+            "by move=> _; proc; call (LRO_o_ll _); auto=> /=; apply dptxt_ll.",
             "seq 5 4: (={glob A, glob LRO, glob Log, pk, sk, m0, m1, b}).",
             "rnd.",
             "call (_: ={glob LRO, glob Log})."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5949,23 +6675,17 @@
           "proved": false,
           "tactics": [
             "proc.",
-            "inline *.",
-            "call (_: true).",
-            "auto.",
-            "call (_: true).",
-            "auto.",
             "call (_: ={PIR.s}).",
             "auto.",
             "call (_: ={PIR.s}).",
             "auto."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": true,
           "tactics": [
-            "proc.",
-            "inline *.",
             "bypr (PIR.s{1}) (PIR.s{2}).",
             "by move=> &1 &2 a -> ->.",
             "move=> &1 &2 a; byequiv => //.",
@@ -5973,7 +6693,8 @@
             "while (={PIR.s, j}); last by auto => /> /#.",
             "wp; rnd; skip => /> /#.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -5999,10 +6720,9 @@
           "tree": "Tree_0_0",
           "proved": false,
           "tactics": [
-            "proc.",
-            "inline *.",
-            "wp."
-          ]
+            "proc."
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -6013,7 +6733,8 @@
             "auto.",
             "auto.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -6044,7 +6765,6 @@
             "inline *.",
             "swap{1} 7 -5.",
             "wp.",
-            "call (_: ={glob A}).",
             "call (_: true).",
             "wp.",
             "rnd.",
@@ -6053,14 +6773,12 @@
             "rnd.",
             "rnd.",
             "skip.",
-            "smt(pow_pow).",
             "progress.",
-            "smt().",
             "congr.",
-            "exact pow_pow.",
             "by rewrite expM.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
@@ -6082,10 +6800,9 @@
             "rnd.",
             "skip.",
             "progress.",
-            "by rewrite pow_pow.",
-            "congr.",
-            "smt()."
-          ]
+            "congr."
+          ],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -6113,12 +6830,14 @@
           "tactics": [
             "by move=> PprgL; proc; sp; if=> //; call PprgL; wp.",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     },
@@ -6146,12 +6865,14 @@
           "tactics": [
             "move=> h1 h2; rewrite eq_iff; split => [/fsetP heq | ->] //; apply fsetP => x; have := heq x; rewrite !in_fsetU !in_fset1; smt(nin_is_restr).",
             "qed."
-          ]
+          ],
+          "tactics_source": "replay"
         },
         {
           "tree": "Tree_0_1",
           "proved": false,
-          "tactics": []
+          "tactics": [],
+          "tactics_source": "replay"
         }
       ]
     }
