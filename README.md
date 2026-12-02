@@ -14,32 +14,6 @@ and revise the argument as EasyCrypt exposes what remains to be shown.
 - **Website:** [project overview and proof browser](https://skyshannonprover.github.io/shannon-prover/)
 - **Contact:** shannonprover@gmail.com · [GitHub](https://github.com/SkyShannonProver/shannon-prover)
 
-## Results
-
-In four recorded runs, Shannon Prover completed the security proof of a
-supplied formalization. Each proof has no `admit` and checks in EasyCrypt.
-
-| Case | What was proved | Run |
-|---|---|---|
-| ML-KEM | CCA security reduction | Interleaved, GPT-6 Astra, 9h 50m 57s |
-| Dilithium | Security reduction for a simplified Dilithium | Interleaved, GPT-6 Astra, 7h 17m 08s |
-| ChaChaPoly | Authenticated-encryption security bound | Interleaved, Claude Opus 5 and GPT-5.6 Sol, 5h 07m 05s |
-| MEE-CBC | Confidentiality, plaintext integrity, functional correctness | Historical staged campaign, Claude Opus 5, 23–41 min per theorem |
-
-Each case is one run. The [proof browser](https://skyshannonprover.github.io/shannon-prover/)
-shows these proofs and how each run proceeded. After the
-[installation](#install), check the proofs yourself without a model or login
-(a few minutes):
-
-```bash
-uv run python eval/case_studies/check.py
-```
-
-The runs used EasyCrypt r2026.06; the checked files are ported to the
-pinned r2026.10, with every change listed. See
-[eval/case_studies](eval/case_studies/README.md) for scope, agents, timings
-and the porting notes.
-
 ## What does Shannon automate?
 
 Think of formalizing a cryptographic security proof in three phases:
@@ -328,6 +302,10 @@ shows four case studies with their final proof files: three interleaved runs
 (ML-KEM, Dilithium and ChaChaPoly) and a historical staged campaign
 (MEE-CBC). It also shows recorded single-lemma attempts with their checked
 steps.
+
+The final files of the four case studies are in
+[eval/case_studies](eval/case_studies/README.md), which explains how to check
+them without a model.
 
 ### Research evaluation is a different workflow
 
